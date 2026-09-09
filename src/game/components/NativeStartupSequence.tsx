@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadPersistentProgress } from '../storage';
+import { useEffects } from '../effects/EffectsProvider';
 
 const FULL_STARTUP_DURATION_MS = 1950;
 const REDUCED_STARTUP_DURATION_MS = 420;
@@ -15,10 +16,7 @@ function shouldShowStartupSequence(): boolean {
 export function NativeStartupSequence() {
   const [visible, setVisible] = useState(shouldShowStartupSequence);
   const [rebootNumber] = useState(() => loadPersistentProgress().currentRebootNumber);
-  const [reducedMotion] = useState(() => (
-    typeof window !== 'undefined'
-      && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
-  ));
+  const { reducedMotion } = useEffects();
 
   useEffect(() => {
     if (!visible) return undefined;

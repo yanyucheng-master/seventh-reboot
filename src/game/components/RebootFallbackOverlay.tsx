@@ -1,3 +1,7 @@
+import { useEffect, useState, type CSSProperties } from 'react';
+import { useI18n } from '../../i18n';
+import { REBOOT_RECOVERY_DURATION_MS } from '../effects/signalCues';
+
 const BINARY_ROWS = [
   '00111000 00110111 00111000 00110111 00111000 00110111',
   'REBOOT 08 // FRAME LOSS // EXTERNAL HANDSHAKE PRESENT',
@@ -13,8 +17,20 @@ type RebootFallbackOverlayProps = {
 };
 
 export function RebootFallbackOverlay({ statusText, transitionLabel }: RebootFallbackOverlayProps) {
+  const { t } = useI18n();
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    const startedAt = performance.now();
+    const update = () => {
+      const elapsed = performance.now() - startedAt;
+      setPhase(elapsed >= 2800 ? 2 : elapsed >= 1100 ? 1 : 0);
+    };
+    const timers = [1100, 2800].map(delay => window.setTimeout(update, delay));
+    return () => timers.forEach(timer => window.clearTimeout(timer));
+  }, []);
+
   return (
-    <div className="reboot-fallback-overlay" role="status" aria-live="assertive">
+    <div className="reboot-fallback-overlay" data-recovery-phase={phase} style={{ '--recovery-duration': `${REBOOT_RECOVERY_DURATION_MS}ms` } as CSSProperties} role="status" aria-live="polite">
       <div className="reboot-fallback-binary" aria-hidden="true">
         {BINARY_ROWS.map((row, index) => (
           <span key={row} style={{ '--fallback-row': index } as CSSProperties}>{row}</span>
@@ -29,6 +45,13 @@ export function RebootFallbackOverlay({ statusText, transitionLabel }: RebootFal
           <strong>07</strong>
         </div>
         <p>{statusText}</p>
+        <ol className="reboot-recovery-steps">
+          {(['recoverySearch', 'recoveryLock', 'recoveryRestore'] as const).map((key, index) => (
+            <li className="reboot-recovery-step" key={key} data-active={phase === index || undefined} data-complete={phase > index || undefined}>
+              <span aria-hidden="true">{phase > index ? '✓' : `0${index + 1}`}</span>{t(`effects.${key}`)}
+            </li>
+          ))}
+        </ol>
         <div className="reboot-fallback-progress" aria-hidden="true"><span /></div>
         <small>ONE-TIME HANDSHAKE CACHE / CONSUMING</small>
       </section>
@@ -41,4 +64,3 @@ export function RebootFallbackOverlay({ statusText, transitionLabel }: RebootFal
     </div>
   );
 }
-import type { CSSProperties } from 'react';

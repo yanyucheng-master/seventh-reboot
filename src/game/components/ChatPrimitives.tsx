@@ -1,3 +1,4 @@
+import type { SignalGlitchTone } from '../effects/signalCues';
 import { useMemo, useState } from 'react';
 import { ChevronDown, FileText } from 'lucide-react';
 import type { GlitchLevel, NovaAvatarPresentation, NovaAvatarTransition } from '../types';
@@ -77,30 +78,26 @@ export function EpilogueText({ content }: { content: string }) {
   );
 }
 
-function getGlitchTextTone(content: string) {
-  if (/Reconnected|Connection restored|restored to normal|Communications restored|重连成功|链路恢复|恢复正常|通讯恢复/i.test(content)) return 'success';
-  if (/Communications interrupted|Reconnection failed|Signal fading|Signal continues to decay|Countdown|refused|Request denied|Connection about to terminate|通讯中断|重连失败|信号衰减|信号继续衰减|倒计时|拒绝|请求被拒|连接即将终止/i.test(content)) return 'danger';
-  return 'neutral';
-}
-
 export function GlitchText({
   content,
   glitchLevel = 1,
   presentation = 'standard',
+  tone = 'neutral',
 }: {
   content: string;
   glitchLevel?: GlitchLevel;
   presentation?: 'standard' | 'dropout';
+  tone?: SignalGlitchTone;
 }) {
-  const tone = getGlitchTextTone(content);
+  const textTone = tone === 'error' ? 'danger' : tone;
   return (
     <div
-      className={`comm-glitch-wrap comm-glitch-wrap-${tone} comm-glitch-wrap-level-${glitchLevel} ${
+      className={`comm-glitch-wrap comm-glitch-wrap-${textTone} comm-glitch-wrap-level-${glitchLevel} ${
         presentation === 'dropout' ? 'comm-glitch-wrap-dropout' : 'animate-glitch'
       }`}
     >
       <span
-        className={`comm-glitch-text comm-glitch-text-${tone} comm-glitch-text-level-${glitchLevel} ${
+        className={`comm-glitch-text comm-glitch-text-${textTone} comm-glitch-text-level-${glitchLevel} ${
           presentation === 'dropout' ? 'comm-glitch-text-dropout' : ''
         } font-mono`}
         data-text={presentation === 'dropout' ? content : undefined}

@@ -36,7 +36,7 @@ function MemorySeal({
   const preview = copy.memory.memories[previewed];
 
   return (
-    <section className="memory-capacity" aria-labelledby="memory-seal-title">
+    <section className="memory-capacity" aria-labelledby="memory-seal-title" data-confirming={confirming || undefined}>
       <p className="interaction-kicker">{copy.memory.sealKicker}</p>
       <InteractionTitle id="memory-seal-title">{copy.memory.sealTitle}</InteractionTitle>
       <p className="interaction-mission">{copy.memory.sealMission}</p>
@@ -212,7 +212,7 @@ function MemoryRestore({
         })}
       </div>
 
-      <div className="memory-restored-copy" aria-live="polite">
+      <div className="memory-restored-copy" data-restored={Boolean(restoredMemory) || undefined} aria-live="polite">
         {restoredMemory ? (
           <>
             <strong>{restoredMemory.title}</strong>

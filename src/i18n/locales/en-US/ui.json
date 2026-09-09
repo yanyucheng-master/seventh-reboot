@@ -72,12 +72,42 @@
     "unreadable": "UNREADABLE",
     "partial": "PARTIALLY LEGIBLE",
     "messages": {
-      "A": { "line1": "Check the terminal when you wake", "core1": "terminal", "line2": "Do not trust the date", "core2": "Do not trust the date" },
-      "B": { "line1": "Do not go to the observatory alone", "core1": "observatory alone", "line2": "I tried", "core2": "I tried" },
-      "C": { "line1": "If someone answers", "core1": "someone answers", "line2": "do not disconnect too quickly", "core2": "do not disconnect" },
-      "D": { "line1": "Do not remember everything at once", "core1": "not remember everything at once", "line2": "You will not hold together", "core2": "not hold together" },
-      "E": { "line1": "Continue", "core1": "Continue", "line2": "At least everyone can wake again", "core2": "everyone can wake again" },
-      "F": { "line1": "Do not continue", "core1": "Do not continue", "line2": "Waking is not the same as living", "core2": "not the same as living" }
+      "A": {
+        "line1": "Check the terminal when you wake",
+        "core1": "terminal",
+        "line2": "Do not trust the date",
+        "core2": "Do not trust the date"
+      },
+      "B": {
+        "line1": "Do not go to the observatory alone",
+        "core1": "observatory alone",
+        "line2": "I tried",
+        "core2": "I tried"
+      },
+      "C": {
+        "line1": "If someone answers",
+        "core1": "someone answers",
+        "line2": "do not disconnect too quickly",
+        "core2": "do not disconnect"
+      },
+      "D": {
+        "line1": "Do not remember everything at once",
+        "core1": "not remember everything at once",
+        "line2": "You will not hold together",
+        "core2": "not hold together"
+      },
+      "E": {
+        "line1": "Continue",
+        "core1": "Continue",
+        "line2": "At least everyone can wake again",
+        "core2": "everyone can wake again"
+      },
+      "F": {
+        "line1": "Do not continue",
+        "core1": "Do not continue",
+        "line2": "Waking is not the same as living",
+        "core2": "not the same as living"
+      }
     }
   },
   "rebootFallback": {
@@ -242,5 +272,15 @@
     "expandDetails": "Expand details",
     "collapseDetails": "Collapse details",
     "tapToClose": "Tap anywhere to close"
+  },
+  "effects": {
+    "motion": "Motion",
+    "system": "Use system",
+    "full": "Standard",
+    "reduced": "Reduced",
+    "motionHint": "Applies throughout the game. Text, flow direction and operation results remain visible with reduced motion.",
+    "recoverySearch": "Locating residual record",
+    "recoveryLock": "Locking external handshake",
+    "recoveryRestore": "Damaged link established"
   }
 }

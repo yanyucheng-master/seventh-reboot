@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useEffects } from '../effects/EffectsProvider';
 import type { Locale } from '../../i18n';
 import { NovaAvatar } from '../components/NovaAvatar';
 import type { StoryNode } from '../story';
@@ -31,10 +32,6 @@ type SpecialInteractionOverlayProps = {
   onRestartDeadline: () => void;
 };
 
-const REDUCED_MOTION_KEY = 'seventh_reboot_interaction_reduced_motion';
-const FORCE_REDUCED_MOTION_FOR_TEST = import.meta.env.DEV
-  && new URLSearchParams(window.location.search).get('testReducedMotion') === '1';
-
 const INTERACTION_TERMINAL_CODES: Record<SpecialInteractionKind, string> = {
   'bulkhead-isolation': 'PRESSURE CONTROL / LIVE-07',
   'sealed-record-order': 'SEALED RECORD / 06→07',
@@ -44,15 +41,6 @@ const INTERACTION_TERMINAL_CODES: Record<SpecialInteractionKind, string> = {
   'protocol-cut': 'PHASE-CORE / BUS B',
   'memory-restore': 'MEMORY INDEX / RESTORE',
 };
-
-function readStoredBoolean(key: string, fallback: boolean): boolean {
-  try {
-    const value = window.localStorage.getItem(key);
-    return value === null ? fallback : value === 'true';
-  } catch {
-    return fallback;
-  }
-}
 
 export function SpecialInteractionOverlay({
   node,
@@ -68,23 +56,12 @@ export function SpecialInteractionOverlay({
   onRestartDeadline,
 }: SpecialInteractionOverlayProps) {
   const copy = useMemo(() => getSpecialInteractionCopy(locale), [locale]);
-  const [reducedMotion, setReducedMotion] = useState(() => FORCE_REDUCED_MOTION_FOR_TEST || readStoredBoolean(
-    REDUCED_MOTION_KEY,
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-  ));
+  const { reducedMotion, setPreference } = useEffects();
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     overlayRef.current?.focus();
   }, [node.id]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(REDUCED_MOTION_KEY, String(reducedMotion));
-    } catch {
-      /* Preference persistence is optional. */
-    }
-  }, [reducedMotion]);
 
   const title = node.interactionKind === 'bulkhead-isolation'
     ? copy.bulkhead.title
@@ -126,7 +103,7 @@ export function SpecialInteractionOverlay({
             <input
               type="checkbox"
               checked={reducedMotion}
-              onChange={event => setReducedMotion(event.target.checked)}
+              onChange={event => setPreference(event.target.checked ? 'reduced' : 'full')}
             />
             <span aria-hidden />
             {copy.common.reducedMotion}

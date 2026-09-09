@@ -139,7 +139,21 @@ export function CourseLockInteraction({ locale, reducedMotion, deadlineAt, onRes
       <div className="course-map" role="group" aria-label={copy.title}>
         <div className="course-orbit course-orbit-a" aria-hidden />
         <div className="course-orbit course-orbit-b" aria-hidden />
-        <div className="course-track-line" aria-hidden />
+        <svg className="course-live-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {selected.map((id, index) => {
+            const point = WAYPOINTS.find(item => item.id === id)!;
+            const previous = index === 0 ? { x: 8, y: 77 } : WAYPOINTS.find(item => item.id === selected[index - 1])!;
+            return (
+              <path
+                key={`${index}-${id}`}
+                className="course-route-segment"
+                data-danger={id === 'S-7' || selected[index - 1] === 'S-7' || undefined}
+                d={`M ${previous.x} ${previous.y} L ${point.x} ${point.y}`}
+                vectorEffect="non-scaling-stroke"
+              />
+            );
+          })}
+        </svg>
         {WAYPOINTS.map(point => (
           <button
             type="button"
@@ -150,6 +164,7 @@ export function CourseLockInteraction({ locale, reducedMotion, deadlineAt, onRes
             data-selected={selected.includes(point.id) || undefined}
             onClick={() => chooseWaypoint(point.id)}
             aria-label={point.id}
+            aria-pressed={selected.includes(point.id)}
           >
             <span>{selected.indexOf(point.id) + 1 || ''}</span>
             <strong>{point.id}</strong>

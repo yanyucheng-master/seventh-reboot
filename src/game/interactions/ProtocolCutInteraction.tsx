@@ -5,6 +5,7 @@ import type { Locale } from '../../i18n';
 import type { SpecialInteractionCompletion } from '../types';
 import { InteractionTitle } from './InteractionTitle';
 import { INTERACTION_TIME_LIMIT_MS, remainingUntil } from '../timedRuntime';
+import { ProtocolBusTelemetry } from './ProtocolBusTelemetry';
 
 type Props = {
   locale: Locale;
@@ -57,6 +58,7 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
   const holdStartedAt = useRef<number | null>(null);
   const finished = useRef(false);
   const holdFrame = useRef<number | null>(null);
+  const lastHoldPaint = useRef(0);
 
   const lockResult = useCallback((routeKey: 'success' | 'fatal') => {
     if (finished.current) return;
@@ -82,6 +84,19 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
     if (holdFrame.current !== null) window.cancelAnimationFrame(holdFrame.current);
   }, []);
 
+  useEffect(() => {
+    const cancelHiddenHold = () => {
+      if (!document.hidden) return;
+      if (holdFrame.current !== null) window.cancelAnimationFrame(holdFrame.current);
+      holdFrame.current = null;
+      holdStartedAt.current = null;
+      setHolding(false);
+      setHoldProgress(0);
+    };
+    document.addEventListener('visibilitychange', cancelHiddenHold);
+    return () => document.removeEventListener('visibilitychange', cancelHiddenHold);
+  }, []);
+
   function stopHold() {
     setHolding(false);
     setHoldProgress(0);
@@ -95,7 +110,10 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
     if (holdStartedAt.current === null) holdStartedAt.current = frameTime;
     const elapsed = frameTime - holdStartedAt.current;
     const progress = Math.min(1, elapsed / HOLD_MS);
-    setHoldProgress(progress);
+    if (progress >= 1 || frameTime - lastHoldPaint.current >= 1000 / 30) {
+      lastHoldPaint.current = frameTime;
+      setHoldProgress(progress);
+    }
     if (progress >= 1) {
       holdFrame.current = null;
       setHolding(false);
@@ -106,8 +124,9 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
   }
 
   function startHold() {
-    if (!routeHeld || !busArmed || result) return;
+    if (!routeHeld || !busArmed || result || holdFrame.current !== null) return;
     holdStartedAt.current = null;
+    lastHoldPaint.current = 0;
     setHolding(true);
     holdFrame.current = window.requestAnimationFrame(advanceHold);
   }
@@ -121,6 +140,7 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
         <InteractionTitle state={success ? 'resolved' : 'warning'}>
           {success ? copy.success : copy.fatal}
         </InteractionTitle>
+        {success && <ProtocolBusTelemetry locale={locale} routeHeld busArmed progress={1} />}
         <button type="button" className="interaction-primary-btn" onClick={() => onComplete(result)}>
           {copy.continue}
         </button>
@@ -150,6 +170,7 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
           <strong>{copy.bus}</strong>
         </button>
       </div>
+      <ProtocolBusTelemetry locale={locale} routeHeld={routeHeld} busArmed={busArmed} progress={holdProgress} />
       <button
         type="button"
         className="protocol-cut-hold"
@@ -159,6 +180,7 @@ export function ProtocolCutInteraction({ locale, reducedMotion, deadlineAt, onRe
         onPointerUp={stopHold}
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}
+        onBlur={stopHold}
         onKeyDown={event => {
           if ((event.key === 'Enter' || event.key === ' ') && !holding) startHold();
         }}

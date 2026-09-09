@@ -342,7 +342,13 @@ export function BulkheadIsolationInteraction({
           </button>
         </div>
 
-        <BulkheadGasLayer mode={gasMode} reducedMotion={reducedMotion} />
+        <BulkheadGasLayer
+          mode={gasMode}
+          reducedMotion={reducedMotion}
+          pressureDelta={gasMode === 'sealed' ? 0 : gasMode === 'pressurize'
+            ? hallwayPressure - transitionPressure
+            : transitionPressure - observationPressure}
+        />
 
         <div
           className="bulkhead-pressure-telemetry"

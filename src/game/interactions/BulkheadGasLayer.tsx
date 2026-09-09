@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
+import { useEffects } from '../effects/EffectsProvider';
+import { gasFlowStrength, gasParticleOpacity } from '../effects/ambient';
 
 export type BulkheadGasMode = 'leak' | 'sealed' | 'pressurize' | 'vent' | 'purge';
 
 type BulkheadGasLayerProps = {
   mode: BulkheadGasMode;
   reducedMotion: boolean;
+  pressureDelta: number;
 };
 
 type GasParticle = {
@@ -77,10 +80,19 @@ function spawnRate(mode: BulkheadGasMode): number {
   return 0.08;
 }
 
-export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps) {
+export function BulkheadGasLayer({ mode, reducedMotion, pressureDelta }: BulkheadGasLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const flowRef = useRef(gasFlowStrength(pressureDelta));
+  const redrawStaticRef = useRef<(() => void) | null>(null);
+  const { pageVisible } = useEffects();
 
   useEffect(() => {
+    flowRef.current = gasFlowStrength(pressureDelta);
+    if (reducedMotion) redrawStaticRef.current?.();
+  }, [pressureDelta, reducedMotion]);
+
+  useEffect(() => {
+    if (!pageVisible) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const context = canvas.getContext('2d');
@@ -101,11 +113,12 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (reducedMotion) particles.length = 0;
     };
 
     const drawParticle = (particle: GasParticle) => {
       const lifeRatio = Math.max(0, particle.life / particle.maxLife);
-      const alpha = Math.sin(Math.PI * lifeRatio) * (0.08 + particle.depth * 0.2);
+      const alpha = gasParticleOpacity(lifeRatio, particle.depth, reducedMotion);
       const cyan = `rgba(${Math.round(122 + particle.warmth * 105)}, ${Math.round(220 - particle.warmth * 90)}, ${Math.round(235 - particle.warmth * 120)}, ${alpha})`;
       const tail = Math.max(8, particle.size * (1.6 + particle.depth));
       const gradient = context.createLinearGradient(
@@ -118,7 +131,7 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
       gradient.addColorStop(1, 'rgba(80, 190, 205, 0)');
       context.strokeStyle = gradient;
       context.lineWidth = Math.max(0.65, particle.depth * 1.9);
-      context.shadowBlur = particle.size * 0.4;
+      context.shadowBlur = width <= 760 ? 0 : 2;
       context.shadowColor = cyan;
       context.beginPath();
       context.moveTo(particle.x, particle.y);
@@ -132,22 +145,29 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
     };
 
     const drawFrame = (now: number) => {
-      const deltaMs = Math.min(48, Math.max(0, now - lastFrame));
+      if (!reducedMotion && now - lastFrame < 1000 / 30) {
+        animationFrame = window.requestAnimationFrame(drawFrame);
+        return;
+      }
+      const deltaMs = Math.min(80, Math.max(0, now - lastFrame));
       lastFrame = now;
       context.clearRect(0, 0, width, height);
       context.globalCompositeOperation = 'screen';
 
+      const strength = mode === 'sealed' ? 0.12 : mode === 'purge' ? 1 : flowRef.current;
       if (!reducedMotion) {
-        spawnCarry += spawnRate(mode) * deltaMs / 16.67;
-        while (spawnCarry >= 1) {
+        spawnCarry += spawnRate(mode) * strength * deltaMs / 16.67;
+        while (spawnCarry >= 1 && particles.length < 120) {
           particles.push(createParticle(mode, width, height));
           spawnCarry -= 1;
         }
+        spawnCarry %= 1;
       } else if (particles.length === 0) {
         const staticCount = mode === 'sealed' ? 3 : mode === 'purge' ? 16 : 9;
         for (let index = 0; index < staticCount; index += 1) {
           const particle = createParticle(mode, width, height);
           particle.x += particle.velocityX * randomBetween(80, 280);
+          particle.life = particle.maxLife * 0.5;
           particles.push(particle);
         }
       }
@@ -155,9 +175,9 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
       for (let index = particles.length - 1; index >= 0; index -= 1) {
         const particle = particles[index];
         if (!reducedMotion) {
-          particle.x += particle.velocityX * deltaMs;
+          particle.x += particle.velocityX * deltaMs * (0.3 + strength * 0.7);
           particle.y += particle.velocityY * deltaMs;
-          particle.velocityY += Math.sin((now + index * 47) * 0.004) * 0.00035;
+          particle.velocityY += Math.sin((now + index * 47) * 0.004) * 0.00035 * deltaMs / 16.67;
           particle.life -= deltaMs;
         }
         drawParticle(particle);
@@ -168,6 +188,7 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
       context.globalCompositeOperation = 'source-over';
       if (!reducedMotion) animationFrame = window.requestAnimationFrame(drawFrame);
     };
+    redrawStaticRef.current = () => drawFrame(performance.now());
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
@@ -180,8 +201,9 @@ export function BulkheadGasLayer({ mode, reducedMotion }: BulkheadGasLayerProps)
     return () => {
       resizeObserver.disconnect();
       window.cancelAnimationFrame(animationFrame);
+      redrawStaticRef.current = null;
     };
-  }, [mode, reducedMotion]);
+  }, [mode, reducedMotion, pageVisible]);
 
-  return <canvas ref={canvasRef} className="bulkhead-gas-canvas" aria-hidden />;
+  return <canvas ref={canvasRef} className="bulkhead-gas-canvas" data-gas-mode={mode} data-flow-strength={gasFlowStrength(pressureDelta).toFixed(2)} data-static={reducedMotion || undefined} aria-hidden />;
 }

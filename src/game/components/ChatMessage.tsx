@@ -1,3 +1,4 @@
+import { getSignalGlitchCue } from '../effects/signalCues';
 import { cleanChatText } from '../format';
 import type { DisplayMessage, NovaAvatarPresentation, NovaAvatarTransition } from '../types';
 import {
@@ -14,17 +15,6 @@ import {
 import { NovaAvatar } from './NovaAvatar';
 import { MessageDeliveryStatus } from './MessageDeliveryStatus';
 import { getResponsiveImageAttributes, isNovaProfileImage } from '../mediaAssets';
-
-function isSignalSystemMessage(msg: DisplayMessage): boolean {
-  return /Communications interrupted|Attempting reconnection|Reconnection failed|Reconnected/i.test(msg.content);
-}
-
-function getMessageGlitchLevel(msg: DisplayMessage) {
-  if (msg.glitchLevel) return msg.glitchLevel;
-  if (/Communications interrupted|Attempting reconnection|Reconnection failed/i.test(msg.content)) return 2;
-  if (/Reconnected/i.test(msg.content)) return 1;
-  return 1;
-}
 
 export function ChatMessage({
   msg,
@@ -56,11 +46,13 @@ export function ChatMessage({
   ) return null;
 
   if (msg.speaker === 'system') {
-    if (msg.type === 'glitch' || msg.isGlitch || isSignalSystemMessage(msg)) {
+    const cue = getSignalGlitchCue({ id: msg.sourceNodeId ?? '', type: msg.type, glitchLevel: msg.glitchLevel, isGlitch: msg.isGlitch });
+    if (msg.type === 'glitch' || msg.isGlitch || cue) {
       return (
         <GlitchText
           content={msg.content}
-          glitchLevel={getMessageGlitchLevel(msg)}
+          glitchLevel={cue?.level ?? msg.glitchLevel ?? 1}
+          tone={cue?.tone ?? 'neutral'}
           presentation={msg.sourceNodeId === 'PRO-0005' ? 'dropout' : 'standard'}
         />
       );

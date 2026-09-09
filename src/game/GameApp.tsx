@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { Archive, LogOut, SkipForward } from 'lucide-react';
+import { Archive, LogOut, Settings, SkipForward } from 'lucide-react';
 import { type Choice, type StoryNode } from './story';
 import { relocalizeChapterBanner, relocalizeDisplayMessages, useI18n } from '../i18n';
 import type { Locale } from '../i18n';
@@ -80,6 +80,9 @@ import {
   type DeliverySpec,
   type DeliveryTimelinePhase,
 } from './delivery/specs';
+import { useEffects } from './effects/EffectsProvider';
+import { SettingsDialog } from './components/SettingsDialog';
+import { getSignalGlitchCue, getSignalGlitchLevel, SIGNAL_GLITCH_COOLDOWN_MS, REBOOT_RECOVERY_DURATION_MS, type SignalGlitchTone, type SignalGlitchStyle } from './effects/signalCues';
 import { StarBackground } from './components/StarBackground';
 import { ImageModal } from './components/ImageModal';
 import { ChatMessage } from './components/ChatMessage';
@@ -172,9 +175,6 @@ type WaitConfig = WaitPrompt & {
 
 type WaitResult = 'elapsed' | 'skipped' | 'fast-forward';
 
-type SignalGlitchTone = 'error' | 'success' | 'neutral';
-type SignalGlitchStyle = 'standard' | 'fragment' | 'disconnect';
-
 const CHAT_NEAR_BOTTOM_PX = 112;
 
 type ActiveSignalGlitch = {
@@ -184,16 +184,6 @@ type ActiveSignalGlitch = {
   pulse: number;
   /** 短时间内重复触发时进入柔化模式：无雪花噪点，仅保留轻量扫线 */
   soft: boolean;
-};
-
-type SignalGlitchCue = {
-  level: GlitchLevel;
-  tone: SignalGlitchTone;
-  style: SignalGlitchStyle;
-  duration: number;
-  bypassCooldown: boolean;
-  affectsCooldown: boolean;
-  haptic: boolean;
 };
 
 type ActiveInputNode = {
@@ -326,79 +316,6 @@ function createActiveInputNode(node: StoryNode, t: Translate): ActiveInputNode {
   };
 }
 
-function getSignalGlitchLevel(node: StoryNode): GlitchLevel | null {
-  if (node.glitchLevel) return node.glitchLevel;
-  if (node.type === 'disconnect' || node.type === 'reconnectFailed' || node.type === 'signalError') return 2;
-  if (/Signal fading|Connection about to terminate|Communications sync disconnected|Text transmission unstable|Packet loss|Response timed out|Eighth Reboot|shutdown request incomplete|Protocol maintained|shutdown sequence|UNKNOWN-06 signal lost|信号衰减|连接即将终止|通讯同步断开|文字传输不稳定|丢包|回答超时|第八次重启|关闭请求未完成|协议维持|关闭序列|UNKNOWN-06 信号/i.test(node.content)) return 3;
-  if (/Communications interrupted|Signal interrupted|Attempting reconnection|Reconnection failed|request denied|countdown|通讯中断|信号中断|尝试重连|重连失败|请求被拒|倒计时/i.test(node.content)) return 2;
-  if (/(Seventh Protocol|第七协议)/i.test(node.content) && (node.type === 'status' || node.type === 'glitch')) return 2;
-  if (/Reconnected|Reconnection successful|重连成功/i.test(node.content)) return 1;
-  if (node.type === 'glitch' || node.isGlitch) {
-    return /^(?:FIN|END-B)-/.test(node.id) ? 3 : 1;
-  }
-  return null;
-}
-
-function getSignalGlitchTone(content: string): SignalGlitchTone {
-  if (/Reconnected|link restored|back to normal|重连成功|链路恢复|恢复正常/i.test(content)) return 'success';
-  if (/interrupted|Reconnection failed|Signal fading|about to terminate|countdown|denied|中断|重连失败|信号衰减|即将终止|倒计时|拒绝|被拒/i.test(content)) return 'error';
-  return 'neutral';
-}
-
-function getSignalGlitchDuration(level: GlitchLevel, tone: SignalGlitchTone, content: string): number {
-  if (tone === 'success') return 880;
-  if (/Reconnection failed|重连失败/i.test(content)) return 1300;
-  if (level === 3) return 1600;
-  if (level === 2) return 1250;
-  return 880;
-}
-
-function getSignalGlitchCue(node: StoryNode): SignalGlitchCue | null {
-  const level = getSignalGlitchLevel(node);
-  if (!level) return null;
-
-  const tone = getSignalGlitchTone(node.content);
-
-  // The prologue is one escalating incident: 30% local corruption, a text-only
-  // dropout, then a 70% disconnect. Full-strength flashes remain for later acts.
-  if (node.id === 'PRO-0003') {
-    return {
-      level,
-      tone,
-      style: 'fragment',
-      duration: 680,
-      bypassCooldown: true,
-      affectsCooldown: false,
-      haptic: false,
-    };
-  }
-  if (node.id === 'PRO-0005') return null;
-  if (node.id === 'PRO-0008') {
-    return {
-      level,
-      tone,
-      style: 'disconnect',
-      duration: 980,
-      bypassCooldown: true,
-      affectsCooldown: true,
-      haptic: false,
-    };
-  }
-
-  return {
-    level,
-    tone,
-    style: 'standard',
-    duration: getSignalGlitchDuration(level, tone, node.content),
-    bypassCooldown: false,
-    affectsCooldown: true,
-    haptic: tone === 'error',
-  };
-}
-
-/** 两次全屏故障特效之间的最小间隔；期间的重复触发会被跳过或柔化 */
-const SIGNAL_GLITCH_COOLDOWN_MS = 9000;
-
 function isNovaSilentBeat(content: string): boolean {
   return /^(?:\.{3,}|…{2,}|silence)$/i.test(content.trim());
 }
@@ -455,6 +372,9 @@ function getNovaPostMessageDelay(node: StoryNode): number {
 
 export default function GameApp() {
   const { locale, setLocale, t, storyNodeMap } = useI18n();
+  const { reducedMotion } = useEffects();
+  const reducedMotionRef = useRef(reducedMotion);
+  useEffect(() => { reducedMotionRef.current = reducedMotion; }, [reducedMotion]);
   const [screen, setScreen] = useState<GameScreen>('menu');
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [choices, setChoices] = useState<Choice[] | null>(null);
@@ -974,7 +894,7 @@ export default function GameApp() {
     const now = Date.now();
     const sinceLast = now - lastSignalGlitchRef.current.at;
     const inCooldown = sinceLast < SIGNAL_GLITCH_COOLDOWN_MS;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    const reducedMotion = reducedMotionRef.current;
     if (!cue.bypassCooldown && inCooldown && cue.level <= lastSignalGlitchRef.current.level) return;
     const soft = reducedMotion || (!cue.bypassCooldown && inCooldown);
     if (cue.affectsCooldown) {
@@ -1423,7 +1343,7 @@ export default function GameApp() {
           stopFastForwardAtInteraction();
           stopReadSkip();
           setShowRebootFallback(true);
-          await waitForPlayback(3600);
+          await waitForPlayback(REBOOT_RECOVERY_DURATION_MS);
           if (!isCurrentRun()) return false;
           setShowRebootFallback(false);
           markCurrentCycleNode(node.id);
@@ -2393,7 +2313,7 @@ export default function GameApp() {
   if (screen === 'menu') {
     return (
       <div className="app-shell game-shell menu-screen relative overflow-hidden">
-        <StarBackground variant="menu" />
+        <StarBackground variant="menu" suspended={showArchive || showMenuSettings} />
         <div className="menu-signal-field" aria-hidden="true">
           <span className="menu-route-line menu-route-line-a" />
           <span className="menu-route-line menu-route-line-b" />
@@ -2501,6 +2421,7 @@ export default function GameApp() {
                 </>
               )}
             </nav>
+            {!isReboot08Menu && <div className="menu-effects-access"><button type="button" onClick={() => setShowMenuSettings(true)}><Settings size={13} aria-hidden />{t('menu.settings')}</button></div>}
           </section>
         </main>
         <footer className="menu-footer relative z-10">
@@ -2524,31 +2445,7 @@ export default function GameApp() {
             observerEstablished={menuObserverEstablished}
           />
         )}
-        {showMenuSettings && (
-          <div className="menu-settings-overlay" role="dialog" aria-modal="true" aria-label={t('menu.settings')}>
-            <section className="menu-settings-panel">
-              <span>{menuObserverEstablished ? 'OBSERVER-01' : 'UNREGISTERED'} / LOCAL SETTINGS</span>
-              <h2>{t('menu.settings')}</h2>
-              <label>{t('menu.language')}</label>
-              <div className="menu-settings-languages" role="group" aria-label={t('menu.language')}>
-                {(['zh-CN', 'en-US'] as Locale[]).map(code => (
-                  <button
-                    type="button"
-                    key={code}
-                    onClick={() => setLocale(code)}
-                    aria-pressed={locale === code}
-                    className={locale === code ? 'menu-settings-language-active' : ''}
-                  >
-                    {code === 'zh-CN' ? t('menu.languageZh') : t('menu.languageEn')}
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="menu-settings-close" onClick={() => setShowMenuSettings(false)}>
-                {t('menu.close')}
-              </button>
-            </section>
-          </div>
-        )}
+        {showMenuSettings && <SettingsDialog onClose={() => setShowMenuSettings(false)} />}
         {showRestartConfirm && (
           <RestartDialog
             onCancel={() => setShowRestartConfirm(false)}
@@ -2571,7 +2468,7 @@ export default function GameApp() {
 
   return (
     <div className={`app-shell game-shell chat-screen relative overflow-hidden ${stats.gravityArrayDegraded ? 'gravity-array-degraded' : ''} ${stats.binaryScarUI ? 'binary-scar-active' : ''}`}>
-      {!activeInteraction && <StarBackground />}
+      {!activeInteraction && <StarBackground suspended={showArchive || showMenuSettings || Boolean(modalImage) || showRebootFallback || Boolean(observerEcho)} />}
       {!activeInteraction && <div className="chat-atmosphere pointer-events-none" aria-hidden />}
       {stats.gravityArrayDegraded && !activeInteraction && <LowGravityLayer />}
       {showRebootFallback && (
@@ -2604,6 +2501,7 @@ export default function GameApp() {
         </div>
       )}
       <ObserverEchoLayer content={observerEcho} />
+      {showMenuSettings && <SettingsDialog onClose={() => setShowMenuSettings(false)} />}
       {modalImage && (
         <ImageModal
           image={modalImage.image}
@@ -2727,6 +2625,7 @@ export default function GameApp() {
                   <span className="header-btn-label">{isSkippingRead ? t('game.skippingRead') : t('game.skipRead')}</span>
                 </button>
               )}
+              <button type="button" className="header-tool-btn header-effects-btn" onClick={() => setShowMenuSettings(true)} aria-label={t('menu.settings')} title={t('menu.settings')}><Settings size={14} aria-hidden /></button>
               <button
                 type="button"
                 onClick={() => setShowArchive(true)}

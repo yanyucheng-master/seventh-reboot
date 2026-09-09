@@ -1,0 +1,125 @@
+/* All visual motion follows EffectsProvider, including an explicit standard override. */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-effects-paused="true"] *,
+:root[data-effects-paused="true"] *::before,
+:root[data-effects-paused="true"] *::after { animation-play-state: paused !important; }
+
+:root[data-motion="reduced"] .gravity-array-degraded .game-chat,
+:root[data-motion="reduced"] .low-gravity-layer > i,
+:root[data-motion="reduced"] .power-low-gravity-field i,
+:root[data-motion="reduced"] .reboot-fallback-overlay * {
+    animation: none !important;
+  }
+
+:root[data-motion="reduced"] .signal-waveform {
+    animation: none;
+  }
+
+:root[data-motion="reduced"] .chat-jump-bottom {
+    animation: none;
+  }
+
+:root[data-motion="reduced"] .menu-title-native-particles {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+:root[data-motion="reduced"] .menu-title-art::before,
+:root[data-motion="reduced"] .menu-title-art::after {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+
+:root[data-motion="reduced"] .file-record-scan,
+:root[data-motion="reduced"] .file-record-core-orbit,
+:root[data-motion="reduced"] .file-record-status-dot,
+:root[data-motion="reduced"] .file-record-body-expanded {
+    animation: none;
+  }
+
+:root[data-motion="reduced"] .file-record-scan {
+    display: none;
+  }
+
+:root[data-motion="reduced"] .file-record-toggle-icon {
+    transition: none;
+  }
+
+:root[data-motion="reduced"] .message-delivery-current .message-delivery-glyph,
+:root[data-motion="reduced"] .message-delivery-current .message-delivery-glyph i,
+:root[data-motion="reduced"] .message-delivery-current .message-delivery-label,
+:root[data-motion="reduced"] .chat-link-readout .chat-link-bars i,
+:root[data-motion="reduced"] .contact-status-dot { animation: none !important; }
+
+:root[data-motion="reduced"] .game-layout::after { animation: none !important; }
+
+:root[data-motion="reduced"] .native-startup-curtain {
+    animation: nativeStartupCurtainReduced 0.42s ease-out both !important;
+  }
+
+:root[data-motion="reduced"] .native-startup-scan,
+:root[data-motion="reduced"] .native-startup-emblem img,
+:root[data-motion="reduced"] .native-startup-emblem-ring,
+:root[data-motion="reduced"] .native-startup-link-fill,
+:root[data-motion="reduced"] .native-startup-node,
+:root[data-motion="reduced"] .native-startup-status {
+    animation: none !important;
+  }
+
+:root[data-motion="reduced"] .native-startup-core {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none !important;
+  }
+
+:root[data-motion="reduced"] .native-startup-link-fill { width: 100%; }
+
+:root[data-motion="reduced"] .native-startup-node { opacity: 0.72; transform: rotate(45deg); }
+
+:root[data-motion="reduced"] .epilogue-archive-fragment-current {
+    animation: none;
+  }
+
+:root[data-motion="reduced"] .epilogue-archive-progress span {
+    transition: none;
+  }
+
+:root[data-motion="reduced"] .protocol-cut-telemetry i,
+:root[data-motion="reduced"] .course-waypoint,
+:root[data-motion="reduced"] .sealed-order-signatures button {
+    transition: none;
+  }
+
+/* Information must remain visible; an instant fade-to-zero is not a static state. */
+:root[data-motion="reduced"] .observer-echo-text,
+:root[data-motion="reduced"] .observer-echo-glyph-early {
+  animation: none !important;
+  opacity: 0.94;
+  filter: none;
+  transform: none;
+}
+:root[data-motion="reduced"] .observer-echo-text::before { display: none; }
+:root[data-motion="reduced"] .star-field-scan { display: none; }
+:root[data-motion="reduced"] .interaction-title-main {
+  animation: none !important;
+  background-position: 50% 50%;
+  opacity: 1;
+  filter: none;
+}
+:root[data-motion="reduced"] .interaction-title-ghost-layer { display: none; }
+:root[data-motion="reduced"] .course-route-segment { animation: none !important; opacity: 1; }
+:root[data-motion="reduced"] .protocol-bus-cell { transition: none; }
+:root[data-motion="reduced"] .reboot-recovery-step { animation: none !important; opacity: 1; }
+:root[data-motion="reduced"] .reboot-fallback-index strong { animation: none !important; }
+:root[data-motion="reduced"] .signal-glitch-frame .chat-header { animation: none !important; }

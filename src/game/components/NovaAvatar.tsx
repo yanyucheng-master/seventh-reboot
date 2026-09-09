@@ -1,3 +1,4 @@
+import { useEffects } from '../effects/EffectsProvider';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useI18n } from '../../i18n';
 import { novaAvatarAssets } from '../assets';
@@ -93,7 +94,7 @@ export function NovaAvatar({
   size = 40,
   className = '',
   transition,
-  reducedMotion = false,
+  reducedMotion: motionOverride,
   residualSignature = false,
   simulateAssetFailure = false,
 }: {
@@ -106,6 +107,8 @@ export function NovaAvatar({
   simulateAssetFailure?: boolean;
 }) {
   const { t } = useI18n();
+  const { reducedMotion: globalReducedMotion } = useEffects();
+  const reducedMotion = motionOverride ?? globalReducedMotion;
   const configuredAsset = simulateAssetFailure ? '/assets/__missing_nova_avatar__.png' : novaAvatarAssets[presentation.base];
   const [readyAsset, setReadyAsset] = useState<string | null>(null);
 

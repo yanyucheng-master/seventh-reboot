@@ -222,7 +222,9 @@ test('08 回读演出英文、manifest 与发布可访问性无泄漏', () => {
   assert.doesNotMatch(html, /user-scalable=no|maximum-scale=1/);
   assert.equal((html.match(/title_wordmark_.*particles/g) ?? []).length, 0);
   const app = fs.readFileSync(path.join(root, 'src/game/GameApp.tsx'), 'utf8');
-  assert.match(app, /prefers-reduced-motion: reduce/);
+  const effects = fs.readFileSync(path.join(root, 'src/game/effects/EffectsProvider.tsx'), 'utf8');
+  assert.match(effects, /prefers-reduced-motion: reduce/);
+  assert.match(app, /useEffects\(\)/);
   assert.match(app, /!reducedMotion && !soft && cue\.haptic/);
 });
 
