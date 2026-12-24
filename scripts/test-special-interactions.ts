@@ -315,12 +315,10 @@ scenario('18 普通、真、坏结局的当前条件可区分', () => {
     firstMessageCorrect: false,
   })), 'normal');
   assert.equal(determineEnding(freshStats({
-    trust: 4,
-    memory: 4,
     acceptFarewell: true,
     finalChoice: 'accept_farewell',
     firstMessageCorrect: true,
-    memoryAnchors: ['first_message', 'n7', 'white_flower', 'goodnight', 'observatory'],
+    recallOutcomes: { n7: 'told', board: 'told', fear: 'told', candy: 'told', dream: 'told' },
   })), 'true');
   assert.equal(determineEnding(freshStats({
     acceptFarewell: false,

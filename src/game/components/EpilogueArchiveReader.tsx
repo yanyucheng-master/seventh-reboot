@@ -7,13 +7,18 @@ const MAX_AUTOPLAY_DELAY_MS = 3200;
 
 export function EpilogueArchiveReader({
   kind,
+  observerName,
   onClose,
 }: {
   kind: EpilogueKind;
+  observerName: string;
   onClose: () => void;
 }) {
   const { locale, t } = useI18n();
-  const nodes = useMemo(() => getLocalizedEpilogueNodes(kind, locale), [kind, locale]);
+  const nodes = useMemo(
+    () => getLocalizedEpilogueNodes(kind, locale, observerName),
+    [kind, locale, observerName],
+  );
   const [visibleCount, setVisibleCount] = useState(1);
   const [autoplay, setAutoplay] = useState(true);
   const currentFragmentRef = useRef<HTMLElement>(null);

@@ -37,8 +37,8 @@ const PHOTO_ARCHIVE_BY_IMAGE: Record<string, string> = {
 const ANOMALY_ARCHIVE_BY_NODE_ID: Record<string, string[]> = {
   'CH04-0223': ['anomaly_hidden_log_nova07'],
   'CH05A-0023': ['anomaly_nova06_warning'],
-  'CH05B-0049': ['anomaly_observer_file', 'profile_truth'],
   'CH05A-0204': ['anomaly_seventh_reboot_file'],
+  'CH05A-0233': ['anomaly_observer_file', 'profile_truth'],
 };
 
 export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
@@ -198,7 +198,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'anomaly',
     title: 'OBSERVER-01',
     description: '建立时间：外部呼叫 07 首次收到回应\n身份类型：外部意识\n舰内定位：不可访问\n回溯范围：外部\n历史同名身份：0',
-    chapter: '第五章：真相（下）',
+    chapter: '第五章：真相（上）',
     order: 250,
   },
   {
@@ -206,7 +206,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'anomaly',
     title: '六次任务失败 / 航迹交叉比对',
     description: '前五次：故障系统各不相同\n共同位置：静默航区 S-7\n共同前兆：舰钟漂移 / 星图校正跳变 / 航迹偏移\n第六次：绕行模拟通过 / 航线修正已提交\n执行结果：第七协议强制回溯',
-    chapter: '第五章：真相（下）',
+    chapter: '第五章：真相（上）',
     order: 260,
   },
   {

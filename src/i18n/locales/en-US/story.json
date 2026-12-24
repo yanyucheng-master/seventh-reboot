@@ -2,7 +2,7 @@
   "version": "V1.0",
   "nodes": {
     "PRO-0001": {
-      "content": "[OBSERVER-01]\nPROTOCOL · Seventh Protocol residual link detected\nREBOOT · Access number: {currentRebootNumber:02}\nLINK · Communications unstable"
+      "content": "[UNREGISTERED]\nPROTOCOL · Seventh Protocol residual link detected\nCALL · External call number: {currentRebootNumber:02}\nLINK · Awaiting external response"
     },
     "PRO-0002": {
       "content": "Residual UNKNOWN-06 message detected"
@@ -39,7 +39,7 @@
       }
     },
     "PRO-0013": {
-      "content": "Good question"
+      "content": "Straight to the point, huh?"
     },
     "PRO-0014": {
       "content": "I'd like to know who you are too"
@@ -93,13 +93,13 @@
       "content": "All right"
     },
     "PRO-0030": {
-      "content": "Response source: external consciousness"
+      "content": "Response source: external consciousness\nExternal identity established: Observer-01"
     },
     "PRO-0031": {
       "content": "Crew registry: no match"
     },
     "PRO-0032": {
-      "content": "Observer-01 authorization does not belong to Aurora crew personnel"
+      "content": "Observer-01: first registration\nAuthorization does not belong to Aurora crew"
     },
     "PRO-0033": {
       "content": "..."
@@ -197,10 +197,10 @@
       }
     },
     "PRO-0062": {
-      "content": "That's the problem"
+      "content": "I'd like to know that, too"
     },
     "PRO-0063": {
-      "content": "It seems to be leaking out of an experimental device"
+      "content": "Of everything I sent out, you're the only one who answered"
     },
     "PRO-0064": {
       "content": "Too early to tell"
@@ -238,8 +238,8 @@
     "PRO-0075": {
       "choices": {
         "PRO-0075__0": "【Are you okay?】",
-        "PRO-0075__1": "【........】",
-        "PRO-0075__2": "【Then why can you still talk to me?】"
+        "PRO-0075__1": "【...】",
+        "PRO-0075__2": "【Then how are you still talking to me?】"
       }
     },
     "PRO-0076": {
@@ -346,155 +346,107 @@
       "content": "Wait"
     },
     "PRO-0111": {
-      "content": "I think I found the reason"
+      "content": "I found its call log"
     },
     "PRO-0112": {
-      "content": "The device recorded a piece of anomalous data"
+      "content": "Seven calls"
     },
     "PRO-0113": {
-      "content": "There's an ID inside it"
+      "content": "The first six all stop at “awaiting response”"
     },
     "PRO-0114": {
-      "content": "It matches your connection ID"
-    },
-    "PRO-0115": {
-      "content": "Wait."
-    },
-    "PRO-0116": {
-      "content": "This line is changing bands on its own."
-    },
-    "PRO-0117": {
-      "content": "All I can hear are three layers of noise on top of each other."
-    },
-    "PRO-0118": {
-      "content": "Live carrier locked automatically."
-    },
-    "PRO-0119": {
-      "content": "...It was almost checking whether you had answered."
+      "content": "The seventh is you"
     },
     "PRO-0120": {
-      "content": "And that's the problem"
-    },
-    "PRO-0121": {
-      "content": "Before the device exploded"
-    },
-    "PRO-0122": {
-      "content": "It already knew you existed"
-    },
-    "PRO-0123": {
-      "content": "That makes no sense"
-    },
-    "PRO-0124": {
-      "content": "None at all"
-    },
-    "PRO-0125": {
-      "content": "Unless..."
+      "content": "And that's where it stops making sense"
     },
     "PRO-0127": {
       "content": "I don't want to scare you"
     },
     "PRO-0128": {
       "choices": {
-        "PRO-0128__0": "【It's okay. Tell me】",
-        "PRO-0128__1": "【I'm not scared】",
-        "PRO-0128__2": "[I fear neither heaven nor earth.]",
-        "PRO-0128__3": "[Why stop halfway through?]"
+        "PRO-0128__0": "【It's okay, tell me】",
+        "PRO-0128__1": "【What could still scare me?】",
+        "PRO-0128__2": "【I fear nothing in heaven or on earth】",
+        "PRO-0128__3": "【Why stop halfway?】"
       }
     },
     "PRO-0129": {
-      "content": "All right"
+      "content": "Okay"
     },
     "PRO-0130": {
-      "content": "Here goes"
+      "content": "Then I'm really going to say it"
     },
     "PRO-0131": {
       "content": "You'd better mean that"
     },
     "PRO-0132": {
-      "content": "Unless"
+      "content": "This device"
     },
     "PRO-0133": {
-      "content": "It has met you before"
+      "content": "I switched it on for the first time today"
     },
     "PRO-0135": {
-      "content": "I know how ridiculous that sounds"
+      "content": "I know how stupid that sounds"
     },
     "PRO-0136": {
-      "content": "But I'm not pulling it out of nowhere"
+      "content": "But the log is right here"
     },
     "PRO-0137": {
-      "content": "There's a note in the log"
-    },
-    "PRO-0138": {
-      "content": "Just one line"
+      "content": "And there's a note at the very end"
     },
     "PRO-0139": {
-      "content": "“Seventh connection successful”"
-    },
-    "PRO-0141": {
-      "content": "That's the problem"
-    },
-    "PRO-0142": {
-      "content": "Today was the first time I ever switched the device on"
-    },
-    "PRO-0144": {
-      "content": "It has already connected successfully six times"
-    },
-    "PRO-0145": {
-      "content": "And every connection was to you"
-    },
-    "PRO-0146": {
-      "content": "..."
+      "content": "“Seventh external call: response received”"
     },
     "PRO-0147": {
       "content": "Do you ever get this feeling?"
     },
     "PRO-0149": {
-      "content": "It's just..."
+      "content": "Like..."
     },
     "PRO-0150": {
-      "content": "You don't feel like someone who appeared out of nowhere"
+      "content": "this line wasn't started just now"
     },
     "PRO-0151": {
-      "content": "You feel more like someone I was supposed to know already"
+      "content": "Like it has been waiting for a long time"
     },
     "PRO-0152": {
       "choices": {
-        "PRO-0152__0": "【I don't feel that】",
-        "PRO-0152__1": "【A little】",
-        "PRO-0152__2": "【You're starting to scare me】",
-        "PRO-0152__3": "[Then you have found me now.]"
+        "PRO-0152__0": "【That's impossible!】",
+        "PRO-0152__1": "【So I'm the first one who answered?】",
+        "PRO-0152__2": "【But this is the first time I've opened this game】",
+        "PRO-0152__3": "【Well, now someone has answered】"
       }
     },
     "PRO-0153": {
-      "content": "All right"
+      "content": "Fine"
     },
     "PRO-0154": {
-      "content": "Maybe I'm the only one having the false-familiarity problem"
+      "content": "I think it's impossible, too. But the log is right here"
     },
     "PRO-0155": {
-      "content": "..."
+      "content": "According to the log, yes"
     },
     "PRO-0156": {
-      "content": "You feel it too?"
+      "content": "Nobody answered the first six"
     },
     "PRO-0157": {
-      "content": "Somehow that makes it worse"
+      "content": "You're the first"
     },
     "PRO-0158": {
-      "content": "Sorry"
+      "content": "Uh..."
     },
     "PRO-0159": {
-      "content": "I didn't mean to"
+      "content": "You have a point"
     },
     "PRO-0160": {
-      "content": "Something here just feels very wrong"
+      "content": "But something really is off here"
     },
     "PRO-0161": {
-      "content": "Maybe I've gone too long without talking to anyone"
+      "content": "Why nobody answered the first six times"
     },
     "PRO-0162": {
-      "content": "And started imagining things"
+      "content": "I don't know yet"
     },
     "PRO-0164": {
       "content": "Still"
@@ -549,11 +501,10 @@
     },
     "CH01-0009": {
       "choices": {
-        "CH01-0009__0": "【Are you okay?】",
+        "CH01-0009__0": "【Did anything happen last night?】",
         "CH01-0009__1": "【Did you sleep well?】",
-        "CH01-0009__2": "【What was outside the observation window last night?】",
-        "CH01-0009__3": "【I waited for you all night, you know】",
-        "CH01-0009__4": "[Alien monster? Is it?]"
+        "CH01-0009__2": "【That thing outside the window. Was it an alien monster?】",
+        "CH01-0009__3": "【I waited for you all night】"
       }
     },
     "CH01-0010": {
@@ -575,10 +526,10 @@
       "content": "That's the best answer I can give"
     },
     "CH01-0016": {
-      "content": "Not an alien monster"
+      "content": "Sorry, not the alien monster you were hoping for"
     },
     "CH01-0017": {
-      "content": "Though for one second, I genuinely thought it might be"
+      "content": "Though I did wonder for a second"
     },
     "CH01-0018": {
       "content": "You make it sound like I owe you a read receipt"
@@ -664,7 +615,7 @@
         "CH01-0044__0": "【Terrifying】",
         "CH01-0044__1": "【It's kind of cute】",
         "CH01-0044__2": "【Who put the eyes on it?】",
-        "CH01-0044__3": "[Alien monster!]"
+        "CH01-0044__3": "【Alien monster!】"
       }
     },
     "CH01-0045": {
@@ -679,6 +630,15 @@
     "CH01-0048": {
       "content": "Is your sense of aesthetics bugged?"
     },
+    "CH01-0211": {
+      "content": "Don't laugh"
+    },
+    "CH01-0212": {
+      "content": "For a second I genuinely thought so too"
+    },
+    "CH01-0213": {
+      "content": "There's something I have to confess"
+    },
     "CH01-0049": {
       "content": "That question"
     },
@@ -686,10 +646,10 @@
       "content": "Has a slightly embarrassing answer"
     },
     "CH01-0051": {
-      "content": "I put the eyes on it"
+      "content": "I'm the one who stuck those eyes on"
     },
     "CH01-0052": {
-      "content": "The day before"
+      "content": "I did it a few days ago"
     },
     "CH01-0053": {
       "content": "And then I genuinely forgot"
@@ -698,7 +658,7 @@
       "content": "In other words"
     },
     "CH01-0055": {
-      "content": "I was scared by yesterday's version of me"
+      "content": "I was scared by the me from a few days ago"
     },
     "CH01-0056": {
       "content": "When Old Huo from maintenance found out"
@@ -713,7 +673,7 @@
       "content": "Honestly"
     },
     "CH01-0060": {
-      "content": "I was a little worried yesterday"
+      "content": "I was a little worried when I woke up today"
     },
     "CH01-0062": {
       "content": "I was worried you might be gone"
@@ -722,7 +682,7 @@
       "choices": {
         "CH01-0063__0": "【I'm still here, aren't I?】",
         "CH01-0063__1": "【What happened?】",
-        "CH01-0063__2": "[I will keep pretending I did not hear that.]"
+        "CH01-0063__2": "【I will keep pretending I did not hear that.】"
       }
     },
     "CH01-0064": {
@@ -814,7 +774,7 @@
       "content": "Even the ship's clocks slowly drift out here"
     },
     "CH01-0094": {
-      "content": "So the Deep-Space Navigation Stabilization Core recalibrates our time standard every day"
+      "content": "So we recalibrate our clocks every single day"
     },
     "CH01-0096": {
       "content": "Normal communications lag so badly it's like mailing a letter to the future"
@@ -866,7 +826,7 @@
         "CH01-0115__0": "【I used to】",
         "CH01-0115__1": "【No】",
         "CH01-0115__2": "【I have one now】",
-        "CH01-0115__3": "[I hate pets.]"
+        "CH01-0115__3": "【I hate pets.】"
       }
     },
     "CH01-0116": {
@@ -906,7 +866,7 @@
       "content": "He was so fat he probably violated building codes"
     },
     "CH01-0128": {
-      "content": "N7"
+      "content": "His name was N7"
     },
     "CH01-0129": {
       "content": "Sounds like some high-end navigation designation, doesn't it?"
@@ -1022,7 +982,7 @@
       "content": "If it's still alive tonight\nI'll come back and pass judgment"
     },
     "CH01-0165": {
-      "content": "Legally? No"
+      "content": "He would"
     },
     "CH01-0167": {
       "content": "Hello?"
@@ -1232,16 +1192,16 @@
     },
     "CH02-0023": {
       "choices": {
-        "CH02-0023__0": "【Classic】",
-        "CH02-0023__1": "【Way too real】",
-        "CH02-0023__2": "【And then reality punched you?】"
+        "CH02-0023__0": "【Serves you right】",
+        "CH02-0023__1": "【Too real】",
+        "CH02-0023__2": "【And then reality punched you in the face?】"
       }
     },
     "CH02-0024": {
-      "content": "Don't say that like you're speaking from experience"
+      "content": "Hey?!"
     },
     "CH02-0025": {
-      "content": "Though I strongly suspect you are"
+      "content": "Just you wait"
     },
     "CH02-0026": {
       "content": "Right?"
@@ -1268,11 +1228,12 @@
       "content": "I'm now seriously convinced"
     },
     "CH02-0034": {
-      "content": "The dream system and the reality system are missing a synchronization protocol"
+      "content": "My dreams and reality aren't synced at all"
     },
     "CH02-0035": {
       "choices": {
-        "CH02-0035__0": "【Hahahahaha】"
+        "CH02-0035__0": "【Hahahaha】",
+        "CH02-0035__1": "【How did the dream meeting go?】"
       }
     },
     "CH02-0036": {
@@ -1281,6 +1242,15 @@
     "CH02-0037": {
       "content": "I'm remembering this"
     },
+    "CH02-0243": {
+      "content": "It went beautifully"
+    },
+    "CH02-0244": {
+      "content": "The captain even praised me"
+    },
+    "CH02-0245": {
+      "content": "That should have been my first clue"
+    },
     "CH02-0038": {
       "content": "Anyway"
     },
@@ -1288,12 +1258,12 @@
       "content": "Something strange happened today"
     },
     "CH02-0040": {
-      "content": "I had a dream"
+      "content": "It's about that dream"
     },
     "CH02-0041": {
       "choices": {
         "CH02-0041__0": "【Isn't that normal?】",
-        "CH02-0041__1": "[You just sleep too much.]"
+        "CH02-0041__1": "【You just sleep too much】"
       }
     },
     "CH02-0042": {
@@ -1346,12 +1316,9 @@
       "content": "But I couldn't hear what you said"
     },
     "CH02-0057": {
-      "content": "It's strange"
+      "content": "It should have been frightening"
     },
     "CH02-0058": {
-      "content": "It was only a dream"
-    },
-    "CH02-0059": {
       "content": "But when I woke up"
     },
     "CH02-0060": {
@@ -1368,30 +1335,6 @@
     },
     "CH02-0064": {
       "content": "But I'm not as afraid of falling asleep now"
-    },
-    "CH02-0065": {
-      "content": "But it didn't feel like a normal dream either"
-    },
-    "CH02-0066": {
-      "content": "There was always one sentence I couldn't make out"
-    },
-    "CH02-0067": {
-      "content": "All that remained was you by the observation window"
-    },
-    "CH02-0068": {
-      "content": "As if you were waiting for me to remember something"
-    },
-    "CH02-0069": {
-      "content": "But the harder I tried"
-    },
-    "CH02-0070": {
-      "content": "The blurrier it got"
-    },
-    "CH02-0071": {
-      "content": "Never mind"
-    },
-    "CH02-0072": {
-      "content": "I won't scare you with it yet"
     },
     "CH02-0073": {
       "content": "I'm going to the observatory to clear my head"
@@ -1449,13 +1392,13 @@
       "content": "But sometimes I still just stand there staring"
     },
     "CH02-0091": {
-      "content": "Like now"
+      "content": "When I look at these stars, I always wonder"
     },
     "CH02-0092": {
-      "content": "Whether somewhere beyond those stars"
+      "content": "if somewhere behind them"
     },
     "CH02-0093": {
-      "content": "Someone else might be looking up too"
+      "content": "someone else is looking up, too"
     },
     "CH02-0094": {
       "choices": {
@@ -1514,7 +1457,7 @@
         "CH02-0110__0": "【Why are you asking that all of a sudden?】",
         "CH02-0110__1": "【I'd just recover the memory】",
         "CH02-0110__2": "【I'd let it be】",
-        "CH02-0110__3": "[It makes no difference to me.]"
+        "CH02-0110__3": "【It makes no difference to me.】"
       }
     },
     "CH02-0111": {
@@ -1575,7 +1518,7 @@
       "content": "Though I forget it all the time anyway"
     },
     "CH02-0130": {
-      "content": "But there's something stranger"
+      "content": "Something else makes even less sense"
     },
     "CH02-0131": {
       "content": "I remember"
@@ -1611,7 +1554,7 @@
       }
     },
     "CH02-0141": {
-      "content": "How did you know I'd think of him?"
+      "content": "How did you know I'd think of him"
     },
     "CH02-0142": {
       "content": "All right"
@@ -1626,7 +1569,7 @@
       "content": "So I guess I get to declare the account closed by myself"
     },
     "CH02-0146": {
-      "content": "That's strange"
+      "content": "Come to think of it"
     },
     "CH02-0147": {
       "content": "I feel like I once saved one for someone"
@@ -1671,7 +1614,7 @@
       "choices": {
         "CH02-0160__0": "【Get some rest】",
         "CH02-0160__1": "【You've had a long day】",
-        "CH02-0160__2": "[Navigators do maintenance too?]"
+        "CH02-0160__2": "【Navigators do maintenance too?】"
       }
     },
     "CH02-0161": {
@@ -1695,17 +1638,17 @@
     "CH02-0167": {
       "choices": {
         "CH02-0167__0": "【What is it?】",
-        "CH02-0167__1": "【You haven't seemed like yourself lately】"
+        "CH02-0167__1": "【Why so mysterious?】"
       }
     },
     "CH02-0169": {
-      "content": "I was going to pretend nothing was wrong"
+      "content": "I was going to act like it was nothing"
     },
     "CH02-0170": {
-      "content": "You noticed too?"
+      "content": "Because I can't really explain it myself"
     },
     "CH02-0171": {
-      "content": "Then maybe I really am not imagining it"
+      "content": "That's why I never said anything"
     },
     "CH02-0172": {
       "content": "Lately I keep having this feeling"
@@ -1778,10 +1721,7 @@
       "content": "Sometimes even seeing one of your messages"
     },
     "CH02-0194": {
-      "content": "Gives me a very strange feeling"
-    },
-    "CH02-0195": {
-      "content": "Like I've already read it"
+      "content": "I feel as if I have already read them"
     },
     "CH02-0196": {
       "content": "More than once"
@@ -1796,10 +1736,10 @@
       "content": "It should be impossible"
     },
     "CH02-0200": {
-      "content": "Never mind"
+      "content": "All right. If I keep going"
     },
     "CH02-0201": {
-      "content": "Maybe I'm just sleep-deprived"
+      "content": "you'll be sending me to the med bay"
     },
     "CH02-0202": {
       "content": "Oh, right"
@@ -1811,12 +1751,12 @@
       "content": "And saw an orange cat plush"
     },
     "CH02-0205": {
-      "content": "It made me think of N7"
+      "content": "Guess who it made me think of?"
     },
     "CH02-0206": {
       "choices": {
         "CH02-0206__0": "【The cat who was so fat he violated building codes?】",
-        "CH02-0206__1": "【You told me about him】"
+        "CH02-0206__1": "【N7?】"
       }
     },
     "CH02-0207": {
@@ -1829,43 +1769,59 @@
       "content": "That does sound exactly like something I'd say"
     },
     "CH02-0210": {
-      "content": "You remember even that?"
+      "content": "Did I ever tell you about him?"
     },
     "CH02-0211": {
-      "content": "Did I really tell you about him?"
+      "content": "Why don't I remember that?"
     },
     "CH02-0214": {
-      "content": "Did I tell you about N7?"
+      "content": "Did I really tell you about N7?"
     },
     "CH02-0215": {
       "choices": {
-        "CH02-0215__0": "【Yes. You even told me his name was N7】",
-        "CH02-0215__1": "【I remember you mentioning him】"
+        "CH02-0215__0": "【I remember you mentioning him】",
+        "CH02-0215__1": "【Maybe I mixed it up】",
+        "CH02-0215__2": "【You did. You even told me why he's called N7】"
       }
     },
     "CH02-0216": {
-      "content": "You even remember his name"
+      "content": "You even remember where the name came from"
     },
     "CH02-0217": {
-      "content": "You don't sound completely sure"
+      "content": "You sound so sure"
     },
     "CH02-0218": {
-      "content": "But for some reason"
+      "content": "Then I really did tell you"
     },
     "CH02-0219": {
-      "content": "I don't think you're lying to me"
+      "content": "You'd have no reason to lie about that"
+    },
+    "CH02-0246": {
+      "content": "Yeah?"
+    },
+    "CH02-0247": {
+      "content": "That's a relief"
+    },
+    "CH02-0248": {
+      "content": "I thought something was wrong with my head"
+    },
+    "CH02-0249": {
+      "content": "But then how do you know he was called N7..."
+    },
+    "CH02-0250": {
+      "content": "I must have let it slip some day"
     },
     "CH02-0220": {
-      "content": "That's strange"
+      "content": "I've been digging through my head"
     },
     "CH02-0221": {
-      "content": "I don't remember it at all"
+      "content": "There's nothing there at all"
     },
     "CH02-0222": {
       "choices": {
         "CH02-0222__0": "【Your memory is getting worse】",
         "CH02-0222__1": "【It's okay. I remember】",
-        "CH02-0222__2": "[Is your sleep really that bad?]"
+        "CH02-0222__2": "【Is your sleep really that bad?】"
       }
     },
     "CH02-0223": {
@@ -1919,7 +1875,7 @@
       "content": "Nova is offline"
     },
     "CH02-0242": {
-      "content": "Give one back to them."
+      "content": "Give them one back"
     },
     "CH03-0002": {
       "content": "Day Four, 08:02"
@@ -1946,7 +1902,7 @@
       "choices": {
         "CH03-0009__0": "【How did it survive?】",
         "CH03-0009__1": "【Are you going to report it?】",
-        "CH03-0009__2": "[That is strange.]"
+        "CH03-0009__2": "【That is strange.】"
       }
     },
     "CH03-0010": {
@@ -1976,8 +1932,11 @@
     "CH03-0018": {
       "content": "At least let it exist for a little while before someone puts it in quarantine"
     },
-    "CH03-0019": {
-      "content": "Strange, isn't it?"
+    "CH03-0252": {
+      "content": "So I didn't report it"
+    },
+    "CH03-0253": {
+      "content": "Don't tell the captain"
     },
     "CH03-0020": {
       "content": "A flower that should never have survived"
@@ -2214,7 +2173,7 @@
       "content": "Whether this thing legally qualifies as food"
     },
     "CH03-0091": {
-      "content": "I'll show you"
+      "content": "It could go up against my own cooking"
     },
     "CH03-0094": {
       "content": "Don't ask\nOfficially, this was a research accident"
@@ -2239,11 +2198,15 @@
     },
     "CH03-0101": {
       "choices": {
-        "CH03-0101__0": "【Did you get a clear look?】"
+        "CH03-0101__0": "【Did you get a clear look?】",
+        "CH03-0101__1": "【Could it be a reflection?】"
       }
     },
     "CH03-0102": {
       "content": "It could still be a reflection"
+    },
+    "CH03-0254": {
+      "content": "I'd like it to be"
     },
     "CH03-0103": {
       "content": "The observation window does that sometimes"
@@ -2292,7 +2255,7 @@
       "content": "The door controls are responding slowly"
     },
     "CH03-0118": {
-      "content": "I'm already doing enough of that myself"
+      "content": "I really want to tell it to hurry up"
     },
     "CH03-0119": {
       "content": "You're impressively calm"
@@ -2322,103 +2285,103 @@
       "content": "Right?"
     },
     "CH03-0129": {
-      "content": "Never mind"
+      "content": "..."
     },
     "CH03-0130": {
-      "content": "Forget I said anything"
+      "content": "Whatever that was"
     },
     "CH03-0131": {
-      "content": "Don't make that face"
+      "content": "I'm getting out of the observatory first"
     },
     "CH03-0132": {
-      "content": "Obviously I can't see your face"
-    },
-    "CH03-0133": {
-      "content": "But I can imagine it"
-    },
-    "CH03-0134": {
-      "content": "That exact expression"
-    },
-    "CH03-0135": {
-      "content": "The “great, she's finally losing it” look"
-    },
-    "CH03-0136": {
       "content": "18:23"
     },
+    "CH03-0133": {
+      "content": "Wait"
+    },
+    "CH03-0134": {
+      "content": "The door is scanning me again"
+    },
+    "CH03-0135": {
+      "content": "Identity signal conflict detected"
+    },
+    "CH03-0136": {
+      "content": "Observatory / transition chamber: Duplicate life sign detected\nSafety isolation started"
+    },
     "CH03-0137": {
-      "content": "Observation-room isolation door locked abnormally."
+      "content": "The inner door closed"
     },
     "CH03-0138": {
-      "content": "Wait."
+      "content": "The outer one didn't open"
     },
     "CH03-0139": {
-      "content": "The door has trapped me in the middle transition chamber."
+      "content": "I'm stuck in between"
     },
     "CH03-0140": {
-      "content": "The system says there are two life signs inside, so it refuses automatic equalization."
+      "content": "That image is still inside\nIt didn't follow me"
     },
     "CH03-0141": {
-      "content": "OBSERVATION-ROOM ISOLATION / MANUAL EQUALIZATION||OBSERVATORY · 71 kPa\nTRANSITION CHAMBER · 84 kPa / LIVE-07 located here\nMAIN CORRIDOR · 101 kPa\nANOMALY · Duplicate life signal detected in observatory\nSAFETY · Isolate the anomalous chamber; equalize the occupied chamber with the main corridor\nWARNING · Purging the transition chamber will directly endanger LIVE-07"
+      "content": "Observatory Isolation Door / Manual Equalization||Observatory: 71 kPa\nTransition chamber: 84 kPa / LIVE-07 is here\nMain corridor: 101 kPa\nAnomaly: Duplicate life sign in the observatory\nSafety rule: Isolate the anomalous chamber, then equalize the occupied chamber with the main corridor\nWarning: Purging the transition chamber directly endangers LIVE-07"
     },
     "CH03-0142": {
-      "content": "I'm in the middle."
+      "content": "I'm in the middle"
     },
     "CH03-0143": {
-      "content": "Seal the observatory behind me, then connect my side to the main corridor."
+      "content": "Seal the observatory behind me, then open my side to the main corridor"
     },
     "CH03-0144": {
-      "content": "Observation isolation and manual equalization"
+      "content": "Observation Room Isolation and Manual Equalization"
     },
     "CH03-0145": {
       "content": "Observatory isolated\nTransition chamber equalized with main corridor"
     },
     "CH03-0146": {
-      "content": "The door is open."
+      "content": "The door's open"
     },
     "CH03-0147": {
-      "content": "That other \"me\" was still standing inside."
+      "content": "That image is still standing where it was"
     },
     "CH03-0148": {
       "content": "Observatory isolated\nEqualization delayed\nLIVE-07 brief hypoxia detected"
     },
     "CH03-0149": {
-      "content": "Cough..."
+      "content": "*cough*..."
     },
     "CH03-0150": {
-      "content": "I'm out."
+      "content": "I'm out"
     },
     "CH03-0151": {
-      "content": "Don't hang up. I can still see her standing in there."
+      "content": "Don't hang up. I can still see that image in there"
     },
     "CH03-0152": {
-      "content": "Transition-chamber pressure falling rapidly."
+      "content": "Transition chamber pressure falling fast"
     },
     "CH03-0153": {
-      "content": "Not that side."
+      "content": "Not that side"
     },
     "CH03-0154": {
-      "content": "I'm in the mid-"
+      "content": "I'm in the mid—"
     },
     "CH03-0155": {
-      "content": "LIVE-07 LIFE SIGNAL LOST"
+      "content": "LIVE-07 life sign lost"
     },
     "CH03-0156": {
-      "content": "Seventh Protocol has assumed observation-room and navigation authority."
+      "content": "Seventh Protocol has taken over observatory and navigation access"
     },
     "CH03-0157": {
       "content": "Early Termination: Seventh Mission Failed"
     },
     "CH03-0158": {
-      "content": "Aurora mission continuity: UNSUSTAINABLE"
+      "content": "Aurora mission continuity: Cannot be maintained"
     },
     "CH03-0159": {
-      "content": "Protective rollback request submitted."
+      "content": "Protective rollback request submitted"
     },
     "CH03-0160": {
-      "content": "Current transmission records are being erased."
+      "content": "Clearing current message log"
     },
     "CH03-0161": {
-      "content": "TIME: UNCONFIRMED"
+      "content": "Time: Unconfirmed"
     },
     "CH03-0162": {
       "content": "18:26"
@@ -2453,10 +2416,10 @@
       "content": "Thank God"
     },
     "CH03-0172": {
-      "content": "I'm still a little short of breath."
+      "content": "I'm still a little out of breath"
     },
     "CH03-0173": {
-      "content": "But much better than before."
+      "content": "But much better than before"
     },
     "CH03-0174": {
       "content": "The system just cut out"
@@ -2465,16 +2428,16 @@
       "content": "I thought we'd lost the connection"
     },
     "CH03-0176": {
-      "content": "I still don't know why"
+      "content": "I still don't know why it happened"
     },
     "CH03-0177": {
-      "content": "But something appeared in the comm log"
+      "content": "This just showed up in the comm log"
     },
     "CH03-0178": {
-      "content": "You should see it yourself"
+      "content": "You should see it for yourself"
     },
     "CH03-0179": {
-      "content": "comm_log.txt||Connection established\nConnection established\nConnection established\nConnection established\nConnection established\nConnection established\nConnection established\nSeventh connection successful"
+      "content": "comm_log.txt||External call 01: No response\nExternal call 02: No response\nExternal call 03: No response\nExternal call 04: No response\nExternal call 05: No response\nExternal call 06: No response\nExternal call 07: Response received\nExternal identity: Observer-01 / first established"
     },
     "CH03-0180": {
       "content": "Protocol Fragment: SEVENTH_PROTOCOL||Purpose: Aurora mission-state protection\nExecution medium: ████\nArea of effect: ████\nTrigger condition: irreversible mission failure\nRecovery method: localized ████\nCognitive protection: enabled\nDefault retained objects: minimum essential mission data\nAnomalous retained object: UNKNOWN\nCurrent status: repeated activation"
@@ -2483,31 +2446,25 @@
       "content": "Energy-Routing Anomaly||Registered module: Deep-Space Navigation Stabilization Core\nPublic function: Silent Expanse navigation synchronization / vessel-reference stabilization\nRecorded interval: 0.8 seconds after unknown mission-ending event\nPeak draw: 47% of available reserve energy\nPublic structural location: central core section\nAnomalous sublayer: absent from crew-accessible schematics\nSublayer designation: LOCAL PHASE A▇▇▇ / SEALED"
     },
     "CH03-0182": {
-      "content": "I know the Deep-Space Navigation Stabilization Core"
+      "content": "The Deep-Space Navigation Stabilization Core?"
     },
     "CH03-0183": {
-      "content": "Normally it just calibrates the ship clocks and navigation reference frame"
+      "content": "Normally all it does is calibrate the ship's clocks and the course reference"
     },
     "CH03-0184": {
-      "content": "But according to this, it pulled almost half the reserve grid's energy"
+      "content": "But in this record, it pulled almost half the power out of the backup grid"
     },
     "CH03-0185": {
-      "content": "And that sublayer doesn't exist on any schematic the crew can access"
-    },
-    "CH03-0191": {
-      "content": "Keep reading"
-    },
-    "CH03-0192": {
-      "content": "Final Log Entry||Seventh connection successful"
+      "content": "And where that power went isn't on any plan the crew can see"
     },
     "CH03-0193": {
-      "content": "That sentence again"
+      "content": "Seventh call. Seventh Protocol"
     },
     "CH03-0194": {
       "content": "It's only day four"
     },
     "CH03-0195": {
-      "content": "And I'm already starting to hate the number seven"
+      "content": "and I already hate the number seven"
     },
     "CH03-0196": {
       "choices": {
@@ -2571,9 +2528,9 @@
     },
     "CH03-0215": {
       "choices": {
-        "CH03-0215__0": "【Don't be afraid】",
+        "CH03-0215__0": "【Don't be scared】",
         "CH03-0215__1": "【I'm here】",
-        "CH03-0215__2": "【There has to be an explanation】"
+        "CH03-0215__2": "【There has to be a reason】"
       }
     },
     "CH03-0216": {
@@ -2628,7 +2585,7 @@
       "choices": {
         "CH03-0232__0": "【I will】",
         "CH03-0232__1": "【Of course】",
-        "CH03-0232__2": "[I do not know.]"
+        "CH03-0232__2": "【I don't know】"
       }
     },
     "CH03-0233": {
@@ -2638,13 +2595,28 @@
       "content": "Then I'll trust you this once"
     },
     "CH03-0235": {
-      "content": "You answered very quickly"
+      "content": "You sound so sure"
     },
     "CH03-0236": {
       "content": "But... thank you"
     },
+    "CH03-0258": {
+      "content": "...Well, that's honest"
+    },
+    "CH03-0259": {
+      "content": "Then just promise you'll try"
+    },
     "CH03-0237": {
       "content": "Good"
+    },
+    "CH03-0255": {
+      "content": "Even if I don't believe it myself by then"
+    },
+    "CH03-0256": {
+      "content": "Even if I don't want to hear it"
+    },
+    "CH03-0257": {
+      "content": "You still have to say it"
     },
     "CH03-0238": {
       "content": "Because I'm starting to feel"
@@ -2694,7 +2666,7 @@
       "content": "Day Five, 09:18"
     },
     "CH04-0003": {
-      "content": "New message received"
+      "content": "That's odd...\nWhy is there an anonymous channel here?"
     },
     "CH04-0004": {
       "content": "Hello"
@@ -2801,34 +2773,34 @@
       "content": "How?"
     },
     "CH04-0036": {
-      "content": "I'm sorry"
+      "content": "..."
     },
     "CH04-0037": {
-      "content": "I'm not saying I don't believe you"
+      "content": "Sorry. It's not that I don't believe you"
     },
     "CH04-0038": {
-      "content": "This is just incredibly strange"
+      "content": "This is just really strange"
     },
     "CH04-0039": {
-      "content": "And according to the records"
+      "content": "And the records say"
     },
     "CH04-0040": {
-      "content": "I only came out of short-term stasis yesterday"
+      "content": "that for the past 72 hours"
     },
     "CH04-0041": {
-      "content": "The stasis record says seventy-two hours"
+      "content": "I've been on duty as usual"
     },
     "CH04-0042": {
-      "content": "But there are huge gaps in the comm logs"
+      "content": "But as far as the system knows, this channel was never opened"
     },
     "CH04-0043": {
-      "content": "As if someone deleted them"
+      "content": "There's just a gap in the comm log\nAs if only the parts about you had been cut out"
     },
     "CH04-0044": {
-      "content": "If we really know each other"
+      "content": "If we do know each other"
     },
     "CH04-0045": {
-      "content": "Then you should know something I've never told anyone else"
+      "content": "then you should know something I've never told anyone"
     },
     "CH04-0046": {
       "content": "Contact alert response elevated"
@@ -2908,17 +2880,41 @@
       "content": "I'm genuinely scared right now"
     },
     "CH04-0070": {
-      "content": "What about this one?\nDo you remember his name?"
+      "content": "Do you remember him?"
     },
     "CH04-0071": {
       "choices": {
         "CH04-0071__0": "【His name is N7】",
-        "CH04-0071__1": "[I do not remember.]",
-        "CH04-0071__2": "[It was your cat.]"
+        "CH04-0071__1": "【I don't remember】",
+        "CH04-0071__2": "【He's your cat】"
       }
     },
     "CH04-0072": {
       "content": "..."
+    },
+    "CH04-0224": {
+      "content": "...He is"
+    },
+    "CH04-0225": {
+      "content": "Do you know his name?"
+    },
+    "CH04-0226": {
+      "choices": {
+        "CH04-0226__0": "【N7】",
+        "CH04-0226__1": "【...I can't think of it right now】"
+      }
+    },
+    "CH04-0227": {
+      "content": "It's all right"
+    },
+    "CH04-0228": {
+      "content": "At least you didn't make one up"
+    },
+    "CH04-0229": {
+      "content": "...Okay"
+    },
+    "CH04-0230": {
+      "content": "At least you didn't invent a name to please me"
     },
     "CH04-0074": {
       "content": "N7 was my cat"
@@ -2936,13 +2932,13 @@
       "content": "So..."
     },
     "CH04-0079": {
-      "content": "We really do know each other?"
+      "content": "We really know each other?\nHow do you know about N7?"
     },
     "CH04-0080": {
       "choices": {
         "CH04-0080__0": "【You told me】",
-        "CH04-0080__1": "【You just forgot】",
-        "CH04-0080__2": "【I never forgot】"
+        "CH04-0080__1": "【Your amnesia is getting worse】",
+        "CH04-0080__2": "【I've remembered it all along】"
       }
     },
     "CH04-0081": {
@@ -2952,16 +2948,16 @@
       "content": "This is worse than I thought"
     },
     "CH04-0083": {
-      "content": "“Just forgot”"
+      "content": "Amnesia?"
     },
     "CH04-0084": {
-      "content": "You make it sound so easy"
+      "content": "I've never had that\nEvery medical report I've had came back clean"
     },
     "CH04-0085": {
-      "content": "But if that's true"
+      "content": "But if it's true"
     },
     "CH04-0086": {
-      "content": "Then N7 may not be the only thing I've lost"
+      "content": "then this may not be the only thing I've forgotten"
     },
     "CH04-0087": {
       "content": "..."
@@ -3031,25 +3027,25 @@
     },
     "CH04-0109": {
       "choices": {
-        "CH04-0109__0": "【Who is the other authenticator?】",
-        "CH04-0109__1": "【How can the system have two of you?】",
-        "CH04-0109__2": "[What can I do?]"
+        "CH04-0109__0": "【Who's the other one?】",
+        "CH04-0109__1": "【Do I have to authenticate?】",
+        "CH04-0109__2": "【What can I do?】"
       }
     },
     "CH04-0110": {
-      "content": "It says it's me"
+      "content": "It's “me” again..."
     },
     "CH04-0111": {
-      "content": "You don't need to do anything yet\nI want to figure out why it recorded two of me first"
+      "content": "You don't need to do anything yet\nI want to find out why it has two of me on record first"
     },
     "CH04-0112": {
-      "content": "A normal system couldn't"
+      "content": "A normal system wouldn't accept two authentications from the same person"
     },
     "CH04-0113": {
-      "content": "Unless it didn't record two versions of “me”"
+      "content": "These two signatures were made at different times"
     },
     "CH04-0114": {
-      "content": "But two authentications left at different times"
+      "content": "The system treated them as two separate people"
     },
     "CH04-0115": {
       "content": "It says:"
@@ -3064,13 +3060,13 @@
       "content": "Secondary authentication source verified"
     },
     "CH04-0119": {
-      "content": "Navigation-Continuity Signature Routing||Routine receiver: NAVIGATION DATABASE\nMirrored receiver: STABILITY CORE / SEALED SUBLAYER\nSignature purpose: HUMAN CONTINUITY REFERENCE\nTrue module designation: LOCAL PHASE ANCHOR C▇▇▇\nCrew access authorization: none"
+      "content": "Navigation-Continuity Signature Routing||Routine receiver: NAVIGATION DATABASE\nMirrored receiver: STABILITY CORE / SEALED SUBLAYER\nSignature purpose: HUMAN CONTINUITY REFERENCE\nTrue module designation: LOCAL PHASE ANCHOR C▇▇▇\nAccess required: LEVEL 6"
     },
     "CH04-0120": {
-      "content": "Every routine navigation signature I've submitted was duplicated"
+      "content": "LEVEL 6?"
     },
     "CH04-0121": {
-      "content": "And sent to the hidden sublayer from that energy record"
+      "content": "And it goes to the same place that power record pointed to"
     },
     "CH04-0123": {
       "content": "Communications archive restored"
@@ -3083,11 +3079,18 @@
     },
     "CH04-0126": {
       "choices": {
-        "CH04-0126__0": "【Is this your file?】"
+        "CH04-0126__0": "【Is this your file?】",
+        "CH04-0126__1": "【Nice photo】"
       }
     },
     "CH04-0127": {
       "content": "...It's mine"
+    },
+    "CH04-0231": {
+      "content": "They took it on my first day"
+    },
+    "CH04-0232": {
+      "content": "I could barely keep my eyes open"
     },
     "CH04-0128": {
       "content": "But the system never registers the same person twice"
@@ -3096,7 +3099,7 @@
       "content": "Wait"
     },
     "CH04-0131": {
-      "content": "My head suddenly hurts\nI think an image just flashed through it"
+      "content": "My head hurts all of a sudden\nI think I just saw something for a second"
     },
     "CH04-0132": {
       "choices": {
@@ -3148,8 +3151,8 @@
     },
     "CH04-0147": {
       "choices": {
-        "CH04-0147__0": "[Those are memories from the last few days?]",
-        "CH04-0147__1": "[Do you remember saying that?]"
+        "CH04-0147__0": "【Those are memories from the last few days?】",
+        "CH04-0147__1": "【Do you remember saying that?】"
       }
     },
     "CH04-0148": {
@@ -3167,6 +3170,70 @@
     "CH04-0152": {
       "content": "It must have happened sometime in the last few days"
     },
+    "CH04-0233": {
+      "content": "15:20"
+    },
+    "CH04-0234": {
+      "content": "Something lighter"
+    },
+    "CH04-0235": {
+      "content": "I just came through the service passage"
+    },
+    "CH04-0236": {
+      "content": "There's a maintenance panel hanging there with two eyes stuck on it"
+    },
+    "CH04-0237": {
+      "content": "Old Huo swears I did it"
+    },
+    "CH04-0238": {
+      "content": "Am I really that bored?"
+    },
+    "CH04-0239": {
+      "choices": {
+        "CH04-0239__0": "【Old Huo must be mistaken】",
+        "CH04-0239__1": "【You did stick them on】",
+        "CH04-0239__2": "【Maybe it really was an alien monster】"
+      }
+    },
+    "CH04-0240": {
+      "content": "Right?"
+    },
+    "CH04-0241": {
+      "content": "I'm going straight back to argue my case"
+    },
+    "CH04-0242": {
+      "content": "This time I'm in the right"
+    },
+    "CH04-0243": {
+      "content": "..."
+    },
+    "CH04-0244": {
+      "content": "How do you know?"
+    },
+    "CH04-0245": {
+      "content": "I told you that myself?"
+    },
+    "CH04-0246": {
+      "content": "And I just had a whole fight with Old Huo about it"
+    },
+    "CH04-0247": {
+      "content": "Great"
+    },
+    "CH04-0248": {
+      "content": "Now I have to apologize"
+    },
+    "CH04-0249": {
+      "content": "Good point"
+    },
+    "CH04-0250": {
+      "content": "First contact with humanity"
+    },
+    "CH04-0251": {
+      "content": "and this is what they do?"
+    },
+    "CH04-0252": {
+      "content": "No, Old Huo is still the better suspect"
+    },
     "CH04-0153": {
       "content": "18:33"
     },
@@ -3176,7 +3243,7 @@
     "CH04-0155": {
       "choices": {
         "CH04-0155__0": "【Because of N7?】",
-        "CH04-0155__1": "【You finally believe me?】",
+        "CH04-0155__1": "【So you finally believe me?】",
         "CH04-0155__2": "【You don't have to force yourself】"
       }
     },
@@ -3184,13 +3251,13 @@
       "content": "Not just N7"
     },
     "CH04-0157": {
-      "content": "It's the way you talk about those things"
+      "content": "It's the way you tell me things"
     },
     "CH04-0158": {
-      "content": "It doesn't sound invented"
+      "content": "It doesn't sound made up"
     },
     "CH04-0159": {
-      "content": "It sounds remembered"
+      "content": "You know things I've forgotten better than I do"
     },
     "CH04-0160": {
       "content": "Don't make me sound impossible to deal with"
@@ -3202,10 +3269,10 @@
       "content": "But try to understand"
     },
     "CH04-0163": {
-      "content": "Waking up to find a stranger insisting they're an old friend"
+      "content": "A huge piece of my message log is suddenly gone"
     },
     "CH04-0164": {
-      "content": "Would make anyone suspicious"
+      "content": "Anyone would be on guard, right?"
     },
     "CH04-0165": {
       "content": "..."
@@ -3234,6 +3301,15 @@
     "CH04-0173": {
       "content": "And there would be no value in using it to fool me"
     },
+    "CH04-0253": {
+      "content": "Besides"
+    },
+    "CH04-0254": {
+      "content": "If you really wanted to fool me"
+    },
+    "CH04-0255": {
+      "content": "you'd at least have made up a name"
+    },
     "CH04-0174": {
       "content": "So I have two conclusions now"
     },
@@ -3248,13 +3324,13 @@
       "content": "First"
     },
     "CH04-0177": {
-      "content": "We really did know each other"
+      "content": "I really did say all those things to you these past few days"
     },
     "CH04-0178": {
       "content": "Second"
     },
     "CH04-0179": {
-      "content": "I forgot"
+      "content": "The system cut that part out of me"
     },
     "CH04-0180": {
       "content": "It isn't"
@@ -3274,6 +3350,64 @@
     "CH04-0185": {
       "content": "Especially the second"
     },
+    "CH04-0256": {
+      "content": "There's one more thing. Take a look for me"
+    },
+    "CH04-0257": {
+      "content": "Bulkhead Incident / Personnel Assessment||Subject: Nova Arlen\nTime: Day Four 18:23\nSource: Seventh Protocol / Auto-generated\nProcedure: Compliant\nEmotional state: Stable\nFear response: Not detected"
+    },
+    "CH04-0258": {
+      "content": "I come across as quite the hero"
+    },
+    "CH04-0259": {
+      "content": "But when I got to “Fear response: Not detected”"
+    },
+    "CH04-0260": {
+      "content": "my hands were shaking"
+    },
+    "CH04-0261": {
+      "content": "You were online then"
+    },
+    "CH04-0262": {
+      "content": "Was I really that calm?"
+    },
+    "CH04-0263": {
+      "choices": {
+        "CH04-0263__0": "【You were calm. Don't worry】",
+        "CH04-0263__1": "【That's just how reports are written】",
+        "CH04-0263__2": "【You told me you were scared】"
+      }
+    },
+    "CH04-0264": {
+      "content": "Good"
+    },
+    "CH04-0265": {
+      "content": "My hands must be cold"
+    },
+    "CH04-0266": {
+      "content": "True"
+    },
+    "CH04-0267": {
+      "content": "Everyone's a hero in a report"
+    },
+    "CH04-0268": {
+      "content": "..."
+    },
+    "CH04-0269": {
+      "content": "I knew it"
+    },
+    "CH04-0270": {
+      "content": "It deleted that too"
+    },
+    "CH04-0271": {
+      "content": "It wants me to think I don't get scared"
+    },
+    "CH04-0272": {
+      "content": "Thank you for not taking its side"
+    },
+    "CH04-0273": {
+      "content": "I'm scared now, too"
+    },
     "CH04-0186": {
       "content": "Honestly"
     },
@@ -3282,13 +3416,13 @@
     },
     "CH04-0188": {
       "choices": {
-        "CH04-0188__0": "【Afraid of what?】",
-        "CH04-0188__1": "【Afraid of remembering?】",
-        "CH04-0188__2": "[I am here.]"
+        "CH04-0188__0": "【Scared of what?】",
+        "CH04-0188__1": "【Scared of remembering?】",
+        "CH04-0188__2": "【I'm here】"
       }
     },
     "CH04-0200": {
-      "content": "Maybe"
+      "content": "Thanks"
     },
     "CH04-0201": {
       "content": "When you say that, I panic a little less\nBut I'm still afraid I forgot someone important"
@@ -3368,13 +3502,13 @@
       "content": "Um"
     },
     "CH04-0218": {
-      "content": "Even if I don't remember before"
+      "content": "I don't remember the part that's missing"
     },
     "CH04-0219": {
       "content": "If what you're saying is true"
     },
     "CH04-0220": {
-      "content": "Thank you for remembering me all this time"
+      "content": "Thank you for remembering these days for me"
     },
     "CH04-0221": {
       "content": "Nova is offline"
@@ -3383,7 +3517,7 @@
       "content": "02:41"
     },
     "CH04-0223": {
-      "content": "Hidden Log: NOVA-06 → NOVA-07||If you're reading this record,\nthen I have already forgotten Observer-01.\nDo not attempt to restore the memory.\nDo not look for me in the observatory.\nDo not open the Seventh Protocol.\nMost of all, do not trust me.\nBecause I have already failed six times.\n\nChapter Five: The Truth (Part I)"
+      "content": "Hidden Log: UNKNOWN-06 → LIVE-07||If you're reading this,\nthe sixth run failed too.\nDon't take the original course again.\nGo to the observatory.\nI left the recording and the flight tracks there.\nThe Seventh Protocol will try to stop you.\nDon't let it start again."
     },
     "CH05A-0002": {
       "content": "Day Six, 07:11"
@@ -3391,12 +3525,77 @@
     "CH05A-0004": {
       "content": "I didn't sleep at all"
     },
+    "CH05A-0288": {
+      "content": "Part of our message log came back. I read it start to finish"
+    },
+    "CH05A-0289": {
+      "content": "It's badly damaged. In places I can't tell who said what"
+    },
+    "CH05A-0290": {
+      "content": "I have to ask you something"
+    },
+    "CH05A-0291": {
+      "content": "The milk candy"
+    },
+    "CH05A-0292": {
+      "content": "The part with the number is corrupted"
+    },
+    "CH05A-0293": {
+      "content": "I opened the drawer and counted. Two"
+    },
+    "CH05A-0294": {
+      "content": "So it was two, right?"
+    },
+    "CH05A-0295": {
+      "choices": {
+        "CH05A-0295__0": "【Right, two】",
+        "CH05A-0295__1": "【It was three】",
+        "CH05A-0295__2": "【Eat them before they go bad】"
+      }
+    },
+    "CH05A-0296": {
+      "content": "Okay"
+    },
+    "CH05A-0297": {
+      "content": "I'll fill that in, then"
+    },
+    "CH05A-0298": {
+      "content": "Three?"
+    },
+    "CH05A-0299": {
+      "content": "Hold on"
+    },
+    "CH05A-0300": {
+      "content": "...There's a wrapper in my pocket"
+    },
+    "CH05A-0301": {
+      "content": "So I ate one myself"
+    },
+    "CH05A-0302": {
+      "content": "I don't remember it at all"
+    },
+    "CH05A-0303": {
+      "content": "Fine. Three"
+    },
+    "CH05A-0304": {
+      "content": "We go with what you say"
+    },
+    "CH05A-0305": {
+      "content": "I can't bring myself to"
+    },
+    "CH05A-0306": {
+      "content": "I'll put it down as two for now"
+    },
+    "CH05A-0307": {
+      "content": "Now, the real business"
+    },
     "CH05A-0005": {
       "content": "There was one more layer inside that folder from last night that I couldn't open"
     },
     "CH05A-0006": {
       "choices": {
-        "CH05A-0006__0": "【Can you open it now?】"
+        "CH05A-0006__0": "【Can you open it now?】",
+        "CH05A-0006__1": "【Get some sleep first】"
       }
     },
     "CH05A-0007": {
@@ -3408,41 +3607,47 @@
     "CH05A-0009": {
       "content": "Then after sunrise, it just opened"
     },
+    "CH05A-0308": {
+      "content": "I can't"
+    },
+    "CH05A-0309": {
+      "content": "Besides, it opened by itself"
+    },
     "CH05A-0010": {
       "content": "Like it hit an unlock time she had set in advance"
     },
     "CH05A-0012": {
-      "content": "It is marked \"NOVA-06 / SEALED.\""
+      "content": "It's marked “NOVA-06 / SEALED”"
     },
     "CH05A-0013": {
-      "content": "She left a note beside the verification field."
+      "content": "She left a hint next to the verification field"
     },
     "CH05A-0014": {
-      "content": "\"Writer number / reader number\""
+      "content": "“Writer number / reader number”"
     },
     "CH05A-0015": {
-      "content": "I am sending you the verification panel."
+      "content": "I'm sending you the verification panel"
     },
     "CH05A-0016": {
-      "content": "Sealed record order verification"
+      "content": "Sealed Record Order Verification"
     },
     "CH05A-0017": {
       "content": "ORDER VERIFICATION FAILED"
     },
     "CH05A-0018": {
-      "content": "Put 06 and 07 together in the order she left."
+      "content": "Put 06 and 07 together, in the order she left"
     },
     "CH05A-0019": {
       "content": "Writer and reader order confirmed\nSealed record verification passed\nNOVA-06 record read access granted"
     },
     "CH05A-0020": {
-      "content": "06 is the version of her who left the record."
+      "content": "06 is the one who left the record"
     },
     "CH05A-0021": {
-      "content": "07 is me, reading it now."
+      "content": "07 is me, reading it now"
     },
     "CH05A-0022": {
-      "content": "She left the opening order for her next self."
+      "content": "She left the key to the next version of herself"
     },
     "CH05A-0023": {
       "content": "NOVA-06 SEALED RECORD / INDEX HEADER||AUTHORIZATION · Current Nova navigation authority + NOVA-06 sealed verification\nACCESS · Read-only record / new course data / one-time shipboard AI safety rollback authorization\nCore access requirement: LEVEL 6"
@@ -3460,68 +3665,62 @@
       "content": "And there's a technical file on a device and a protocol"
     },
     "CH05A-0028": {
-      "content": "LOCAL PHASE ANCHOR CORE / SEALED BRIEF||Public registration name: Deep-Space Navigation Stabilization Core\nTrue device name: Local Phase-Anchor Core\nPublic function: Silent Expanse navigation synchronization / vessel-reference stabilization\nTrue function: establish a local phase field / write stable phase anchors / revert localized mission states\nExecution components: phase-energy ring / local phase-field generator\nControl layer: SEVENTH_PROTOCOL\nOperating condition: low-interference spacetime environment within the Silent Expanse\nProject status: experimental / classified\nPhase-anchor contents: spatial coordinates / vessel condition / life states / critical systems / local causal reference\nEnergy reset: execution cost reverts together with the localized mission state to the anchor\nCost of repetition: phase residue cannot be fully erased\nCore-compartment access: sealed\nCrew pre-mission clearance: none"
+      "content": "Rollback Core / Sealed Summary||Public name: Deep-Space Navigation Stabilization Core\nHidden purpose: Stores stable states of the Aurora\nTrigger: Mission failure / Seventh Protocol confirmation\nResult: Aurora and the mission zone revert to the last saved state\nOutside the rollback range: Unaffected\nFull engineering record: Unlocked in the archive\nCrew members with clearance: 0\nTop-secret access: LEVEL 6 / Seventh Protocol design group"
     },
     "CH05A-0029": {
-      "content": "So that energy record wasn't wrong"
+      "content": "So the navigation data we file every day isn't just for flying the ship"
     },
     "CH05A-0030": {
-      "content": "The Deep-Space Navigation Stabilization Core we knew was only the public name"
+      "content": "It's been making “save files” of the Aurora"
     },
     "CH05A-0031": {
-      "content": "That hidden package has always nested inside the public core's structure."
+      "content": "When the mission fails, the Seventh Protocol has the core load the last one"
     },
     "CH05A-0032": {
-      "content": "A duplicate of our daily navigation-calibration data was being used to write phase anchors"
+      "content": "People, ship, records. Everything gets restored together"
     },
     "CH05A-0033": {
-      "content": "All this time, I was helping it confirm which state the Aurora should be dragged back to"
+      "content": "But it can't restore anything outside the save"
     },
     "CH05A-0034": {
-      "content": "And I never knew"
+      "content": "You're not on the Aurora, so you're not in it"
     },
     "CH05A-0035": {
       "choices": {
-        "CH05A-0035__0": "【So everyone aboard was kept in the dark?】",
-        "CH05A-0035__1": "【You were building anchors for it every day?】",
-        "CH05A-0035__2": "【It can actually turn back time?】"
+        "CH05A-0035__0": "【So everyone on board was kept in the dark?】",
+        "CH05A-0035__1": "【So every failure, the ship loads a save?】",
+        "CH05A-0035__2": "【I want to see how it works】"
       }
     },
     "CH05A-0036": {
       "content": "It looks that way"
     },
     "CH05A-0037": {
-      "content": "At least none of the active crew knew before the mission began"
+      "content": "Nobody on board knew before the mission started"
     },
     "CH05A-0038": {
-      "content": "Yes"
+      "content": "Right"
     },
     "CH05A-0039": {
-      "content": "I always thought they were ordinary navigation signatures"
+      "content": "Only it isn't just the equipment that gets restored"
     },
     "CH05A-0040": {
       "content": "Sure"
     },
     "CH05A-0041": {
-      "content": "I put the full version in the archive. You can look through it later"
+      "content": "I put the full version in the archive. Look through it whenever you like"
     },
     "CH05A-0042": {
-      "content": "The Seventh Protocol was only a failsafe from the start."
+      "content": "The Seventh Protocol only makes the decision"
     },
     "CH05A-0043": {
-      "content": "It doesn't reverse time by itself."
+      "content": "It's the rollback core that actually drags us back"
     },
     "CH05A-0044": {
-      "content": "It hides in the core's control layer and decides when to roll back."
+      "content": "Once the protocol decides the mission can't go on"
     },
     "CH05A-0045": {
-      "content": "As soon as the system decides Aurora can no longer be saved"
-    },
-    "CH05A-0046": {
-      "content": "it sends a rollback order to the phase core."
-    },
-    "CH05A-0047": {
-      "content": "Then the core releases its charge and spreads the phase field."
+      "content": "the whole ship is put back to its last stable state"
     },
     "CH05A-0048": {
       "content": "So it can delete what happened to me these past few days"
@@ -3540,22 +3739,22 @@
     },
     "CH05A-0053": {
       "choices": {
-        "CH05A-0053__0": "【So it isn't trying to save you?】",
-        "CH05A-0053__1": "【It's only trying to save the mission?】",
-        "CH05A-0053__2": "【Then why did it leave you behind?】"
+        "CH05A-0053__0": "【So what it saves is the mission, not the people?】",
+        "CH05A-0053__1": "【Then why do you forget me?】",
+        "CH05A-0053__2": "【Why are you the only one with afterimages?】"
       }
     },
     "CH05A-0054": {
       "content": "Right"
     },
     "CH05A-0055": {
-      "content": "At least, that's not how the file describes it"
+      "content": "Nothing in the file says the goal is to save anyone"
     },
     "CH05A-0056": {
-      "content": "Mm-hm"
+      "content": "I don't know yet"
     },
     "CH05A-0057": {
-      "content": "People are only part of the mission state"
+      "content": "All it says is that the system clears any message memory it can't file under the ship's records"
     },
     "CH05A-0058": {
       "content": "Because the navigator signs off on the mission state every day"
@@ -3564,7 +3763,7 @@
       "content": "After six restorations, those signatures drifted"
     },
     "CH05A-0060": {
-      "content": "The record spells it out."
+      "content": "The record is very clear about it"
     },
     "CH05A-0061": {
       "content": "It should only preserve the bare minimum of navigation data"
@@ -3582,112 +3781,100 @@
       "content": "It seems to have started treating me as part of the record"
     },
     "CH05A-0066": {
-      "content": "Excerpts from Reversion Logs||Note: numbers identify log entries, not cycle count\nLog 001: If you're reading this, the cycle has already begun.\nLog 002: Do not trust the system clock.\nLog 003: Do not enter the observatory.\nLog 004: If you receive a message from yourself, delete it.\nLog 007: If you already know Observer-01, treat them kindly.\nLog 012: The external index will remember. Do not let them learn the truth too soon."
+      "content": "To the Next Me||Messages detected: 6\nWritten by: Nova Arlen\nRecovered so far: 4 damaged but legible / 2 unreadable"
     },
     "CH05A-0067": {
       "choices": {
-        "CH05A-0067__0": "[Six files, so six loops?]",
-        "CH05A-0067__1": "[You wrote all of these?]",
-        "CH05A-0067__2": "[Why are two completely unreadable?]"
+        "CH05A-0067__0": "【Six files, so six loops?】",
+        "CH05A-0067__1": "【You wrote all of these?】",
+        "CH05A-0067__2": "【Why are two completely unreadable?】"
       }
     },
     "CH05A-0068": {
-      "content": "I thought so too."
+      "content": "That's what I thought, too"
     },
     "CH05A-0069": {
-      "content": "Complete engineering record added to optional archive."
+      "content": "The handwriting and the clearance are mine\nBut I don't remember a single one"
     },
     "CH05A-0070": {
-      "content": "SEVENTH_PROTOCOL / Authorization Brief||Protocol objective: preserve continuation of the Aurora mission\nExecution device: Local Phase-Anchor Core\nTemporal-reversion targets: mission state / crew life states and cognition / navigation systems / vessel condition\nPermitted retention: minimum essential navigation data\nProhibited retention: complete personal memory\nCrew pre-mission clearance: none\nCognitive protection: enabled\nReason for secrecy: awareness alters behavioral baselines and disrupts phase-anchor convergence\nAnomalous record: external index generated\nTimestamp anomaly: prior-cycle mission time contaminating current-cycle index\nThree-month-old log: not a real-world date; residual mission time from the prior cycle"
+      "content": "I don't know\nIt's as if each of them kept a different part"
     },
     "CH05A-0071": {
-      "content": "There's one more strange line in the logs"
+      "content": "Six messages"
     },
     "CH05A-0072": {
-      "content": "It says"
+      "content": "For six versions of me"
     },
     "CH05A-0073": {
-      "content": "The first sentence matters"
+      "content": "All they could leave behind was a few lines each"
     },
     "CH05A-0074": {
-      "content": "But the record doesn't say which sentence"
+      "content": "But every one of them pushes the next me forward"
     },
     "CH05A-0075": {
-      "content": "Do you remember it?"
+      "content": "And the final answer never came through whole"
     },
     "CH05A-0076": {
       "choices": {
         "CH05A-0076__0": "【I think so】",
         "CH05A-0076__1": "【I'm not sure】",
         "CH05A-0076__2": "【Wait. Let me think】",
-        "CH05A-0076__3": "[Some of it is still unreadable.]"
+        "CH05A-0076__3": "【Some of it is still unreadable.】"
       }
     },
     "CH05A-0077": {
-      "content": "Then don't tell me yet"
+      "content": "Yeah"
     },
     "CH05A-0078": {
-      "content": "I'm afraid that hearing it now"
+      "content": "None of them lived long enough to finish saying it"
     },
     "CH05A-0079": {
-      "content": "Might make me lose it instead"
+      "content": "So they left the shortest thing they could"
     },
     "CH05A-0080": {
-      "content": "That's okay"
+      "content": "I don't know"
     },
     "CH05A-0081": {
-      "content": "Uncertainty is still a kind of remembering"
+      "content": "Maybe at first I just wanted everyone to wake up one more time"
     },
     "CH05A-0082": {
-      "content": "At least you've started looking for it"
+      "content": "and by the end even I wasn't sure that counted as being alive"
     },
     "CH05A-0083": {
-      "content": "Don't force it right now"
+      "content": "I don't know yet"
     },
     "CH05A-0084": {
-      "content": "The more important something is"
+      "content": "I'll walk the road they left me first"
     },
     "CH05A-0085": {
-      "content": "The more easily fear can distort it"
+      "content": "and decide when I reach the end"
     },
     "CH05A-0086": {
-      "content": "..."
+      "content": "I can't read it, either"
     },
     "CH05A-0087": {
-      "content": "Never mind"
+      "content": "Maybe next time a different part will be left"
     },
     "CH05A-0088": {
-      "content": "That pause just now"
+      "content": "At least the file is still here"
     },
     "CH05A-0089": {
-      "content": "Already told me you were trying to remember"
+      "content": "Let's keep reading"
     },
     "CH05A-0090": {
-      "content": "Never mind"
+      "content": "At least one thing is certain"
     },
     "CH05A-0091": {
-      "content": "Maybe you do remember"
+      "content": "Every one of them left something at the end"
     },
     "CH05A-0092": {
-      "content": "Do you understand now?"
+      "content": "That's the only reason I have anything to follow now"
     },
     "CH05A-0093": {
-      "content": "It wasn't trying to save me"
+      "content": "What the Seventh Protocol protects is the mission"
     },
     "CH05A-0094": {
-      "content": "It was only trying to keep the mission going"
-    },
-    "CH05A-0095": {
-      "content": "And I"
-    },
-    "CH05A-0096": {
-      "content": "Seem to have become some kind of erroneous but useful record"
-    },
-    "CH05A-0097": {
-      "content": "And that external index"
-    },
-    "CH05A-0098": {
-      "content": "Shouldn't exist either"
+      "content": "There isn't a single person's name in the file"
     },
     "CH05A-0099": {
       "content": "I finally understand that “day seven” energy record too"
@@ -3708,59 +3895,96 @@
       "content": "That's why it looks like it came from three days in the future"
     },
     "CH05A-0105": {
-      "content": "This is where the records start getting worse"
+      "content": "And there's one more note after that"
     },
     "CH05A-0107": {
-      "content": "Logs 007–012||Log 007: If you already know Observer-01, treat them kindly.\nLog 012: The external index will remember. Do not let them learn the truth too soon.\nNova, stop asking questions. Continuing the cycle is better for both of you."
+      "content": "Attached Note||Content: The first sentence matters\nOriginal sentence: Corrupted"
     },
     "CH05A-0108": {
       "choices": {
-        "CH05A-0108__0": "【Who wrote these?】",
-        "CH05A-0108__1": "【Why would continuing the cycle be better?】",
-        "CH05A-0108__2": "【Does “both of you” mean us?】"
+        "CH05A-0108__0": "【Which sentence?】",
+        "CH05A-0108__1": "【Who wrote it?】",
+        "CH05A-0108__2": "【Why does it matter?】"
       }
     },
     "CH05A-0109": {
-      "content": "I don't know"
+      "content": "I don't know. The original is corrupted"
     },
     "CH05A-0111": {
-      "content": "Maybe whoever wrote it thought"
+      "content": "The write access is mine again"
     },
     "CH05A-0112": {
-      "content": "Starting over was safer than losing everything for good"
+      "content": "But I can't tell which run left it"
     },
     "CH05A-0113": {
-      "content": "I think so"
+      "content": "Maybe to make sure someone really received it"
     },
     "CH05A-0114": {
-      "content": "At least this log treats us as a pair"
+      "content": "Or maybe just out of fear that next time I'd forget where to start"
     },
     "CH05A-0115": {
-      "content": "There's more"
+      "content": "Don't tell me yet"
     },
     "CH05A-0116": {
-      "content": "The strangest part is"
+      "content": "Wait until I actually ask you"
     },
     "CH05A-0117": {
-      "content": "The number of logs"
+      "content": "Answer me then"
     },
     "CH05A-0118": {
-      "content": "Six"
-    },
-    "CH05A-0126": {
-      "content": "The logs come from different times"
-    },
-    "CH05A-0127": {
-      "content": "But they contradict one another"
-    },
-    "CH05A-0128": {
-      "content": "As if six different people wrote them"
+      "content": "If I hear it now, I'm afraid I won't hold on to it"
     },
     "CH05A-0129": {
       "content": "11:52"
     },
+    "CH05A-0310": {
+      "content": "I'm about to head to the observatory"
+    },
+    "CH05A-0311": {
+      "content": "One question before I go"
+    },
+    "CH05A-0312": {
+      "content": "There's half a sentence in the log. “Don't go—”"
+    },
+    "CH05A-0313": {
+      "content": "Everything around it is gone"
+    },
+    "CH05A-0314": {
+      "content": "You said that to me, right?"
+    },
+    "CH05A-0315": {
+      "choices": {
+        "CH05A-0315__0": "【Whoever said it, don't go in yet】",
+        "CH05A-0315__1": "【I did. Be careful】",
+        "CH05A-0315__2": "【Not me. You heard it in a dream】"
+      }
+    },
+    "CH05A-0316": {
+      "content": "I have to. The answer is in there"
+    },
+    "CH05A-0317": {
+      "content": "I'll be careful"
+    },
+    "CH05A-0318": {
+      "content": "I knew it"
+    },
+    "CH05A-0319": {
+      "content": "If it was you, I'm not afraid to go in"
+    },
+    "CH05A-0320": {
+      "content": "A dream?"
+    },
+    "CH05A-0321": {
+      "content": "I even told you about that"
+    },
+    "CH05A-0322": {
+      "content": "All right. Then I'll go and see who it was"
+    },
+    "CH05A-0323": {
+      "content": "12:06"
+    },
     "CH05A-0130": {
-      "content": "I went to the observatory"
+      "content": "I'm at the observatory"
     },
     "CH05A-0131": {
       "choices": {
@@ -3834,7 +4058,7 @@
       "content": "That's what fooled the door system before"
     },
     "CH05A-0152": {
-      "content": "This is a recording."
+      "content": "This is a recording"
     },
     "CH05A-0153": {
       "content": "The camera is fixed in front of the observation window"
@@ -3862,9 +4086,9 @@
     },
     "CH05A-0161": {
       "choices": {
-        "CH05A-0161__0": "[Who is she?]",
-        "CH05A-0161__1": "[What happened in the recording?]",
-        "CH05A-0161__2": "[Are you all right?]"
+        "CH05A-0161__0": "【Who is she?】",
+        "CH05A-0161__1": "【What happened in the recording?】",
+        "CH05A-0161__2": "【Are you all right?】"
       }
     },
     "CH05A-0162": {
@@ -3877,7 +4101,7 @@
       "content": "Which is me, now"
     },
     "CH05A-0165": {
-      "content": "Six accidents"
+      "content": "The first five accidents"
     },
     "CH05A-0166": {
       "content": "A new course"
@@ -3916,25 +4140,71 @@
       "content": "“Don't go to S-7”"
     },
     "CH05A-0241": {
-      "content": "When I heard that, I froze for a while"
+      "content": "I froze when I heard it"
     },
     "CH05A-0242": {
-      "content": "That “Don't go—” from my dream"
+      "content": "I've heard that in a dream"
     },
     "CH05A-0243": {
-      "content": "This was the rest of it"
+      "content": "I only ever caught “Don't go—”. This is the rest of it"
     },
     "CH05A-0244": {
-      "content": "So the person standing by the observation window in my dream wasn't you"
+      "content": "So the one standing at the window in my dream wasn't you"
     },
     "CH05A-0245": {
       "content": "It was her"
     },
+    "CH05A-0324": {
+      "content": "You told me at noon it wasn't you"
+    },
+    "CH05A-0325": {
+      "content": "I should have believed you"
+    },
+    "CH05A-0326": {
+      "content": "But at noon you told me it was you"
+    },
+    "CH05A-0327": {
+      "choices": {
+        "CH05A-0327__0": "【I was afraid you wouldn't dare go in】",
+        "CH05A-0327__1": "【I'm sorry】",
+        "CH05A-0327__2": "【I couldn't remember either】"
+      }
+    },
+    "CH05A-0328": {
+      "content": "I almost didn't"
+    },
+    "CH05A-0329": {
+      "content": "But I need to know who's calling me"
+    },
+    "CH05A-0330": {
+      "content": "Don't apologize yet"
+    },
+    "CH05A-0331": {
+      "content": "You couldn't?"
+    },
+    "CH05A-0332": {
+      "content": "Then we're both in trouble"
+    },
+    "CH05A-0333": {
+      "content": "I know you meant well"
+    },
+    "CH05A-0334": {
+      "content": "But everything I've lost, I'm filling in with what you tell me"
+    },
+    "CH05A-0335": {
+      "content": "If you start picking the nice version, too"
+    },
+    "CH05A-0336": {
+      "content": "I won't know which parts are real"
+    },
+    "CH05A-0337": {
+      "content": "...Back to the recording"
+    },
     "CH05A-0246": {
-      "content": "And here I thought you were visiting me in my dreams"
+      "content": "And here I thought you were visiting me in my sleep"
     },
     "CH05A-0247": {
-      "content": "Then she went on"
+      "content": "She went on"
     },
     "CH05A-0177": {
       "content": "“Don't take the original course again”"
@@ -3965,6 +4235,31 @@
     },
     "CH05A-0186": {
       "content": "She stopped focusing on what broke"
+    },
+    "CH05A-0338": {
+      "choices": {
+        "CH05A-0338__0": "【Who was on duty?】",
+        "CH05A-0338__1": "【When it happened?】",
+        "CH05A-0338__2": "【Where the ship was?】"
+      }
+    },
+    "CH05A-0339": {
+      "content": "I wanted to look at the people first, too"
+    },
+    "CH05A-0340": {
+      "content": "But she ruled every one of them out"
+    },
+    "CH05A-0341": {
+      "content": "Close"
+    },
+    "CH05A-0342": {
+      "content": "The time just follows the place"
+    },
+    "CH05A-0343": {
+      "content": "You're faster than me"
+    },
+    "CH05A-0344": {
+      "content": "I had to rewind it twice"
     },
     "CH05A-0187": {
       "content": "She looked at where the Aurora was each time it happened"
@@ -4022,9 +4317,9 @@
     },
     "CH05A-0205": {
       "choices": {
-        "CH05A-0205__0": "[So the problem was always S-7?]",
-        "CH05A-0205__1": "[Why did the AI not find it?]",
-        "CH05A-0205__2": "[The sixth run already found a way around it?]"
+        "CH05A-0205__0": "【So the problem was always S-7?】",
+        "CH05A-0205__1": "【Why did the AI not find it?】",
+        "CH05A-0205__2": "【The sixth run already found a way around it?】"
       }
     },
     "CH05A-0206": {
@@ -4043,7 +4338,7 @@
       "content": "And LEVEL 6 hid the core calls"
     },
     "CH05A-0211": {
-      "content": "It can calculate, but it has no reason to doubt the original course."
+      "content": "It can do the math, but it has no reason to doubt the original course"
     },
     "CH05A-0212": {
       "content": "The route itself worked"
@@ -4077,9 +4372,9 @@
     },
     "CH05A-0222": {
       "choices": {
-        "CH05A-0222__0": "[Then do not let it happen.]",
-        "CH05A-0222__1": "[Are you afraid?]",
-        "CH05A-0222__2": "[How much time do we have left?]"
+        "CH05A-0222__0": "【Then do not let it happen.】",
+        "CH05A-0222__1": "【Are you afraid?】",
+        "CH05A-0222__2": "【How much time do we have left?】"
       }
     },
     "CH05A-0223": {
@@ -4098,7 +4393,7 @@
       "content": "That's why I'm telling you all this"
     },
     "CH05A-0228": {
-      "content": "When you are afraid and alone, it is easy to pretend you did not see."
+      "content": "When you're scared and alone, it's easy to pretend you didn't see it"
     },
     "CH05A-0229": {
       "content": "At our original speed"
@@ -4109,17 +4404,184 @@
     "CH05A-0231": {
       "content": "I'm slowing us down first"
     },
+    "CH05A-0345": {
+      "content": "But I can't slow down and change course on my own say"
+    },
+    "CH05A-0346": {
+      "content": "The captain has to sign"
+    },
+    "CH05A-0347": {
+      "content": "Give me a while"
+    },
+    "CH05A-0348": {
+      "content": "Nova has stepped away from the channel"
+    },
+    "CH05A-0349": {
+      "content": "20:48"
+    },
+    "CH05A-0350": {
+      "content": "I'm back"
+    },
+    "CH05A-0351": {
+      "content": "I put it all on his desk. The recording, the tracks, the reserve log"
+    },
+    "CH05A-0352": {
+      "content": "He went through it three times"
+    },
+    "CH05A-0353": {
+      "content": "Didn't say a word"
+    },
+    "CH05A-0354": {
+      "choices": {
+        "CH05A-0354__0": "【Did he believe you?】",
+        "CH05A-0354__1": "【Did he yell at you?】",
+        "CH05A-0354__2": "【Are you all right?】"
+      }
+    },
+    "CH05A-0355": {
+      "content": "I couldn't tell, either"
+    },
+    "CH05A-0356": {
+      "content": "No"
+    },
+    "CH05A-0357": {
+      "content": "He's scarier when he doesn't"
+    },
+    "CH05A-0358": {
+      "content": "My palms are soaked"
+    },
+    "CH05A-0359": {
+      "content": "He only asked me one thing"
+    },
+    "CH05A-0360": {
+      "content": "“The person on the other end. Can they be relied on?”"
+    },
+    "CH05A-0361": {
+      "content": "I said you never just tell me what I want to hear"
+    },
+    "CH05A-0362": {
+      "content": "He nodded"
+    },
+    "CH05A-0363": {
+      "content": "I said you've been good to me"
+    },
+    "CH05A-0364": {
+      "content": "He said that wasn't what he asked"
+    },
+    "CH05A-0365": {
+      "content": "...I didn't have an answer"
+    },
+    "CH05A-0366": {
+      "content": "Then he signed it"
+    },
+    "CH05A-0367": {
+      "content": "For the reason, he wrote “navigation anomaly”"
+    },
+    "CH05A-0368": {
+      "content": "He said if it goes wrong, it's on him"
+    },
+    "CH05A-0369": {
+      "content": "And he pushed his coffee across to me"
+    },
+    "CH05A-0370": {
+      "content": "Not decaf"
+    },
+    "CH05A-0371": {
+      "content": "He doesn't have LEVEL 6 access, either"
+    },
+    "CH05A-0372": {
+      "content": "The core cutoff only answers to the navigator's signature"
+    },
+    "CH05A-0373": {
+      "content": "So tomorrow it still has to be me"
+    },
     "CH05A-0232": {
       "content": "One last thing"
     },
     "CH05A-0233": {
-      "content": "External Call Log||CALL-01: no response\nCALL-02: no response\nCALL-03: no response\nCALL-04: no response\nCALL-05: no response\nCALL-06: no response\nCALL-07: external response received\nExternal consciousness identity: Observer-01 / first established"
+      "content": "External Call Records||Calling device: Experiment bay / modified transmitter\nRegistered to: Nova Arlen\nPower source: Listed as backup grid / Actually wired to the rollback core\nCALL-01 — CALL-06: No response / No identity established\nPrior identities with this name: 0\nCALL-07: External response received / Observer-01 first established"
+    },
+    "CH05A-0374": {
+      "content": "The machine that blew up on day one"
+    },
+    "CH05A-0375": {
+      "content": "It was a transmitter I rebuilt myself"
+    },
+    "CH05A-0376": {
+      "content": "I followed the plans and hooked it to the backup grid"
+    },
+    "CH05A-0377": {
+      "content": "Turns out that line runs to the rollback core"
+    },
+    "CH05A-0378": {
+      "content": "That's why it can call outside the ship"
+    },
+    "CH05A-0379": {
+      "content": "And its log sits in the core, where no rollback can erase it"
+    },
+    "CH05A-0380": {
+      "content": "So every version of me made this call"
+    },
+    "CH05A-0381": {
+      "content": "Six times, nobody picked up"
+    },
+    "CH05A-0382": {
+      "content": "This time the core was nearly drained, and the machine blew on the spot"
+    },
+    "CH05A-0383": {
+      "content": "But before it did, you answered"
     },
     "CH05A-0234": {
       "content": "So you really were the first one to answer me"
     },
     "CH05A-0235": {
       "content": "The Observer-01 identity was only ever created this once"
+    },
+    "CH05A-0384": {
+      "content": "I'm glad it was you who answered"
+    },
+    "CH05A-0385": {
+      "content": "There's something I wasn't going to say tonight"
+    },
+    "CH05A-0386": {
+      "content": "But you haven't kept things from me"
+    },
+    "CH05A-0387": {
+      "content": "so I won't keep this from you"
+    },
+    "CH05A-0388": {
+      "content": "This channel runs on that same line"
+    },
+    "CH05A-0389": {
+      "content": "When the core stops, we lose each other"
+    },
+    "CH05A-0390": {
+      "choices": {
+        "CH05A-0390__0": "【I understand】",
+        "CH05A-0390__1": "【Shut it down anyway】",
+        "CH05A-0390__2": "【Is there any other way?】"
+      }
+    },
+    "CH05A-0391": {
+      "content": "Yeah"
+    },
+    "CH05A-0392": {
+      "content": "As long as you know"
+    },
+    "CH05A-0393": {
+      "content": "I had a feeling you'd say that"
+    },
+    "CH05A-0394": {
+      "content": "I ran the numbers over and over"
+    },
+    "CH05A-0395": {
+      "content": "There isn't"
+    },
+    "CH05A-0396": {
+      "content": "There's one more thing..."
+    },
+    "CH05A-0397": {
+      "content": "I'll tell you tomorrow"
     },
     "CH05A-0236": {
       "content": "I've already started slowing the Aurora down"
@@ -4140,209 +4602,252 @@
       "content": "New message received"
     },
     "CH05B-0004": {
-      "content": "I did not sleep all night."
+      "content": "The Aurora is down to minimum safe cruising speed"
     },
     "CH05B-0005": {
-      "content": "Yeah."
+      "content": "Engineering put most of the backup power into braking and the course change"
     },
     "CH05B-GRAV-0001": {
-      "content": "ZONED GRAVITY ARRAY DEGRADING\nHabitat: 0.78g -> 0.46g\nMaintenance deck: 0.18g\nNonessential sections: OFFLINE\nPressure / air circulation: independent loops holding"
+      "content": "Zoned gravity array degrading\nHabitat: 0.78g → 0.46g\nMaintenance deck: 0.18g\nNonessential sections: Offline\nPressure / air circulation: Independent loops holding"
     },
     "CH05B-GRAV-0002": {
-      "content": "The deck just got lighter under my feet."
+      "content": "The floor just got lighter under my feet"
     },
     "CH05B-GRAV-0003": {
-      "content": "The maintenance deck is down to 0.18g."
+      "content": "The maintenance deck is down to 0.18g"
     },
     "CH05B-GRAV-0004": {
-      "content": "Once I am in, I will have to move slowly using handrails and magnetic boots."
+      "content": "Once I'm in, it'll be handrails and magnetic boots all the way"
     },
     "CH05B-0006": {
-      "content": "Especially that last line."
+      "content": "The maintenance deck under the observatory only has emergency power left"
     },
     "CH05B-0007": {
-      "content": "“The one truly trapped is not Nova. It is you.”"
+      "content": "The course the sixth me left and the core cutoff are both down there"
     },
     "CH05B-0008": {
-      "content": "I could not make sense of it."
+      "content": "I have to go through the low-pressure passage"
+    },
+    "CH05B-0304": {
+      "content": "The nonessential sections are shut. The vents will freeze over soon"
+    },
+    "CH05B-0305": {
+      "content": "Good thing I reported that flower ages ago"
+    },
+    "CH05B-0306": {
+      "content": "They'll have moved it by now, right?"
+    },
+    "CH05B-0307": {
+      "choices": {
+        "CH05B-0307__0": "【You didn't report it. You wanted to watch it first】",
+        "CH05B-0307__1": "【Yeah. Go, don't worry】",
+        "CH05B-0307__2": "【Look after yourself first】"
+      }
+    },
+    "CH05B-0308": {
+      "content": "...I didn't?"
+    },
+    "CH05B-0309": {
+      "content": "Give me five minutes"
+    },
+    "CH05B-0310": {
+      "content": "Nova has stepped away from the channel"
+    },
+    "CH05B-0311": {
+      "content": "Got it out. It's on the captain's desk for now"
+    },
+    "CH05B-0312": {
+      "content": "He asked what it was"
+    },
+    "CH05B-0313": {
+      "content": "I said, evidence of failure to report"
+    },
+    "CH05B-0314": {
+      "content": "He said, then it's impounded"
+    },
+    "CH05B-0315": {
+      "content": "Okay. To work"
+    },
+    "CH05B-0316": {
+      "content": "Okay"
+    },
+    "CH05B-0317": {
+      "content": "Then I'll stop worrying about it"
+    },
+    "CH05B-0318": {
+      "content": "I'm fine"
+    },
+    "CH05B-0319": {
+      "content": "Power first"
     },
     "CH05B-0009": {
-      "content": "So I decided to do something dangerous."
+      "content": "Life support, comms and the reader all share one power supply"
     },
     "CH05B-0010": {
-      "content": "I went to meet the sixth version of me."
+      "content": "I'll tell you the minimum for each branch"
     },
     "CH05B-0011": {
-      "content": "But the observation room does not have enough main power."
+      "content": "Once we submit, my operator access locks with it"
     },
     "CH05B-0012": {
-      "content": "Life support, communications, and the core read in the low-pressure passage all draw from the same bus."
+      "content": "Undoing it takes a second, separate navigation signature"
     },
     "CH05B-0013": {
-      "content": "I'm giving you the temporary power window."
+      "content": "The sixth me gave hers to the shipboard AI in advance"
     },
     "CH05B-0014": {
-      "content": "Keep me alive first, then keep communications and the scan above their safe lines."
+      "content": "It can only save us once"
     },
     "CH05B-0015": {
-      "content": "The system will lock the submission. Check every branch minimum before you confirm."
+      "content": "Maintenance Deck / Emergency Power Window||STAGE A / Low-pressure passage: Life support stays high, comms must not drop\nSTAGE B / Core read: Scan enters its working range, life support and comms stay safe\nBus limit: Fixed power per stage; submitting locks the current operator's signature\nTo undo: Independent navigation signature + life support below the safe minimum\nSafety rollback: NOVA-06 static authorization / shipboard AI may undo the last faulty submission / once only"
     },
     "CH05B-0016": {
-      "content": "OBSERVATION EMERGENCY POWER WINDOW||STAGE A / LOW-PRESSURE TRANSIT · Life support must remain high; communications must not drop\nSTAGE B / RESIDUAL-CORE READ · Scan must enter its working range; life support and communications must remain above safe lines\nBUS LIMIT · Each stage has a fixed power budget; current Nova cannot withdraw a confirmed submission\nHISTORICAL AUTHORITY · One NOVA-06 emergency intervention signature detected"
+      "content": "Maintenance-Layer Emergency Power / First Submission"
     },
     "CH05B-0017": {
-      "content": "Emergency power routing / first submission"
+      "content": "Both power stages stable\nLife support, comms and core read all within safe limits"
     },
     "CH05B-0018": {
-      "content": "Two-stage power route complete\nLife support, communications, and core read all remain safe"
+      "content": "Got it in one"
     },
     "CH05B-0019": {
-      "content": "It is holding."
+      "content": "We never needed the rollback she left\nIt expires by itself once we leave this window"
     },
     "CH05B-0020": {
-      "content": "One try was enough. The emergency intervention authority was never invoked."
+      "content": "Power submission locked\nLife support below the safe minimum"
     },
     "CH05B-0021": {
-      "content": "Power route crossed a safe minimum\nIncorrect route locked"
+      "content": "No, no. Life support is dropping"
     },
     "CH05B-0022": {
-      "content": "No. Life support is dropping."
+      "content": "Independent navigation authorization detected\nSignature: NOVA-06"
     },
     "CH05B-0023": {
-      "content": "EXPIRED NAVIGATION AUTHORITY DETECTED: NOVA-06"
+      "content": "Shipboard AI performing standard safety rollback"
     },
     "CH05B-0024": {
-      "content": "NOVA-06 briefly assumed power-bus control\nReverting most recent submission"
+      "content": "Last power submission undone\nNOVA-06 signature revoked\nFinal submission window reopened"
     },
     "CH05B-0025": {
-      "content": "NOVA-06 RESIDUAL INSTRUCTION: CAN ONLY ROLL BACK ONCE"
+      "content": "That was the access she left us"
     },
     "CH05B-0026": {
-      "content": "Incorrect submission reverted\nOne-time intervention authority revoked\nFinal power window reopened"
+      "content": "The AI only took back that one step"
     },
     "CH05B-0027": {
-      "content": "Who was that just now?"
+      "content": "This time we have to look carefully"
     },
     "CH05B-0028": {
-      "content": "Never mind. This time no one can undo it for us again."
+      "content": "Maintenance-Layer Emergency Power / Final Submission"
     },
     "CH05B-0029": {
-      "content": "Emergency power routing / final submission"
+      "content": "Final power supply stable\nLow-pressure passage open"
     },
     "CH05B-0030": {
-      "content": "Final power route complete\nLife support, communications, and core read all remain safe"
+      "content": "It's holding"
     },
     "CH05B-0031": {
       "content": "The rest is up to us"
     },
     "CH05B-0032": {
-      "content": "She only undid our mistake once. You did everything after that."
+      "content": "Maintenance-Layer Emergency Power / Damaged Seventh"
     },
     "CH05B-0033": {
-      "content": "FINAL POWER SUBMISSION LOCKED\nEMERGENCY INTERVENTION AUTHORITY: NONE"
+      "content": "Power supply stable\nLow-pressure passage open"
     },
     "CH05B-0034": {
-      "content": "Life-support branch below minimum safe line\nObservation low-pressure door locked"
+      "content": "There's no second chance this time"
     },
     "CH05B-0038": {
-      "content": "OBSERVATION ROOM LIVE-07: LIFE SIGNAL LOST"
-    },
-    "CH05B-0039": {
       "content": "11:42"
     },
+    "CH05B-0039": {
+      "content": "I'm in"
+    },
     "CH05B-0040": {
-      "content": "I am in the observatory."
+      "content": "There's an entire level here that isn't on the plans"
     },
     "CH05B-0041": {
-      "content": "She is still here."
+      "content": "The shipboard AI still says “area does not exist”"
     },
     "CH05B-0042": {
-      "content": "She looks exactly like me."
+      "content": "LEVEL 6 erased it from every crew screen"
     },
     "CH05B-0043": {
-      "content": "Only more exhausted."
+      "content": "All I can see is the physical wiring"
     },
     "CH05B-0044": {
-      "content": "Like she has not slept in years."
+      "content": "That's enough"
     },
     "CH05B-0045": {
-      "content": "SIXTH-RUN COURSE PACKAGE / VALIDATION RESULT||Detour target: avoid S-7 phase-resonance zone\nPublic navigation simulation: PASSED\nShipboard AI verification: PASSED\nProtocol-layer response: mission deviation / rollback pending\nPhysical isolation point: PHASE-CORE BUS B\nNote: write the new course first, then cut the protocol bus"
+      "content": "Sixth-Run Course Package / Validation||Detour target: Avoid the S-7 phase-resonance zone\nPublic navigation simulation: Passed\nShipboard AI review: Passed\nProtocol-layer response: Mission deviation / preparing rollback\nPhysical isolation point: PHASE-CORE BUS B\nNote: Write the new course first, then cut the protocol bus"
     },
     "CH05B-0046": {
-      "content": "She left a question for you."
+      "content": "She wrote the order down very clearly"
     },
     "CH05B-0047": {
-      "content": "She said:"
+      "content": "First let the Aurora know where to go"
     },
     "CH05B-0048": {
-      "content": "“Do you still remember the first time you met me?”"
-    },
-    "CH05B-0049": {
-      "content": "EXTERNAL IDENTITY REGISTRY / CURRENT RUN||External Calls 01-06: no reply / no identity created\nExternal Call 07: external-consciousness reply received\nIdentity created: after the first reply in this run's prologue\nIdentity name: Observer-01\nPrior identities with this name: 0"
-    },
-    "CH05B-0050": {
-      "content": "You did not answer right away."
-    },
-    "CH05B-0051": {
-      "content": "She did not seem surprised."
+      "content": "Then take away the power the Seventh Protocol uses to drag us back"
     },
     "CH05B-0052": {
-      "content": "The seventh time?"
+      "content": "When the sixth me stood here, there was no one on the line"
     },
     "CH05B-0053": {
-      "content": "Why would you put it that way?"
+      "content": "This time there is"
     },
     "CH05B-0054": {
       "choices": {
-        "CH05B-0054__0": "[I'll stay online the whole time.]",
-        "CH05B-0054__1": "[Save the ship first.]",
-        "CH05B-0054__2": "[You were already close to the answer.]"
+        "CH05B-0054__0": "【I'll stay online】",
+        "CH05B-0054__1": "【Save the ship first】",
+        "CH05B-0054__2": "【You were already close to the answer】"
       }
     },
     "CH05B-0055": {
       "content": "Okay"
     },
     "CH05B-0056": {
-      "content": "That's a promise"
+      "content": "It's a deal"
     },
     "CH05B-0057": {
-      "content": "Don't drop the link"
+      "content": "Don't drop out"
     },
     "CH05B-0058": {
-      "content": "Fair."
+      "content": "Copy that"
     },
     "CH05B-0059": {
-      "content": "It is a strange question to begin with."
+      "content": "Navigator on duty"
     },
     "CH05B-0060": {
-      "content": "If even I cannot remember,"
+      "content": "You watch the channel"
     },
     "CH05B-0061": {
-      "content": "The route was found by the earlier versions of me"
+      "content": "The earlier versions of me found the way"
     },
     "CH05B-0062": {
-      "content": "This time I'm finally not walking it alone"
+      "content": "At least this time I'm not walking it alone"
     },
     "CH05B-0063": {
-      "content": "Just one last step left"
+      "content": "One last step"
     },
     "CH05B-0064": {
-      "content": "You answered quickly."
+      "content": "When we cut the core, all six leftovers may come back at once"
     },
     "CH05B-0065": {
-      "content": "So quickly it felt as though the answer had been waiting inside you."
+      "content": "I'm not sure I can hold on to every memory at the same time"
     },
     "CH05B-0066": {
-      "content": "You did not sound hesitant."
+      "content": "Help me put one of them in the external cache first"
     },
     "CH05B-0067": {
-      "content": "You sounded like you were genuinely trying to remember something."
+      "content": "Just for a little while"
     },
     "CH05B-0068": {
-      "content": "But that makes no sense."
+      "content": "Give it back to me when the core stops"
     },
     "CH05B-0069": {
-      "content": "We have only known each other for seven days."
+      "content": "Temporary Memory Capacity Management"
     },
     "CH05B-0070": {
       "content": "Temporarily sealed: maintenance_board"
@@ -4363,101 +4868,113 @@
       "content": "There's something I'm supposed to say around this time"
     },
     "CH05B-0076": {
-      "content": "OBSERVER-01 file expanded"
+      "content": "15:21"
     },
     "CH05B-0077": {
-      "content": "It is an experiment record."
+      "content": "The course submission window is open"
     },
     "CH05B-0078": {
-      "content": "And it is about you."
+      "content": "I've marked three waypoints"
     },
     "CH05B-0079": {
-      "content": "Yeah."
+      "content": "Lock them in order, and keep the track out of the red zone"
     },
     "CH05B-0080": {
-      "content": "OBSERVER-01||Off-ship real time: Unaffected by local temporal reversion\nCommunication-linked memory: Access sealed when link closes\nMemory retention authority: Retained only by external index copy\nIdentity source: NOVA-06 navigation-continuity data request\nIndex type: External memory index\nHost type: Real external consciousness\nHost location: Inaccessible\nAdministrator privileges: None\nPermitted operations: Store / read / return memory anchors\nPurpose: Preserve an index capable of reawakening memory after link closure"
+      "content": "New Course Lock / Avoid S-7"
     },
     "CH05B-0081": {
-      "content": "..."
+      "content": "New course written\nClosest distance to S-7: Above the safe minimum"
     },
     "CH05B-0082": {
-      "content": "This file is not about me."
+      "content": "The course is in"
     },
     "CH05B-0083": {
-      "content": "It is about you."
+      "content": "Now there's only the protocol"
     },
     "CH05B-0084": {
-      "content": "Course intersects S-7 safety boundary\nFinal write not executed"
+      "content": "Track crosses the S-7 safety boundary\nFinal write not executed"
     },
     "CH05B-0085": {
-      "content": "Yes."
+      "content": "It hasn't locked yet"
     },
     "CH05B-0086": {
-      "content": "Your own conscious mind forgot as well."
+      "content": "Try again. Follow the order I marked"
     },
     "CH05B-0087": {
-      "content": "More precisely,"
+      "content": "I'm going to pull PHASE-CORE BUS B"
     },
     "CH05B-0088": {
-      "content": "only the Observer-01 external index attached to you was preserved."
+      "content": "The Seventh Protocol will ask for one last confirmation before the power goes"
     },
     "CH05B-0089": {
-      "content": "You are still you."
+      "content": "If we keep it, it will rule the new course a failure again"
+    },
+    "CH05B-0320": {
+      "content": "Shut it down and the channel goes with it"
+    },
+    "CH05B-0321": {
+      "content": "We talked about it last night"
     },
     "CH05B-0090": {
-      "content": "There is just a part of you that was never supposed to be there."
+      "content": "If we shut it down, we'll probably lose this channel, too"
+    },
+    "CH05B-0322": {
+      "content": "That's what I didn't finish saying last night"
+    },
+    "CH05B-0323": {
+      "content": "I was afraid you'd talk me out of it"
     },
     "CH05B-0091": {
       "choices": {
-        "CH05B-0091__0": "[Shut down the Seventh Protocol.]",
-        "CH05B-0091__1": "[Wait. I do not want to disconnect yet.]",
-        "CH05B-0091__2": "[Keep the protocol. Maybe we can try again.]"
+        "CH05B-0091__0": "【Shut down the Seventh Protocol.】",
+        "CH05B-0091__1": "【Wait. I do not want to disconnect yet.】",
+        "CH05B-0091__2": "【Keep the protocol. Maybe we can try again.】"
       }
     },
     "CH05B-0092": {
-      "content": "You are a real consciousness outside this ship."
+      "content": "Okay"
     },
     "CH05B-0093": {
-      "content": "The sixth version of me simply"
+      "content": "I'll pull it on three"
     },
     "CH05B-0094": {
-      "content": "forced this memory index onto you."
+      "content": "One"
     },
     "CH05B-0095": {
-      "content": "Your world was never sent back in time."
+      "content": "I don't want to lose it, either"
     },
     "CH05B-0096": {
-      "content": "What was cut off each time was your access to the memories of this anomalous link."
+      "content": "But if we keep it, I'll never make it to tomorrow"
     },
     "CH05B-0097": {
       "choices": {
-        "CH05B-0097__0": "[Shut it down.]",
-        "CH05B-0097__1": "[Leave it.]"
+        "CH05B-0097__0": "【Shut it down.】",
+        "CH05B-0097__1": "【Leave it.】"
       }
     },
     "CH05B-0100": {
-      "content": "It is just that every time,"
+      "content": "Two"
     },
     "CH05B-0101": {
-      "content": "some trace of the Observer-01 index"
+      "content": "Three"
     },
     "CH05B-0102": {
-      "content": "woke up before you did."
+      "content": "Physical Isolation of the Seventh Protocol / Maintain New Course"
     },
     "CH05B-0103": {
-      "content": "So when the log said “the external index will remember,”"
+      "content": "PHASE-CORE BUS B: Disconnected\nSeventh Protocol: No execution power\nNew course: Holding"
     },
     "CH05B-0104": {
-      "content": "it was not talking about all of you."
+      "content": "Local phase-anchor core shutting down"
     },
     "CH05B-0105": {
-      "content": "The link is about to break."
+      "content": "The channel is about to go"
     },
     "CH05B-0106": {
-      "content": "Right."
+      "content": "Don't go"
     },
     "CH05B-0107": {
-      "content": "At least, not in the way you thought."
+      "content": "Carrier signal lost"
     },
     "FIN-0002": {
       "content": "Time: Unconfirmed"
@@ -4482,7 +4999,7 @@
     },
     "FIN-0009": {
       "choices": {
-        "FIN-0009__0": "[I am here.]"
+        "FIN-0009__0": "【I am here.】"
       }
     },
     "FIN-0010": {
@@ -4494,11 +5011,17 @@
     "FIN-0012": {
       "content": "Those eyes... I stuck them on myself"
     },
+    "FIN-0310": {
+      "content": "Didn't you say Old Huo was mistaken?"
+    },
     "FIN-0013": {
       "content": "Temporary anchor restored: white_flower"
     },
     "FIN-0014": {
-      "content": "That flower is still in the duct"
+      "content": "That flower... It's still on the captain's desk"
+    },
+    "FIN-0311": {
+      "content": "That flower... I have to go check on it"
     },
     "FIN-0015": {
       "content": "Temporary anchor restored: goodnight"
@@ -4513,16 +5036,16 @@
       "content": "It's okay. I still remember you're here"
     },
     "FIN-0019": {
-      "content": "Once the core stopped"
+      "content": "The moment the core stopped"
     },
     "FIN-0020": {
-      "content": "A whole lot of scattered pieces showed up in my head at once"
+      "content": "all these scraps flooded back into my head"
     },
     "FIN-0021": {
-      "content": "I'm not going to go through them one by one"
+      "content": "All six of them, mixed together"
     },
     "FIN-0022": {
-      "content": "I remember these seven days clearly"
+      "content": "I'll go by what you told me"
     },
     "FIN-0023": {
       "content": "The Aurora is leaving S-7"
@@ -4532,6 +5055,27 @@
     },
     "FIN-0025": {
       "content": "We really made it out"
+    },
+    "FIN-0312": {
+      "content": "The captain just called me"
+    },
+    "FIN-0313": {
+      "content": "First thing he said was, the flower's alive"
+    },
+    "FIN-0314": {
+      "content": "Then he asked if I was"
+    },
+    "FIN-0315": {
+      "content": "On my way up I went by the vents"
+    },
+    "FIN-0316": {
+      "content": "The flower froze"
+    },
+    "FIN-0317": {
+      "content": "I checked the log. I never reported it"
+    },
+    "FIN-0318": {
+      "content": "...I really thought I had"
     },
     "FIN-0026": {
       "content": "But the external link lost its core power"
@@ -4548,6 +5092,12 @@
     "FIN-0050": {
       "content": "One went to paying back N7\nOne I ate myself"
     },
+    "FIN-0319": {
+      "content": "Those two milk candies in the drawer"
+    },
+    "FIN-0320": {
+      "content": "One of them settles things with N7"
+    },
     "FIN-0051": {
       "content": "I never touched the last one"
     },
@@ -4557,18 +5107,21 @@
     "FIN-0053": {
       "content": "I'll hold on to it for you"
     },
+    "FIN-0321": {
+      "content": "Even if it goes past its date"
+    },
     "FIN-0028": {
       "choices": {
-        "FIN-0028__0": "[I will remember you.]",
-        "FIN-0028__1": "[At least you made it to tomorrow.]",
-        "FIN-0028__2": "[I am not ready to say goodbye.]"
+        "FIN-0028__0": "【I will remember you.】",
+        "FIN-0028__1": "【At least you made it to tomorrow.】",
+        "FIN-0028__2": "【I am not ready to say goodbye.】"
       }
     },
     "FIN-0029": {
       "content": "Mm"
     },
     "FIN-0030": {
-      "content": "Then I do not have to decide for you what to remember."
+      "content": "Then I don't have to decide for you what to remember"
     },
     "FIN-0031": {
       "content": "You'll remember it yourself"
@@ -4595,29 +5148,36 @@
       "content": "One last question"
     },
     "FIN-0039": {
-      "content": "What was the first thing I said to you?"
+      "content": "What was the first thing I ever sent you?"
     },
     "FIN-0040": {
       "choices": {
-        "FIN-0040__0": "[Did someone really receive this?]",
-        "FIN-0040__1": "[Are you real?]",
-        "FIN-0040__2": "[Do we know each other?]"
+        "FIN-0040__0": "【If you can see this...】",
+        "FIN-0040__1": "【Are you a real person?】",
+        "FIN-0040__2": "【Did someone really get this?】",
+        "FIN-0040__3": "【Do we know each other?】"
       }
     },
     "FIN-0041": {
       "content": "..."
     },
     "FIN-0042": {
-      "content": "Right"
+      "content": "Yes"
     },
     "FIN-0043": {
       "content": "Someone really did get it"
     },
+    "FIN-0322": {
+      "content": "I didn't send that one"
+    },
+    "FIN-0323": {
+      "content": "That was the sixth me"
+    },
     "FIN-0045": {
-      "content": "It's okay"
+      "content": "It's all right"
     },
     "FIN-0046": {
-      "content": "I remember it myself"
+      "content": "I remember it"
     },
     "FIN-0047": {
       "content": "Thank you for answering me"
@@ -4625,26 +5185,233 @@
     "END-T-0001": {
       "content": "External link closing"
     },
+    "END-T-0007": {
+      "content": "Before we lose the line, check something with me"
+    },
+    "END-T-0008": {
+      "content": "I wrote these seven days down again"
+    },
+    "END-T-0009": {
+      "content": "I told you about N7. Found him when I was seven. Very fat"
+    },
+    "END-T-0010": {
+      "content": "N7 must have slipped out some day"
+    },
+    "END-T-0011": {
+      "content": "I put the eyes on the panel and scared myself with them"
+    },
+    "END-T-0012": {
+      "content": "Old Huo put the eyes on the panel"
+    },
+    "END-T-0013": {
+      "content": "That time at the bulkhead, I was terrified"
+    },
+    "END-T-0014": {
+      "content": "That time at the bulkhead, I didn't panic at all"
+    },
+    "END-T-0015": {
+      "content": "There were three milk candies"
+    },
+    "END-T-0016": {
+      "content": "There were two milk candies"
+    },
+    "END-T-0017": {
+      "content": "The one telling me “Don't go” was the sixth me"
+    },
+    "END-T-0018": {
+      "content": "I never reported the flower. Caught red-handed"
+    },
+    "END-T-0019": {
+      "content": "I lost the flower because I forgot to report it"
+    },
+    "END-T-0020": {
+      "content": "That's all of it"
+    },
+    "END-T-0021": {
+      "content": "Is any of it something you said just to make me feel better?"
+    },
+    "END-T-0022": {
+      "choices": {
+        "END-T-0022__0": "【No. Every word is true】",
+        "END-T-0022__1": "【You left one out. You can't cook】"
+      }
+    },
+    "END-T-0023": {
+      "content": "Good"
+    },
+    "END-T-0024": {
+      "content": "Then all of it counts"
+    },
+    "END-T-0025": {
+      "content": "That one doesn't need writing down"
+    },
+    "END-T-0026": {
+      "content": "...Thank you"
+    },
+    "END-T-0027": {
+      "choices": {
+        "END-T-0027__0": "【No】",
+        "END-T-0027__1": "【There's one thing I wasn't honest about】"
+      }
+    },
+    "END-T-0028": {
+      "content": "Okay"
+    },
+    "END-T-0029": {
+      "content": "Then all of it counts"
+    },
+    "END-T-0030": {
+      "content": "...Which one?"
+    },
+    "END-T-0031": {
+      "choices": {
+        "END-T-0031__0": "【You told me about N7 yourself】"
+      }
+    },
+    "END-T-0032": {
+      "content": "...I did?"
+    },
+    "END-T-0033": {
+      "content": "I must have been happy that day"
+    },
+    "END-T-0034": {
+      "choices": {
+        "END-T-0034__0": "【You stuck the eyes on】"
+      }
+    },
+    "END-T-0035": {
+      "content": "..."
+    },
+    "END-T-0036": {
+      "content": "I had a whole fight with Old Huo over that"
+    },
+    "END-T-0037": {
+      "content": "I owe him an apology"
+    },
+    "END-T-0038": {
+      "choices": {
+        "END-T-0038__0": "【You told me you were scared that day】"
+      }
+    },
+    "END-T-0039": {
+      "content": "...I thought so"
+    },
+    "END-T-0040": {
+      "content": "No wonder my hands were shaking"
+    },
+    "END-T-0041": {
+      "choices": {
+        "END-T-0041__0": "【It was three. You ate one】"
+      }
+    },
+    "END-T-0042": {
+      "content": "...Wait"
+    },
+    "END-T-0043": {
+      "content": "There really is a wrapper in my pocket"
+    },
+    "END-T-0044": {
+      "content": "Good. The one I saved for you is still here"
+    },
+    "END-T-0045": {
+      "choices": {
+        "END-T-0045__0": "【I wasn't straight with you about “Don't go”】"
+      }
+    },
+    "END-T-0046": {
+      "content": "I know"
+    },
+    "END-T-0047": {
+      "content": "I worked it out that afternoon, from the recording"
+    },
+    "END-T-0048": {
+      "content": "I'm glad you said it"
+    },
+    "END-T-0049": {
+      "choices": {
+        "END-T-0049__0": "【I knew you hadn't reported the flower. I didn't say】"
+      }
+    },
+    "END-T-0050": {
+      "content": "..."
+    },
+    "END-T-0051": {
+      "content": "There was still time, then"
+    },
+    "END-T-0052": {
+      "content": "Then this one's on both of us"
+    },
+    "END-T-0053": {
+      "content": "There. I've fixed it"
+    },
+    "END-T-0054": {
+      "content": "Thank you for telling me the truth in the end"
+    },
+    "END-T-0055": {
+      "content": "All this time you've been remembering for me"
+    },
+    "END-T-0056": {
+      "content": "I'd like to remember one thing for you"
+    },
+    "END-T-0057": {
+      "content": "What's your name?"
+    },
+    "END-T-0058": {
+      "choices": {
+        "END-T-0058__0": "【My name is...】",
+        "END-T-0058__1": "【Just call me Observer-01】"
+      }
+    },
+    "END-T-0059": {
+      "content": "Enter your name"
+    },
+    "END-T-0060": {
+      "content": "{observerName}"
+    },
+    "END-T-0061": {
+      "content": "...Got it"
+    },
+    "END-T-0062": {
+      "content": "No one gets to delete this one"
+    },
+    "END-T-0063": {
+      "content": "Okay"
+    },
+    "END-T-0064": {
+      "content": "There's only one of you in the universe anyway"
+    },
     "END-T-0002": {
       "content": "Observer-01"
     },
     "END-T-0003": {
-      "content": "This designation probably won't show up again"
+      "content": "I don't think anyone will ever use that number again"
     },
     "END-T-0004": {
-      "content": "But I know who answered me."
+      "content": "But I know who answered me"
     },
     "END-T-0005": {
       "content": "Goodbye"
     },
     "END-N-0001": {
-      "content": "The external link is closing."
+      "content": "External link closing"
+    },
+    "END-N-0014": {
+      "content": "I wrote these seven days down again"
     },
     "END-N-0002": {
-      "content": "There are still parts I can't remember"
+      "content": "There are places that just won't connect"
+    },
+    "END-N-0015": {
+      "content": "Everything else lines up"
+    },
+    "END-N-0016": {
+      "content": "Everything but the very first line"
     },
     "END-N-0003": {
-      "content": "But I remember someone was online with me the whole time"
+      "content": "But I do remember that someone was online with me all along"
+    },
+    "END-N-0017": {
+      "content": "Whoever it was, they were good to me"
     },
     "END-N-0004": {
       "content": "The Aurora will keep flying"
@@ -4686,7 +5453,7 @@
       "content": "Establishing connection"
     },
     "END-B-0012": {
-      "content": "LIVE-07 not found."
+      "content": "LIVE-07 not found"
     },
     "END-B-0013": {
       "content": "Searching for comm target"

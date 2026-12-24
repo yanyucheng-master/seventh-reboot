@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
-import { MUSIC_CUES, musicAssetUrl, parseMusicPreferences, resolveMusicCue } from '../src/game/audio/cues';
+import { CRISIS_STRETCH, MEMORY_STRETCHES, MUSIC_CUES, musicAssetUrl, parseMusicPreferences, resolveMusicCue } from '../src/game/audio/cues';
 import { MusicEngine } from '../src/game/audio/MusicEngine';
 import { softenLoopBoundary } from '../src/game/audio/loop';
 import { storyNodes } from '../src/game/story';
@@ -37,6 +37,16 @@ test('Memory, danger, repaired link and final isolation have intentional boundar
   assert.equal(cue('CH05B-GRAV-0001'), 'crisis');
   assert.equal(cue('CH05B-0069'), 'memory');
   assert.equal(cue('CH05B-0080'), 'crisis');
+});
+test('Every music boundary still exists, so deleting a line cannot silently mute a stretch', () => {
+  const position = new Map(storyNodes.map((node, index) => [node.id, index]));
+  for (const [first, last] of [CRISIS_STRETCH, ...MEMORY_STRETCHES]) {
+    assert.ok(position.has(first) && position.has(last), `${first} – ${last} points at a missing node`);
+    assert.ok(position.get(first)! < position.get(last)!, `${first} – ${last} is reversed`);
+  }
+  // Lines added inside a stretch keep its music even though their numbers are higher.
+  assert.equal(cue('CH04-0224'), 'memory');
+  assert.equal(cue('CH03-0252'), 'memory');
 });
 test('Saved volume is validated and relative assets work in packaged builds', () => {
   assert.deepEqual(parseMusicPreferences('{bad'), { enabled: true, volume: 0.65 });

@@ -1,4 +1,5 @@
 import type { StoryNode } from './story';
+import { fillObserverName } from './recall';
 import { applyTimedChoiceTimeoutEffects } from './state';
 import type {
   BulkheadFailureReason,
@@ -426,8 +427,31 @@ export function getStoryNodeForReboot(node: StoryNode, rebootNumber: number): St
   };
 }
 
+/** Story text as shown in this run: resolves the call number and the name the player gave. */
+export function getRuntimeStoryNode(
+  node: StoryNode,
+  runtime: { rebootNumber: number; observerName: string },
+): StoryNode {
+  const resolved = getStoryNodeForReboot(node, runtime.rebootNumber);
+  const content = fillObserverName(resolved.content, runtime.observerName);
+  return content === resolved.content ? resolved : { ...resolved, content };
+}
+
+/** Read-skip only starts once the player has finished the story at least once. */
+export function canSkipReadText(
+  cycle: Pick<CurrentCycleState, 'damagedSeventh'>,
+  endingsUnlocked: readonly string[],
+): boolean {
+  return cycle.damagedSeventh || endingsUnlocked.length > 0;
+}
+
 export function shouldStopReadSkip(node: StoryNode, readNodeIds: readonly string[]): boolean {
-  if (node.type === 'internal-chapter-marker' || node.type === 'internal-ending-marker' || node.type === 'title-state') {
+  if (
+    node.type === 'internal-chapter-marker'
+    || node.type === 'internal-ending-marker'
+    || node.type === 'title-state'
+    || node.type === 'route'
+  ) {
     return false;
   }
   if (node.type === 'observer-echo') return true;
@@ -490,6 +514,7 @@ function cloneStatsForCheckpoint(stats: GameStats): GameStats {
   return {
     ...stats,
     memoryAnchors: [...stats.memoryAnchors],
+    recallOutcomes: { ...stats.recallOutcomes },
     unlockedArchives: [...stats.unlockedArchives],
     endingsUnlocked: [...stats.endingsUnlocked],
   };

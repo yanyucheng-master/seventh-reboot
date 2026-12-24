@@ -1,3 +1,4 @@
+import { isStoryNodeAtOrAfter, isStoryNodeWithin } from '../storyOrder';
 import type { GameScreen, SpecialInteractionKind } from '../types';
 
 export const MUSIC_CUES = ['main', 'first-contact', 'memory', 'decipher', 'crisis', 'farewell'] as const;
@@ -6,6 +7,21 @@ export type MusicScene = MusicCue | null;
 
 export function musicAssetUrl(cue: MusicCue, base = '/'): string {
   return `${base}assets/audio/${cue}.mp3`;
+}
+
+/** First and last node of each stretch that leaves the main theme. */
+export const CRISIS_STRETCH = ['CH03-0125', 'CH03-0166'] as const;
+export const MEMORY_STRETCHES: ReadonlyArray<readonly [string, string]> = [
+  ['CH01-0120', 'CH01-0169'],
+  ['CH01-0190', 'CH01-0210'],
+  ['CH02-0073', 'CH02-0242'],
+  ['CH03-0001', 'CH03-0045'],
+  ['CH04-0060', 'CH04-0100'],
+  ['CH05B-0052', 'CH05B-0075'],
+];
+
+function isMemoryStretch(nodeId: string): boolean {
+  return MEMORY_STRETCHES.some(([first, last]) => isStoryNodeWithin(nodeId, first, last));
 }
 
 export function resolveMusicCue(input: {
@@ -24,23 +40,10 @@ export function resolveMusicCue(input: {
   if (interaction) return 'crisis';
   if (/^END-[TN]-|^EPILOGUE-/.test(nodeId)) return 'farewell';
   if (nodeId.startsWith('FIN-')) return 'farewell';
-  if (nodeId.startsWith('PRO-')) return Number(nodeId.slice(4)) >= 11 ? 'first-contact' : null;
+  if (nodeId.startsWith('PRO-')) return isStoryNodeAtOrAfter(nodeId, 'PRO-0011') ? 'first-contact' : null;
   if (nodeId.startsWith('CH05A-')) return 'decipher';
-  if (nodeId.startsWith('CH05B-')) {
-    const n = Number(nodeId.slice(6));
-    if (n >= 49 && n <= 75) return 'memory';
-    return 'crisis';
-  }
-  const match = /^CH(\d{2})-(\d{4})$/.exec(nodeId);
-  if (match) {
-    const chapter = Number(match[1]);
-    const n = Number(match[2]);
-    if (chapter === 3 && n >= 125 && n <= 166) return 'crisis';
-    if ((chapter === 1 && ((n >= 120 && n <= 169) || n >= 190))
-      || (chapter === 2 && n >= 70)
-      || (chapter === 3 && n <= 45)
-      || (chapter === 4 && n >= 60 && n <= 100)) return 'memory';
-  }
+  if (isMemoryStretch(nodeId)) return 'memory';
+  if (nodeId.startsWith('CH05B-') || isStoryNodeWithin(nodeId, ...CRISIS_STRETCH)) return 'crisis';
   return 'main';
 }
 

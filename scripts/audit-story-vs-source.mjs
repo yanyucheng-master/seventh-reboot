@@ -110,6 +110,10 @@ function parseExport(text) {
       continue;
     }
     const choiceMatch = trimmed.match(/^\[([^\]]+)\]\s*→\s*(.+?)\s*→\s*(\S+)(?:\s+meta:\s*(.+))?$/);
+    if (choiceMatch && current.type === 'input') {
+      current.nextId = cleanNextId(choiceMatch[3]);
+      continue;
+    }
     if (choiceMatch && /^[A-Z]$/.test(choiceMatch[1])) {
       current.choices.push({ text: choiceMatch[2].trim(), nextId: cleanNextId(choiceMatch[3]) });
       continue;
@@ -317,6 +321,8 @@ const out = {
   baseVsZh: { ...baseVsZh, mismatches: baseVsZh.mismatches.slice(0, 200) },
   structure: { onlyZh, onlyEn },
 };
+// scripts/data is not in the repository, so a fresh clone has to create it.
+fs.mkdirSync(path.join(root, 'scripts/data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'scripts/data/story-audit-report.json'), JSON.stringify(out, null, 2));
 console.log('\nWrote scripts/data/story-audit-report.json');
 

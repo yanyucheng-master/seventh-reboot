@@ -118,12 +118,12 @@
     "anomaly_observer_file": {
       "title": "OBSERVER-01",
       "description": "建立时间：外部呼叫 07 首次收到回应\n身份类型：外部意识\n舰内定位：不可访问\n回溯范围：外部\n历史同名身份：0",
-      "chapter": "第五章：真相（下）"
+      "chapter": "第五章：真相（上）"
     },
     "anomaly_seventh_reboot_file": {
       "title": "六次任务失败 / 航迹交叉比对",
       "description": "前五次：故障系统各不相同\n共同位置：静默航区 S-7\n共同前兆：舰钟漂移 / 星图校正跳变 / 航迹偏移\n第六次：绕行模拟通过 / 航线修正已提交\n执行结果：第七协议强制回溯",
-      "chapter": "第五章：真相（下）"
+      "chapter": "第五章：真相（上）"
     },
     "anomaly_gravity_array": {
       "title": "分区式人工重力阵列",

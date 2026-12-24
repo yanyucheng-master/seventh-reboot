@@ -5,12 +5,23 @@ import { storyNodes } from '../src/game/story.ts';
 import type { StoryNode } from '../src/game/story.ts';
 import { getEpilogueNodes, type EpilogueKind } from '../src/game/epilogues.ts';
 import { getSpecialInteractionCopy } from '../src/game/interactions/copy.ts';
-import { encodeStorySource } from './story-source-format.ts';
+import { encodeStorySource, RECALL_OUTCOME_LABELS } from './story-source-format.ts';
 
 const VERSION = 'V1.0';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outPath = path.join(__dirname, '..', '第七次重启-剧情文本.txt');
 const epilogueOutPath = path.join(__dirname, '..', '第七次重启-可选后记.txt');
+const sourcePath = path.join(__dirname, '..', 'story-source', 'main.zh-CN.txt');
+
+// 各项说明与修订记录只在剧情真源的文件头维护一份，导出时原样带过来，避免两边写得不一样。
+const sourceNotes = fs.readFileSync(sourcePath, 'utf8')
+  .replace(/^\uFEFF/, '')
+  .split(/\r?\n---\r?\n/)[0]
+  .split(/\r?\n/)
+  .filter(line => /^[^\s：]+(?:说明|写法|记录|格式)：/.test(line));
+if (!sourceNotes.some(line => line.startsWith('修订记录：')) || !sourceNotes.some(line => line.startsWith('分支格式：'))) {
+  throw new Error('story-source/main.zh-CN.txt 的文件头缺少“修订记录”或“分支格式”说明');
+}
 
 const speakerLabel: Record<string, string> = {
   nova: 'Nova',
@@ -235,8 +246,7 @@ function formatNode(node: StoryNode): string[] {
       const choiceMeta = [
         ch.statEffect ? `状态影响=${ch.statEffect}` : '',
         ch.trustDelta !== undefined ? `信任变化=${ch.trustDelta}` : '',
-        ch.memoryDelta !== undefined ? `记忆变化=${ch.memoryDelta}` : '',
-        ch.attachmentDelta !== undefined ? `依恋变化=${ch.attachmentDelta}` : '',
+        ch.recall ? `记错时刻=${ch.recall.id}:${RECALL_OUTCOME_LABELS[ch.recall.outcome]}` : '',
         ch.acceptFarewell !== undefined ? `接受告别=${ch.acceptFarewell}` : '',
         ch.finalChoice ? `最终选择=${ch.finalChoice}` : '',
         ch.timedResponse ? `限时演出=${ch.timedResponse}` : '',
@@ -362,7 +372,7 @@ function formatInteractionAppendix(): string[] {
   lines.push('- 密封记录顺序校验不会修改 NOVA-06 一次性回退状态。');
   lines.push('- 第一次供能失败时先落盘 nova06RollbackAuthorizationUsed=true，再播放后果与一次性回退剧情。');
   lines.push('- 均压 fatal 与最终供能、航线锁定、协议隔离 fatal 均进入 REBOOT 08 坏结局链。');
-  lines.push('- 记忆封存不修改 Trust、Memory、Attachment 或结局判定。');
+  lines.push('- 记忆封存不修改信任、记错时刻的结果或结局判定。');
   lines.push('- 人工重力降级只表现能源重分配后果，不替代舱压、空气循环或生命维持判定。');
 
   lines.push('');
@@ -379,15 +389,7 @@ const output = [
   ``,
   `说明：本文档由运行时 story.ts 自动导出，仅包含正式主流程；可选后记由独立文件维护，不属于一周目自动播放链。`,
   `真源说明：中文剧情唯一维护源为 story-source/main.zh-CN.txt；本文档仅供阅读与审计，不得作为反向生成源。`,
-  `沉浸式界面说明：章节与结局入口仅保留为内部结构边界，正常游玩不显示章节扉页；正式结局标题使用独立演出。`,
-  `观察者残响说明：第二章离线后仅向 Observer-01 显示一次“还给对方一颗”，不写入聊天历史或已读记录。`,
-  `静态草稿说明：未发送草稿、加密草稿与牛奶糖异常草稿链已从运行时及档案中删除。`,
-  `特殊互动修订说明：全篇固定为观测室均压、密封记录顺序校验、一次性供能路由、记忆封存、航线锁定、协议隔离与终章记忆恢复七类；旧三层信号分离与密码输入式联合密钥已移除。`,
-  `人工重力说明：Aurora 使用分区式人工重力阵列；生活区标称 0.78g、正常波动 0.75—0.80g，低优先级区域通常为 0.15—0.40g。高潮能源重分配后生活区降至 0.46g、维护层降至 0.18g、非必要舱段关闭。重力与舱压、空气循环、生命维持相互独立。`,
-  `风险分支说明：第三章均压失败或超时、第五章供能最终失败或超时，以及拒绝关闭第七协议导致的回溯，均会进入“第八次重启”。`,
-  `状态说明：均压受伤、密封记录开放、一次性回退、供能尝试与失败原因、封存/恢复锚点、航线锁定、协议隔离、稳定检查点及 REBOOT 08 均写入 V1.0 内部存档状态。`,
-  `修订记录：2026-10-08 剧情回收（梦中“别去——”由第六次 Nova 录像揭晓、@6 留言 C 改为“如果有人回应”、终章补第三颗牛奶糖）；第三章观测窗反光与“第七天”能源记录、第四章画面闪回、第五章封存目录的衔接修正；全篇去 AI 腔改写；称谓统一为“领航员”；问号、省略号、中英文间距统一。`,
-  `分支格式：[选项字母] → 选项文本 → 下一节点ID`,
+  ...sourceNotes,
   ``,
   `---`,
   ``,

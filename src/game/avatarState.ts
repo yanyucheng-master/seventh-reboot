@@ -1,3 +1,4 @@
+import { isStoryNodeAtOrAfter } from './storyOrder';
 import type {
   CommunicationLinkState,
   ContactStage,
@@ -279,7 +280,7 @@ export function applyNovaAvatarNodeEffect(
   if (nodeId === 'CH03-0163' || nodeId === 'CH04-0221') {
     if (state.novaConnectionState !== 'offline') state = patchState(state, { novaConnectionState: 'offline' });
   }
-  if (nodeId === 'CH03-0167' || nodeId === 'CH05A-0003') {
+  if (nodeId === 'CH03-0167' || nodeId === 'CH05A-0004') {
     if (state.novaConnectionState !== 'stable') state = patchState(state, { novaConnectionState: 'stable' });
   }
   if (nodeId === 'CH05B-0105' || nodeId === 'FIN-0004') {
@@ -408,7 +409,7 @@ export function migrateNovaAvatarState(
   };
 
   const lastDisconnectIndex = findLastMessageIndex(context.messages, new Set(['CH03-0163', 'CH04-0221']));
-  const lastReconnectIndex = findLastMessageIndex(context.messages, new Set(['CH03-0167', 'CH05A-0003']));
+  const lastReconnectIndex = findLastMessageIndex(context.messages, new Set(['CH03-0167', 'CH05A-0004']));
   if (lastDisconnectIndex > lastReconnectIndex) state.novaConnectionState = 'offline';
 
   if (seenAtOrAfter('END-T-', 6)) {
@@ -438,12 +439,11 @@ export function createNovaAvatarStateForCheckpoint(nodeId: string): NovaAvatarSt
     identityVerificationAnimationSeen: true,
     identityVerificationNoticeShown: true,
   };
-  const chapterFourIndex = nodeId.startsWith('CH04-') ? Number(nodeId.slice(-4)) : -1;
-  const isChapterFour = chapterFourIndex >= 1;
+  const isChapterFour = nodeId.startsWith('CH04-');
   const isAfterChapterFour = /^(?:CH05A|CH05B|FIN|END-[TNB])-/.test(nodeId);
-  const isAfterIdentityProof = chapterFourIndex >= 124 || isAfterChapterFour;
-  const isAfterN7Sync = chapterFourIndex >= 153 || isAfterChapterFour;
-  const isAfterFlowerSync = chapterFourIndex >= 213 || isAfterChapterFour;
+  const isAfterIdentityProof = isStoryNodeAtOrAfter(nodeId, 'CH04-0124');
+  const isAfterN7Sync = isStoryNodeAtOrAfter(nodeId, 'CH04-0153');
+  const isAfterFlowerSync = isStoryNodeAtOrAfter(nodeId, 'CH04-0213');
 
   if (isChapterFour || isAfterChapterFour) {
     state.n7StoryIntroduced = true;

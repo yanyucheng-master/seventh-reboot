@@ -14,7 +14,13 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "story-source" / "main.zh-CN.txt"
-OUTPUT_NAME = "第七次重启_V1.0_主流程_10月8日修订版.docx"
+# 版本日期取真源文件头里最新的一条“修订记录”，不在这里另写一份。
+REVISION = max(
+    datetime.strptime(day, "%Y-%m-%d")
+    for day in re.findall(r"^修订记录：(\d{4}-\d{2}-\d{2})", SOURCE.read_text(encoding="utf-8-sig"), re.M)
+)
+REVISION_DAY = f"{REVISION.month}月{REVISION.day}日"
+OUTPUT_NAME = f"第七次重启_V1.0_主流程_{REVISION_DAY}修订版.docx"
 OUTPUT = ROOT / OUTPUT_NAME
 
 FONT_CJK = "Microsoft YaHei"
@@ -106,7 +112,7 @@ def configure_section(section):
     fp = footer.paragraphs[0]
     fp.paragraph_format.space_before = Pt(0)
     fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    label = fp.add_run("OCT 08  /  ")
+    label = fp.add_run(REVISION.strftime("%b %d").upper() + "  /  ")
     set_run_font(label, FONT_MONO, 7.5, MUTED)
     add_page_field(fp)
 
@@ -151,7 +157,7 @@ def add_cover(doc: Document, header_lines: list[str], node_count: int):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(6)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run("10月8日修订版")
+    run = p.add_run(f"{REVISION_DAY}修订版")
     set_run_font(run, FONT_CJK, 15, DARK_BLUE, True)
 
     p = doc.add_paragraph()
@@ -160,12 +166,12 @@ def add_cover(doc: Document, header_lines: list[str], node_count: int):
     run = p.add_run(f"{node_count} NODES  /  EDITABLE REVIEW COPY")
     set_run_font(run, FONT_MONO, 9, GOLD, True)
 
+    # 说明越写越长，封面放不下，单独占第二页。
     info = doc.add_paragraph()
-    info.paragraph_format.left_indent = Inches(0.6)
-    info.paragraph_format.right_indent = Inches(0.6)
+    info.paragraph_format.page_break_before = True
     info.paragraph_format.space_before = Pt(0)
-    info.paragraph_format.space_after = Pt(30)
-    info.paragraph_format.line_spacing = 1.2
+    info.paragraph_format.space_after = Pt(18)
+    info.paragraph_format.line_spacing = 1.15
     shade_paragraph(info, SOFT_GRAY)
     set_paragraph_left_bar(info, "2E74B5", "16")
     visible_header = [line for line in header_lines if line and not line.startswith("#")]
@@ -173,7 +179,7 @@ def add_cover(doc: Document, header_lines: list[str], node_count: int):
         if index:
             info.add_run("\n")
         run = info.add_run(line)
-        set_run_font(run, FONT_CJK, 9, MUTED, bold=index < 4)
+        set_run_font(run, FONT_CJK, 8.5, MUTED, bold=index < 4)
 
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -277,10 +283,10 @@ def main():
     doc = Document()
     setup_styles(doc)
     configure_section(doc.sections[0])
-    doc.core_properties.title = "第七次重启 V1.0 主流程 10月8日修订版"
+    doc.core_properties.title = f"第七次重启 V1.0 主流程 {REVISION_DAY}修订版"
     doc.core_properties.subject = f"{node_count} 节点运行时剧情审校稿"
     doc.core_properties.author = "Seventh Reboot Project"
-    doc.core_properties.keywords = "第七次重启, V1.0, 10月8日, 修订, Observer-01, Nova"
+    doc.core_properties.keywords = f"第七次重启, V1.0, {REVISION_DAY}, 修订, Observer-01, Nova"
 
     add_cover(doc, header_lines, node_count)
     add_body(doc, body_lines)

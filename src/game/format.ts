@@ -3,9 +3,10 @@ import type { DisplayMessage } from './types';
 function cleanChatLine(line: string): string {
   const trailingSpace = line.match(/\s*$/)?.[0] ?? '';
   let body = line.slice(0, line.length - trailingSpace.length);
-  body = body.replace(/\.\.\./g, '……');
+  // 六个点的省略号只属于中文；英文保留原来的三个点，句尾也不能被下面的规则吃掉一个。
+  if (/\p{Script=Han}/u.test(body)) body = body.replace(/\.\.\./g, '……');
   body = body.replace(/。([”"』）】]*)$/u, '$1');
-  body = body.replace(/\.([”"』）】]*)$/u, '$1');
+  body = body.replace(/(^|[^.])\.([”"』）】]*)$/u, '$1$2');
   return `${body}${trailingSpace}`;
 }
 

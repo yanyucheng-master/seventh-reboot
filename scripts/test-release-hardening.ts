@@ -23,6 +23,7 @@ import {
   migrateSaveData,
   PERSISTENT_PROGRESS_KEY,
   SAVE_STATE_VERSION,
+  STORY_CONTENT_VERSION,
 } from '../src/game/storage.ts';
 import { storyNodeMap, storyNodes } from '../src/game/story.ts';
 import type { FatalFailureCause } from '../src/game/types.ts';
@@ -112,10 +113,10 @@ test('03 内部 Skip 与调试面板只允许 DEV 构建', () => {
 test('04 FIN-0040 截止时间跨保存恢复且过期不会重置', () => {
   const node = storyNodeMap.get('FIN-0040');
   assert.ok(node);
-  assert.equal(getTimedNodeDurationMs(node), 5_000);
+  assert.equal(getTimedNodeDurationMs(node), 8_000);
 
-  const armed = ensureTimedDeadline(createCurrentCycleState(7, undefined, 100), node.id, 5_000, 1_000);
-  assert.equal(armed.deadlineAt, 6_000);
+  const armed = ensureTimedDeadline(createCurrentCycleState(7, undefined, 100), node.id, 8_000, 1_000);
+  assert.equal(armed.deadlineAt, 9_000);
   const save = createSaveData(
     node.id,
     [],
@@ -128,15 +129,15 @@ test('04 FIN-0040 截止时间跨保存恢复且过期不会重置', () => {
   const restored = migrateSaveData(JSON.parse(JSON.stringify(save)));
   assert.ok(restored);
   assert.equal(restored.saveStateVersion, SAVE_STATE_VERSION);
-  assert.equal(restored.cycleState.timedDeadlines[node.id], 6_000);
-  assert.equal(getTimedRemainingMs(restored.cycleState, node.id, 5_000), 1_000);
-  assert.equal(getTimedRemainingMs(restored.cycleState, node.id, 6_001), 0);
-  assert.equal(ensureTimedDeadline(restored.cycleState, node.id, 5_000, 5_000).deadlineAt, 6_000);
+  assert.equal(restored.cycleState.timedDeadlines[node.id], 9_000);
+  assert.equal(getTimedRemainingMs(restored.cycleState, node.id, 8_000), 1_000);
+  assert.equal(getTimedRemainingMs(restored.cycleState, node.id, 9_001), 0);
+  assert.equal(ensureTimedDeadline(restored.cycleState, node.id, 8_000, 8_000).deadlineAt, 9_000);
 
   const completed = recordCycleChoice(restored.cycleState, {
     nodeId: node.id,
-    choiceId: 'FIN-0040__0',
-    choiceIndex: 0,
+    choiceId: 'FIN-0040__2',
+    choiceIndex: 2,
     nextId: 'FIN-0041',
     committedAt: 5_100,
   });
@@ -181,13 +182,15 @@ test('06 循环编号正式运行时只能是 7 或 8', () => {
   assert.equal(clampRebootNumber(99), 8);
   assert.equal(normalizeCurrentCycleState({ currentRebootNumber: 11 }).currentRebootNumber, 8);
   localStorage.setItem(PERSISTENT_PROGRESS_KEY, JSON.stringify({
-    version: 5,
+    version: 6,
+    storyContentVersion: STORY_CONTENT_VERSION,
     currentRebootNumber: 42,
     reboot08TitleUnlocked: true,
   }));
   assert.equal(loadPersistentProgress().currentRebootNumber, 8);
   localStorage.setItem(PERSISTENT_PROGRESS_KEY, JSON.stringify({
-    version: 5,
+    version: 6,
+    storyContentVersion: STORY_CONTENT_VERSION,
     currentRebootNumber: 42,
     reboot08TitleUnlocked: false,
   }));

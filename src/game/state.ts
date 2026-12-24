@@ -10,6 +10,7 @@ function cloneStats(current: GameStats): GameStats {
   return {
     ...current,
     memoryAnchors: [...current.memoryAnchors],
+    recallOutcomes: { ...current.recallOutcomes },
     unlockedArchives: [...current.unlockedArchives],
     endingsUnlocked: [...current.endingsUnlocked],
   };
@@ -21,8 +22,6 @@ export function applyStoryChoiceEffects(current: GameStats, choice: Choice): Gam
 
   if (shouldApplyStatEffects) {
     next.trust = clampStat(next.trust + (choice.trustDelta ?? 0));
-    next.memory = clampStat(next.memory + (choice.memoryDelta ?? 0));
-    next.attachment = clampStat(next.attachment + (choice.attachmentDelta ?? 0));
     next.relationshipStrain = clampStat(next.relationshipStrain + (choice.relationshipStrainDelta ?? 0));
   }
 
@@ -47,6 +46,7 @@ export function applyStoryChoiceEffects(current: GameStats, choice: Choice): Gam
   if (choice.timedProof) next.timedProof = choice.timedProof;
   if (choice.n7ProofSucceeded !== undefined) next.n7ProofSucceeded = choice.n7ProofSucceeded;
   if (choice.firstMessageCorrect !== undefined) next.firstMessageCorrect = choice.firstMessageCorrect;
+  if (choice.recall) next.recallOutcomes[choice.recall.id] = choice.recall.outcome;
 
   const isFinalDecision =
     choice.nextId === 'CH05B-0092' ||

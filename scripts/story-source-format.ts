@@ -1,3 +1,12 @@
+import type { RecallOutcome } from '../src/game/types.ts';
+
+/** 剧情源文件里“记错时刻”三种回答的写法。 */
+export const RECALL_OUTCOME_LABELS: Record<RecallOutcome, string> = {
+  told: '说实话',
+  soothed: '顺着说',
+  dodged: '绕开',
+};
+
 export type RemovedStructuralLine = {
   line: number;
   text: string;

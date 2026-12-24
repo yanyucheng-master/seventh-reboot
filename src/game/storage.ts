@@ -25,6 +25,7 @@ import {
   normalizeLegacyMessageState,
   type LegacyMessageState,
 } from './legacyMessages';
+import { isRecallOutcome, normalizeObserverName, RECALL_IDS } from './recall';
 import type {
   BulkheadFailureReason,
   BulkheadResult,
@@ -46,6 +47,7 @@ import type {
   PowerFailureReason,
   PowerRoutingAttempt,
   PowerRoutingResult,
+  RecallOutcomes,
   RebootNumber,
   SaveData,
   SealableMemoryAnchor,
@@ -57,21 +59,18 @@ export const SAVE_KEY = 'seventh_reboot_save';
 export const PERSISTENT_PROGRESS_KEY = 'seventh_reboot_persistent_progress';
 /** 剧情分支拓扑版本；变更选项 nextId 后递增，使旧 localStorage 存档失效 */
 export const STORY_VERSION = 'V1.0';
-export const STORY_CONTENT_VERSION = 'v1.0-aug04-gravity-20260804';
+/**
+ * 剧情内容版本。更换后：已解锁的结局、档案和后记保留，进行中的一局从头开始。
+ */
+export const STORY_CONTENT_VERSION = 'v1.0-recall-20261224';
 export const SAVE_STATE_VERSION = 6 as const;
-const MIGRATABLE_STORY_CONTENT_VERSIONS = new Set([
-  STORY_CONTENT_VERSION,
-  'v1.0-aug03-climax-20260803',
-  'v1.0-optional-epilogues-normalized-20260726',
-  'v1.0-immersive-echo-20260722',
-]);
 export const defaultContactStage: ContactStage = 'unknown';
 
 export const defaultStats: GameStats = {
   trust: 0,
-  memory: 0,
-  attachment: 0,
   memoryAnchors: [],
+  recallOutcomes: {},
+  observerName: '',
   acceptFarewell: false,
   unlockedArchives: [],
   endingsUnlocked: [],
@@ -174,6 +173,17 @@ function normalizeMemoryAnchors(value: unknown): MemoryAnchorId[] {
   )];
 }
 
+function normalizeRecallOutcomes(value: unknown): RecallOutcomes {
+  if (!value || typeof value !== 'object') return {};
+  const source = value as Record<string, unknown>;
+  const outcomes: RecallOutcomes = {};
+  for (const id of RECALL_IDS) {
+    const outcome = source[id];
+    if (isRecallOutcome(outcome)) outcomes[id] = outcome;
+  }
+  return outcomes;
+}
+
 function normalizeStringList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return [...new Set(value.filter((item): item is string => typeof item === 'string' && item.length > 0))];
@@ -270,9 +280,9 @@ export function normalizeGameStats(value: unknown): GameStats {
   const endingsUnlocked = normalizeEndings(stats.endingsUnlocked);
   const normalized: GameStats = {
     trust: clampStat(typeof stats.trust === 'number' ? stats.trust : defaultStats.trust),
-    memory: clampStat(typeof stats.memory === 'number' ? stats.memory : defaultStats.memory),
-    attachment: clampStat(typeof stats.attachment === 'number' ? stats.attachment : defaultStats.attachment),
     memoryAnchors,
+    recallOutcomes: normalizeRecallOutcomes(stats.recallOutcomes),
+    observerName: normalizeObserverName(stats.observerName),
     acceptFarewell: typeof stats.acceptFarewell === 'boolean' ? stats.acceptFarewell : defaultStats.acceptFarewell,
     unlockedArchives: normalizeStringList(stats.unlockedArchives),
     endingsUnlocked,
@@ -370,6 +380,9 @@ function clampStat(value: number): number {
 
 export type PersistentProgress = {
   version: 6;
+  storyContentVersion: string;
+  /** The last name the player gave Nova. Only the true epilogue reads it. */
+  observerName: string;
   unlockedArchives: string[];
   endingsUnlocked: EndingId[];
   commemorativeArchiveSaved: boolean;
@@ -387,6 +400,8 @@ export type PersistentProgress = {
 
 const EMPTY_PERSISTENT_PROGRESS: PersistentProgress = {
   version: 6,
+  storyContentVersion: STORY_CONTENT_VERSION,
+  observerName: '',
   unlockedArchives: [],
   endingsUnlocked: [],
   commemorativeArchiveSaved: false,
@@ -438,52 +453,40 @@ function clonePersistentProgress(progress: PersistentProgress): PersistentProgre
   };
 }
 
-function legacyProgressCameFromFatalCycle(): boolean {
-  try {
-    const rawSave = localStorage.getItem(SAVE_KEY);
-    if (!rawSave) return false;
-    const parsed = JSON.parse(rawSave) as { stats?: Record<string, unknown> };
-    return parsed.stats?.earlyFailureCause === 'bulkhead_failure'
-      || parsed.stats?.earlyFailureCause === 'power_routing_failure'
-      || parsed.stats?.earlyFailureCause === 'course_lock_failure'
-      || parsed.stats?.earlyFailureCause === 'protocol_cut_failure'
-      || parsed.stats?.earlyFailureCause === 'protocol_refusal'
-      || parsed.stats?.earlyFailureCause === 'protocol_rollback';
-  } catch {
-    return false;
-  }
-}
-
 export function loadPersistentProgress(): PersistentProgress {
   try {
     const raw = localStorage.getItem(PERSISTENT_PROGRESS_KEY);
     if (!raw) return clonePersistentProgress(EMPTY_PERSISTENT_PROGRESS);
-    const parsed = JSON.parse(raw) as Partial<PersistentProgress> & { reboot08Unlocked?: unknown };
-    const failedCycles = Array.isArray(parsed.failedCycles)
-      ? parsed.failedCycles.map(normalizeFailedCycleRecord).filter((record): record is FailedCycleRecord => Boolean(record))
-      : [];
-    const migratedLegacyTitle = parsed.reboot08Unlocked === true && legacyProgressCameFromFatalCycle();
-    const reboot08TitleUnlocked = parsed.reboot08TitleUnlocked === true
-      || migratedLegacyTitle
-      || failedCycles.length > 0;
+    const parsed = JSON.parse(raw) as Partial<PersistentProgress>;
+    // Endings, archives and epilogues survive a story rewrite. Anything that would resume or
+    // describe a run of the old text does not: read marks, checkpoints and the Reboot 08 state.
+    const isCurrentStory = parsed.storyContentVersion === STORY_CONTENT_VERSION;
+    const failedCycles = (Array.isArray(parsed.failedCycles) ? parsed.failedCycles : [])
+      .map(normalizeFailedCycleRecord)
+      .filter((record): record is FailedCycleRecord => Boolean(record))
+      .map(record => (isCurrentStory ? record : { ...record, lastStableCheckpoint: undefined }));
+    const reboot08TitleUnlocked = isCurrentStory && parsed.reboot08TitleUnlocked === true;
     const fatalRebootCount = typeof parsed.fatalRebootCount === 'number' && Number.isFinite(parsed.fatalRebootCount)
       ? Math.max(failedCycles.length, Math.floor(parsed.fatalRebootCount))
       : failedCycles.length;
+    const endingsUnlocked = normalizeEndings(parsed.endingsUnlocked);
     return {
       version: 6,
+      storyContentVersion: STORY_CONTENT_VERSION,
+      observerName: normalizeObserverName(parsed.observerName),
       unlockedArchives: normalizeStringList(parsed.unlockedArchives),
-      endingsUnlocked: normalizeEndings(parsed.endingsUnlocked),
+      endingsUnlocked,
       commemorativeArchiveSaved: parsed.commemorativeArchiveSaved === true,
       normalEpilogueUnlocked: parsed.normalEpilogueUnlocked === true
-        || normalizeEndings(parsed.endingsUnlocked).includes('ending_normal'),
+        || endingsUnlocked.includes('ending_normal'),
       trueEpilogueUnlocked: parsed.trueEpilogueUnlocked === true
-        || normalizeEndings(parsed.endingsUnlocked).includes('ending_true'),
-      readNodeIds: normalizeStringList(parsed.readNodeIds).map(migrateLegacyMainNodeId),
+        || endingsUnlocked.includes('ending_true'),
+      readNodeIds: isCurrentStory ? normalizeStringList(parsed.readNodeIds) : [],
       currentRebootNumber: reboot08TitleUnlocked ? 8 : 7,
       fatalRebootCount,
-      fatalEndingTriggered: parsed.fatalEndingTriggered === true || failedCycles.length > 0,
+      fatalEndingTriggered: isCurrentStory && parsed.fatalEndingTriggered === true,
       reboot08TitleUnlocked,
-      reboot08FallbackUsed: parsed.reboot08FallbackUsed === true,
+      reboot08FallbackUsed: isCurrentStory && parsed.reboot08FallbackUsed === true,
       legacyMessageState: normalizeLegacyMessageState(parsed.legacyMessageState),
       failedCycles,
     };
@@ -530,6 +533,7 @@ function persistProgressFromStats(stats: GameStats, cycleState?: CurrentCycleSta
   savePersistentProgress({
     ...progress,
     version: 6,
+    observerName: stats.observerName || progress.observerName,
     unlockedArchives: merged.unlockedArchives,
     endingsUnlocked: merged.endingsUnlocked,
     commemorativeArchiveSaved: merged.commemorativeArchiveSaved,
@@ -627,6 +631,7 @@ export function createNewGameStats(): GameStats {
   return mergeStatsWithPersistentProgress({
     ...defaultStats,
     memoryAnchors: [],
+    recallOutcomes: {},
     unlockedArchives: [],
     endingsUnlocked: [],
   });
@@ -794,10 +799,7 @@ export function migrateSaveData(value: unknown): SaveData | null {
   const save = value as Partial<SaveData>;
   const rawSaveStateVersion = (save as unknown as { saveStateVersion?: unknown }).saveStateVersion;
   if (save.storyVersion !== undefined && save.storyVersion !== STORY_VERSION) return null;
-  if (
-    save.storyContentVersion !== undefined
-    && !MIGRATABLE_STORY_CONTENT_VERSIONS.has(save.storyContentVersion)
-  ) return null;
+  if (save.storyContentVersion !== STORY_CONTENT_VERSION) return null;
   if (
     rawSaveStateVersion !== 2
     && rawSaveStateVersion !== 3
@@ -955,13 +957,32 @@ export function migrateSaveData(value: unknown): SaveData | null {
   return migrated;
 }
 
+/** Very old saves kept endings only inside the active run; copy them out before it is ignored. */
+function keepUnlocksFromOldSave(save: Record<string, unknown>): void {
+  if (save.storyContentVersion === STORY_CONTENT_VERSION) return;
+  const stats = normalizeGameStats(save.stats);
+  if (stats.unlockedArchives.length === 0 && stats.endingsUnlocked.length === 0) return;
+  const progress = loadPersistentProgress();
+  savePersistentProgress({
+    ...progress,
+    unlockedArchives: [...new Set([...progress.unlockedArchives, ...stats.unlockedArchives, ...stats.endingsUnlocked])],
+    endingsUnlocked: [...new Set([...progress.endingsUnlocked, ...stats.endingsUnlocked])],
+    commemorativeArchiveSaved: progress.commemorativeArchiveSaved || stats.commemorativeArchiveSaved,
+    normalEpilogueUnlocked: progress.normalEpilogueUnlocked || stats.normalEpilogueUnlocked,
+    trueEpilogueUnlocked: progress.trueEpilogueUnlocked || stats.trueEpilogueUnlocked,
+  });
+}
+
 export function loadGame(): SaveData | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const data = migrateSaveData(parsed);
-    if (!data) return null;
+    if (!data) {
+      keepUnlocksFromOldSave(parsed);
+      return null;
+    }
     const fatalSequenceAlreadyReachedReboot = Boolean(
       data.stats.earlyFailureCause
       && (

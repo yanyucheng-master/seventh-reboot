@@ -9,7 +9,7 @@ import {
   resolveNovaAvatarOverlay,
   resolveNovaAvatarPresentation,
 } from '../src/game/avatarState.ts';
-import { storyNodes } from '../src/game/story.ts';
+import { storyNodeMap, storyNodes } from '../src/game/story.ts';
 import {
   defaultStats,
   migrateSaveData,
@@ -17,6 +17,7 @@ import {
   STORY_CONTENT_VERSION,
 } from '../src/game/storage.ts';
 import type { DisplayMessage, NovaAvatarStoryState } from '../src/game/types.ts';
+import { walkStory } from './story-walker.ts';
 
 class MemoryStorage implements Storage {
   private readonly values = new Map<string, string>();
@@ -69,7 +70,7 @@ assert.equal(resolveNovaAvatarPresentation(state).base, 'white_flower');
 
 state = advance(state, 'CH04-0221');
 assert.deepEqual(resolveNovaAvatarPresentation(state), { base: 'n7_private', overlay: 'offline_residual' });
-state = advance(state, 'CH05A-0003');
+state = advance(state, 'CH05A-0004');
 assert.deepEqual(resolveNovaAvatarPresentation(state), { base: 'n7_private', overlay: 'none' });
 
 const stableLinkState = state;
@@ -171,6 +172,19 @@ for (const node of storyNodes) {
   const legacy = node as unknown as Record<string, unknown>;
   assert.equal('emotion' in legacy, false, `${node.id} still contains legacy emotion data`);
   assert.equal('avatarProfile' in legacy, false, `${node.id} still contains a direct avatar path`);
+}
+
+// Played from start to end, she must never be shown as offline while she is the one talking.
+const fullRun = walkStory({
+  choose: (_node, visible) => Math.max(0, visible.findIndex(choice => choice.recall?.outcome === 'told')),
+});
+let live = createDefaultNovaAvatarState();
+for (const id of fullRun.seen) {
+  live = applyNovaAvatarNodeEffect(live, id).state;
+  const spoken = storyNodeMap.get(id)!;
+  if (spoken.speaker === 'nova' && spoken.type === 'text') {
+    assert.notEqual(live.novaConnectionState, 'offline', `${id}: Nova is talking while shown as offline`);
+  }
 }
 
 console.log('Avatar system tests passed.');

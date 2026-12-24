@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n';
+import { fillObserverName } from './recall';
 
 export type EpilogueKind = 'normal' | 'true';
 
@@ -174,11 +175,28 @@ export function getEpilogueNodes(kind: EpilogueKind): EpilogueNode[] {
   return EPILOGUE_NODES.filter(node => node.id.startsWith(prefix));
 }
 
-export function getLocalizedEpilogueNodes(kind: EpilogueKind, locale: Locale): EpilogueNode[] {
+/** In the true ending Nova may have been told a name; the epilogue then uses it. */
+const EPILOGUE_TEXT_WHEN_NAMED: Record<Locale, Record<string, string>> = {
+  'zh-CN': {
+    'EPI-T-0008': '“{observerName}。”',
+    'EPI-T-0009': '“系统只认得 Observer-01。”\n“名字是最后一刻才告诉我的。”',
+  },
+  'en-US': {
+    'EPI-T-0008': '“{observerName}.”',
+    'EPI-T-0009': '“The system only knew them as Observer-01.”\n“They told me their name at the very end.”',
+  },
+};
+
+export function getLocalizedEpilogueNodes(
+  kind: EpilogueKind,
+  locale: Locale,
+  observerName = '',
+): EpilogueNode[] {
   const localized = locale === 'en-US' ? EPILOGUE_TEXT_EN : EPILOGUE_TEXT_ZH;
+  const named = observerName ? EPILOGUE_TEXT_WHEN_NAMED[locale] : undefined;
   return getEpilogueNodes(kind).map(node => ({
     ...node,
-    content: localized[node.id] ?? node.content,
+    content: fillObserverName(named?.[node.id] ?? localized[node.id] ?? node.content, observerName),
   }));
 }
 

@@ -302,5 +302,14 @@
       "crisis": "Break the Course",
       "farewell": "Beyond the Signal"
     }
+  },
+  "endingHint": {
+    "n7": "[External index check: one entry in Nova's record does not match the original messages]\nDay Three 21:09 / About a cat",
+    "board": "[External index check: one entry in Nova's record does not match the original messages]\nDay Five 15:20 / About a maintenance panel",
+    "fear": "[External index check: one entry in Nova's record does not match the original messages]\nDay Five 18:33 / About a status assessment",
+    "candy": "[External index check: one entry in Nova's record does not match the original messages]\nDay Six 07:11 / About the milk candy",
+    "dream": "[External index check: one entry in Nova's record does not match the original messages]\nDay Six 11:52 / About half a sentence, “Don't go—”",
+    "flower": "[External index check: one entry in Nova's record does not match the original messages]\nDay Seven 08:01 / About a flower",
+    "first_message": "[External index check: the first message could not be confirmed]"
   }
 }

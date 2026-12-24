@@ -3158,6 +3158,13 @@ html, body, #root {
   letter-spacing: 0.04em;
 }
 
+/* Authored line breaks in status records and index notices are part of the text. */
+.comm-status-text,
+.memory-anchor-text {
+  text-align: center;
+  white-space: pre-line;
+}
+
 .comm-status-text {
   color: #4E5C6E;
   font-size: 0.6875rem;

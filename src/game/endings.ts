@@ -1,25 +1,16 @@
+import { hasEnoughRecalls } from './recall';
 import type { EndingType, GameStats } from './types';
 
-export const TRUE_ENDING_MIN_TRUST = 4;
-export const TRUE_ENDING_MIN_MEMORY = 4;
-export const TRUE_ENDING_MIN_ANCHORS = 5;
-export const REQUIRED_TRUE_ENDING_ANCHORS = ['first_message', 'n7'] as const;
-
+/**
+ * 坏结局：拒绝关闭第七协议。
+ * 真结局：接受告别，六个记错时刻至少五次说实话，并答对最后一问。
+ * 其余为普通结局。信任、锚点和档案都不参与判定。
+ */
 export function determineEnding(stats: GameStats): EndingType {
   if (!stats.acceptFarewell || stats.finalChoice === 'refuse_farewell') {
     return 'bad';
   }
-
-  const hasCoreAnchors = REQUIRED_TRUE_ENDING_ANCHORS.every(anchor => stats.memoryAnchors.includes(anchor));
-  const qualifiesTrueEnding =
-    stats.acceptFarewell &&
-    stats.trust >= TRUE_ENDING_MIN_TRUST &&
-    stats.memory >= TRUE_ENDING_MIN_MEMORY &&
-    stats.memoryAnchors.length >= TRUE_ENDING_MIN_ANCHORS &&
-    hasCoreAnchors &&
-    stats.firstMessageCorrect;
-
-  return qualifiesTrueEnding ? 'true' : 'normal';
+  return hasEnoughRecalls(stats) && stats.firstMessageCorrect ? 'true' : 'normal';
 }
 
 export function resolveEndingStart(requestedNextId: string): string {

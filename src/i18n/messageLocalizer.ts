@@ -156,6 +156,7 @@ function resolveUiContent(
     case 'avatarNotice':
       return uiKey ? t(uiKey) : '';
     case 'rebootFallbackNotice':
+    case 'endingHint':
       return uiKey ? t(uiKey) : '';
     default:
       return '';
@@ -167,6 +168,7 @@ export function relocalizeDisplayMessages(
   storyNodeMap: Map<string, StoryNode>,
   t: Translate,
   memoryAnchorLabels: Record<MemoryAnchorId, string>,
+  resolveNodeContent: (node: StoryNode) => string = node => node.content,
 ): DisplayMessage[] {
   return messages.map(message => {
     const inferred = inferLegacySource(message);
@@ -184,10 +186,11 @@ export function relocalizeDisplayMessages(
     } else if (message.speaker === 'player' && sourceNodeId != null && sourceChoiceIndex != null) {
       const choice = storyNodeMap.get(sourceNodeId)?.choices?.[sourceChoiceIndex];
       if (choice?.text) content = formatChoiceText(choice.text);
-    } else if (sourceNodeId) {
+    } else if (sourceNodeId && message.speaker !== 'player') {
+      // Text the player typed has no translation; only authored lines are looked up again.
       const node = storyNodeMap.get(sourceNodeId);
       if (node && message.type !== 'end') {
-        content = node.content;
+        content = resolveNodeContent(node);
         image = node.image ?? image;
       }
     }

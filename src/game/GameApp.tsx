@@ -28,11 +28,12 @@ import {
   saveGame,
 } from './storage';
 import {
+  canSkipReadText,
   createCycleInteractionRecord,
   createCurrentCycleState,
   createStableCheckpointSnapshot,
   ensureTimedDeadline,
-  getStoryNodeForReboot,
+  getRuntimeStoryNode,
   markCycleNodeCompleted,
   recordCycleChoice,
   recordCycleFreeInput,
@@ -107,8 +108,8 @@ import {
   applyPersistentStoryNodeEffects,
   applyStoryChoiceEffects,
   applyTimedChoiceTimeoutEffects,
-  clampStat,
 } from './state';
+import { isRecallId, normalizeObserverName, pickEndingHint, RECALL_IDS } from './recall';
 import { SpecialInteractionOverlay } from './interactions/SpecialInteractionOverlay';
 import { isObserverIdentityEstablished } from './identity';
 import {
@@ -165,6 +166,10 @@ const INTERNAL_TEST_NODE_ID = import.meta.env.DEV
 const INTERNAL_TEST_ANCHOR_ID = import.meta.env.DEV
   ? new URLSearchParams(window.location.search).get('testAnchor')
   : null;
+// INTERNAL TEST ONLY: ?testTold=n7,board or ?testTold=all; every other recall counts as soothed.
+const INTERNAL_TEST_TOLD = import.meta.env.DEV
+  ? new URLSearchParams(window.location.search).get('testTold')
+  : null;
 
 type WaitPrompt = {
   label: string;
@@ -218,8 +223,6 @@ function getVisibleChoices(
     switch (choice.visibilityCondition) {
       case 'n7-proof-succeeded':
         return stats.n7ProofSucceeded;
-      case 'legacy-prologue-alien-choice':
-        return false;
       case 'legacy-ef-both':
         return isLegacyMessageReadable(legacySnapshot ?? undefined, 'E')
           && isLegacyMessageReadable(legacySnapshot ?? undefined, 'F');
@@ -523,7 +526,16 @@ export default function GameApp() {
 
   const localizeMessages = useCallback(
     (msgs: DisplayMessage[], progress = persistentProgressRef.current) => {
-      const localized = relocalizeDisplayMessages(msgs, storyNodeMap, t, memoryAnchorLabels);
+      const localized = relocalizeDisplayMessages(
+        msgs,
+        storyNodeMap,
+        t,
+        memoryAnchorLabels,
+        node => getRuntimeStoryNode(node, {
+          rebootNumber: cycleStateRef.current.currentRebootNumber,
+          observerName: statsRef.current.observerName,
+        }).content,
+      );
       return localized.map(message => {
         const identity = getLegacyMessageIdentity(message);
         if (!identity) return message;
@@ -870,7 +882,7 @@ export default function GameApp() {
 
   const skipReadText = useCallback(() => {
     if (
-      !cycleStateRef.current.damagedSeventh
+      !canSkipReadText(cycleStateRef.current, persistentProgressRef.current.endingsUnlocked)
       || choices
       || inputNode
       || activeInteraction
@@ -997,7 +1009,6 @@ export default function GameApp() {
 
       const nextStats = {
         ...current,
-        memory: clampStat(current.memory + 1),
         memoryAnchors: [...current.memoryAnchors, anchor],
         unlockedArchives: [...new Set([...current.unlockedArchives, ANCHOR_ARCHIVE_IDS[anchor]])],
       };
@@ -1194,14 +1205,10 @@ export default function GameApp() {
 
       const sourceNode = storyNodeMap.get(nodeId);
       if (!sourceNode) return false;
-      const node = getStoryNodeForReboot(sourceNode, cycleStateRef.current.currentRebootNumber);
-
-      if (
-        skipReadRef.current
-        && shouldStopReadSkip(sourceNode, persistentProgressRef.current.readNodeIds)
-      ) {
-        stopReadSkip();
-      }
+      const node = getRuntimeStoryNode(sourceNode, {
+        rebootNumber: cycleStateRef.current.currentRebootNumber,
+        observerName: statsRef.current.observerName,
+      });
 
       const persistentStats = applyPersistentStoryNodeEffects(statsRef.current, node.id);
       if (persistentStats !== statsRef.current) {
@@ -1237,6 +1244,14 @@ export default function GameApp() {
           nodeQueueRef.current.push(fallbackId);
         }
         return true;
+      }
+
+      // Checked only after the conditions above: a line this run never shows must not end the skip.
+      if (
+        skipReadRef.current
+        && shouldStopReadSkip(sourceNode, persistentProgressRef.current.readNodeIds)
+      ) {
+        stopReadSkip();
       }
 
       const nodeArchiveUnlocks = getArchiveUnlocksForNode(node);
@@ -1399,6 +1414,25 @@ export default function GameApp() {
         stopFastForwardAtInteraction();
         unlockArchives(nodeArchiveUnlocks);
         markCurrentCycleNode(node.id);
+        if (/^END-[TN]-/.test(node.id) && !messagesRef.current.some(message => message.uiKind === 'endingHint')) {
+          const hint = pickEndingHint(statsRef.current);
+          if (hint) {
+            const uiKey = `endingHint.${hint}` as const;
+            const withHint = addMessage({
+              id: `ending_hint_${Date.now()}`,
+              speaker: 'system',
+              type: 'memory-anchor',
+              content: t(uiKey),
+              isNew: true,
+              uiKind: 'endingHint',
+              uiKey,
+              sourceNodeId: node.id,
+            });
+            persistState(nodeId, withHint);
+            await waitForPlayback(1800);
+            if (!isCurrentRun()) return false;
+          }
+        }
         addMessage({
           id: `${node.id}_${Date.now()}`,
           speaker: 'system',
@@ -1749,6 +1783,15 @@ export default function GameApp() {
         'steak',
       ],
     };
+    if (INTERNAL_TEST_TOLD) {
+      const told = new Set(INTERNAL_TEST_TOLD.split(',').map(id => id.trim()).filter(isRecallId));
+      testStats.recallOutcomes = Object.fromEntries(RECALL_IDS.map(id => [
+        id,
+        INTERNAL_TEST_TOLD === 'all' || told.has(id) ? 'told' : 'soothed',
+      ]));
+    }
+    if (/^(?:FIN|END-[TN])-/.test(INTERNAL_TEST_NODE_ID)) testStats.acceptFarewell = true;
+    if (INTERNAL_TEST_NODE_ID.startsWith('END-T-')) testStats.firstMessageCorrect = true;
     if (INTERNAL_TEST_ANCHOR_ID && isSealableMemoryAnchor(INTERNAL_TEST_ANCHOR_ID)) {
       testStats.temporaryAnchorSealed = INTERNAL_TEST_ANCHOR_ID;
     }
@@ -1823,11 +1866,12 @@ export default function GameApp() {
           const previousCycle = progress.failedCycles.find(
             record => record.cycleId === save.cycleState.previousCycleId,
           ) ?? getLatestFailedCycle(progress) ?? null;
+          // The refs come first: localizing resolves the call number and the player's name from them.
+          statsRef.current = save.stats;
+          cycleStateRef.current = save.cycleState;
           const localizedMessages = localizeMessages(save.messages, progress);
           messagesRef.current = localizedMessages;
           avatarStateRef.current = save.avatarState;
-          statsRef.current = save.stats;
-          cycleStateRef.current = save.cycleState;
           persistentProgressRef.current = progress;
           previousCycleRecordRef.current = previousCycle;
           const restoredLegacySnapshot = progress.legacyMessageState.snapshotsByRunId[save.cycleState.cycleId] ?? null;
@@ -2216,9 +2260,18 @@ export default function GameApp() {
       handleInputTimeout(inputNode);
       return;
     }
-    const trimmed = playerInput.trim();
+    const isObserverName = inputNode.inputVariable === 'observerName';
+    const trimmed = isObserverName ? normalizeObserverName(playerInput) : playerInput.trim();
     if (inputNode.inputMinLength && trimmed.length < inputNode.inputMinLength) return;
-    const text = inputNode.inputMaxLength ? trimmed.slice(0, inputNode.inputMaxLength) : trimmed || '......';
+    // A name is already cut to length by whole characters; slicing it again could split an emoji.
+    const text = inputNode.inputMaxLength && !isObserverName
+      ? trimmed.slice(0, inputNode.inputMaxLength)
+      : trimmed || '......';
+    if (isObserverName) {
+      const namedStats = { ...statsRef.current, observerName: text };
+      statsRef.current = namedStats;
+      setStats(namedStats);
+    }
     if (choiceTimeoutRef.current !== null) {
       window.clearTimeout(choiceTimeoutRef.current);
       choiceTimeoutRef.current = null;
@@ -2453,6 +2506,7 @@ export default function GameApp() {
             onClose={() => setShowArchive(false)}
             backLabel={t('archiveOverlay.backToMenu')}
             failedCycles={persistentProgress.failedCycles}
+            observerName={persistentProgress.observerName}
             currentRebootNumber={menuRebootNumber}
             observerEstablished={menuObserverEstablished}
           />
@@ -2528,6 +2582,7 @@ export default function GameApp() {
           avatarPresentation={avatarPresentation}
           onClose={() => setShowArchive(false)}
           failedCycles={persistentProgress.failedCycles}
+          observerName={stats.observerName || persistentProgress.observerName}
           currentRebootNumber={cycleState.currentRebootNumber}
           observerEstablished={isObserverIdentityEstablished(
             deliveryRuntime,
@@ -2618,7 +2673,7 @@ export default function GameApp() {
                   <span className="header-btn-label">{isSkippingToChoice ? t('game.skipping') : t('game.skip')}</span>
                 </button>
               )}
-              {cycleState.damagedSeventh && !activeInteraction && !observerEcho && (
+              {canSkipReadText(cycleState, persistentProgress.endingsUnlocked) && !activeInteraction && !observerEcho && (
                 <button
                   type="button"
                   onClick={skipReadText}

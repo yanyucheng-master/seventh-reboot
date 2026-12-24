@@ -167,6 +167,7 @@ export function MemoryArchiveOverlay({
   onClose,
   backLabel,
   failedCycles = [],
+  observerName = '',
   currentRebootNumber = 7,
   observerEstablished,
 }: {
@@ -176,6 +177,7 @@ export function MemoryArchiveOverlay({
   onClose: () => void;
   backLabel?: string;
   failedCycles?: FailedCycleRecord[];
+  observerName?: string;
   currentRebootNumber?: RebootNumber;
   observerEstablished: boolean;
 }) {
@@ -227,6 +229,7 @@ export function MemoryArchiveOverlay({
     return (
       <EpilogueArchiveReader
         kind={activeEpilogue}
+        observerName={observerName}
         onClose={() => setActiveEpilogue(null)}
       />
     );

@@ -61,7 +61,12 @@ const NORMALIZED_MAIN_ID = /^(?:(?:PRO|CH0[1-4]|CH05[AB]|FIN|END-[TNB])-\d{4}|(?
 
 test('01 剧情节点 ID 唯一且符合 V1.0 命名范围', () => {
   check(new Set(storyNodes.map(item => item.id)).size === storyNodes.length, 'duplicate node ids detected');
-  check(storyNodes.length === 1508, `unexpected runtime node count ${storyNodes.length}`);
+  const source = fs.readFileSync(path.join(root, 'story-source/main.zh-CN.txt'), 'utf8');
+  const declared = Number(source.match(/主流程节点数：(\d+)/)?.[1]);
+  check(
+    storyNodes.length === declared,
+    `story-source/main.zh-CN.txt declares ${declared} nodes but ${storyNodes.length} are in use; update 主流程节点数 after adding or removing nodes`,
+  );
   storyNodes.forEach(item => check(NORMALIZED_MAIN_ID.test(item.id), `non-normalized runtime id: ${item.id}`));
 });
 
@@ -76,13 +81,15 @@ test('03 当前三类结局入口与终点结构准确', () => {
   check(!storyNodes.some(item => item.type === 'ending-title'), 'obsolete ending-title node remains in runtime');
 });
 
-test('04 开头与五秒最终问题形成同一句闭环', () => {
+test('04 开头与八秒最终问题形成同一句闭环', () => {
   check(node('PRO-0011').content === '真的有人收到了？', 'first received message changed');
   check(node('FIN-0039').content === '我发给你的第一句话是什么？', 'final question changed');
   const finalChoice = node('FIN-0040');
-  check(finalChoice.choiceTimeoutMs === 5000, 'final question is not five seconds');
-  check(finalChoice.choices?.[0]?.text === '【真的有人收到了？】', 'correct final answer changed');
-  check(finalChoice.choices?.[0]?.firstMessageCorrect === true, 'correct final answer lacks result flag');
+  check(finalChoice.choiceTimeoutMs === 8000, 'final question is not eight seconds');
+  const correct = finalChoice.choices?.filter(choice => choice.firstMessageCorrect) ?? [];
+  check(correct.length === 1 && correct[0].text === '【真的有人收到了？】', 'correct final answer changed');
+  check(finalChoice.choices?.[0]?.firstMessageCorrect === false, 'the correct answer must not be the first option');
+  check(finalChoice.choices?.some(choice => choice.text === `【${node('PRO-0004').content}】`), 'the UNKNOWN-06 line is not offered as a wrong answer');
 });
 
 test('05 Observer 残响语义和路由准确', () => {

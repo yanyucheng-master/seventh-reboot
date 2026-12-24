@@ -332,11 +332,21 @@ export type MemoryAnchorId =
   | 'maintenance_board'
   | 'steak';
 
+/** Six moments where Nova misremembers something and the player decides whether to say so. */
+export type RecallId = 'n7' | 'board' | 'fear' | 'candy' | 'dream' | 'flower';
+
+/** told: said what really happened. soothed: went along with her version. dodged: did not answer. */
+export type RecallOutcome = 'told' | 'soothed' | 'dodged';
+
+export type RecallOutcomes = Partial<Record<RecallId, RecallOutcome>>;
+
 export interface GameStats {
+  /** Tone only. Trust never decides the ending. */
   trust: number;
-  memory: number;
-  attachment: number;
   memoryAnchors: MemoryAnchorId[];
+  recallOutcomes: RecallOutcomes;
+  /** The name the player gave Nova in this run; empty until they are asked. */
+  observerName: string;
   acceptFarewell: boolean;
   finalChoice?: FinalChoice;
   finalFarewellVariant?: FinalFarewellVariant;
@@ -389,7 +399,12 @@ export type AvatarNoticeKey =
 
 export type RebootNoticeKey = 'rebootFallback.restoredNotice';
 
-export type RuntimeNoticeKey = AvatarNoticeKey | RebootNoticeKey;
+/** What the closing record check of a normal ending may point at. */
+export type EndingHintId = RecallId | 'first_message';
+
+export type EndingHintKey = `endingHint.${EndingHintId}`;
+
+export type RuntimeNoticeKey = AvatarNoticeKey | RebootNoticeKey | EndingHintKey;
 
 export type DisplayMessageUiKind =
   | 'memoryRecorded'
@@ -398,7 +413,8 @@ export type DisplayMessageUiKind =
   | 'choiceTimeout'
   | 'avatarNotice'
   | 'legacyMessage'
-  | 'rebootFallbackNotice';
+  | 'rebootFallbackNotice'
+  | 'endingHint';
 
 export type DisplayMessage = {
   id: string;

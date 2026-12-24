@@ -60,11 +60,7 @@ const MAIN_PREFIXES = [
 ] as const;
 
 function readCanonicalEpilogueSource() {
-  const sourcePath = path.join(
-    root,
-    '..',
-    '第七次重启_V1.0_可选后记_普通与真结局.txt',
-  );
+  const sourcePath = path.join(root, 'story-source', 'epilogues.zh-CN.txt');
   const lines = fs.readFileSync(sourcePath, 'utf8').replace(/\r\n?/g, '\n').split('\n');
   const parsed: Array<{ id: string; content: string; delay: number; nextId: string }> = [];
   let current: { id: string; content: string[]; delay?: number; nextId?: string } | null = null;
@@ -118,6 +114,7 @@ function targets(item: StoryNode): string[] {
     item.nextId,
     item.timeoutNextId,
     item.conditionElseNextId,
+    item.directConditionNextId,
     ...Object.values(item.specialInputNextIds ?? {}),
     ...Object.values(item.interactionNextIds ?? {}),
     ...(item.choices ?? []).map(choice => choice.nextId),
@@ -202,7 +199,7 @@ test('05 普通后记独立读取并返回档案，不污染主线快照', () =>
     [],
     createDefaultNovaAvatarState(),
     'verified',
-    { ...defaultStats, trust: 3, memory: 2 },
+    { ...defaultStats, trust: 3, recallOutcomes: { n7: 'told' } },
   );
   const before = structuredClone(mainSnapshot);
   assertEpilogueChain('normal', 12);
@@ -238,7 +235,7 @@ test('07 新周目与清除活动存档保留后记', () => {
   assert.equal(fresh.normalEpilogueUnlocked, true);
   assert.equal(fresh.trueEpilogueUnlocked, true);
   assert.equal(fresh.trust, 0);
-  assert.equal(fresh.memory, 0);
+  assert.deepEqual(fresh.recallOutcomes, {});
 });
 
 test('08 旧存档按既有结局补发解锁，未通关记录不误解锁', () => {
@@ -255,27 +252,20 @@ test('08 旧存档按既有结局补发解锁，未通关记录不误解锁', ()
   assert.equal(persistent.trueEpilogueUnlocked, true);
   assert.equal(persistent.normalEpilogueUnlocked, false);
 
+  // An old run is not resumed, but an ending recorded only inside it still opens its epilogue.
   clearAllData();
   const current = createSaveData(
     'END-N-0007',
     [],
     createDefaultNovaAvatarState(),
     'verified',
-    defaultStats,
+    { ...defaultStats, endingsUnlocked: ['ending_normal'], unlockedArchives: ['ending_normal'] },
   ) as unknown as Record<string, unknown>;
-  const legacyStats = { ...(current.stats as Record<string, unknown>) };
-  delete legacyStats.normalEpilogueUnlocked;
-  delete legacyStats.trueEpilogueUnlocked;
-  current.pendingNodeId = 'normal_8';
-  current.storyContentVersion = 'v1.0-immersive-echo-20260722';
-  current.saveStateVersion = 3;
-  current.stats = legacyStats;
+  current.storyContentVersion = 'v1.0-aug04-gravity-20260804';
   localStorage.setItem(SAVE_KEY, JSON.stringify(current));
-  const migrated = loadGame();
-  assert.ok(migrated);
-  assert.equal(migrated.pendingNodeId, 'END-N-0007');
-  assert.equal(migrated.stats.normalEpilogueUnlocked, true);
-  assert.equal(migrated.stats.trueEpilogueUnlocked, false);
+  assert.equal(loadGame(), null);
+  assert.equal(loadPersistentProgress().normalEpilogueUnlocked, true);
+  assert.equal(loadPersistentProgress().trueEpilogueUnlocked, false);
 
   clearAllData();
   const untouched = createNewGameStats();
@@ -284,7 +274,6 @@ test('08 旧存档按既有结局补发解锁，未通关记录不误解锁', ()
 });
 
 test('09 主流程和后记 ID、跳转与解锁入口完整', () => {
-  assert.equal(storyNodes.length, 1508);
   assert.equal(new Set(storyNodes.map(item => item.id)).size, storyNodes.length);
   storyNodes.forEach(item => {
     assert.match(item.id, MAIN_ID);

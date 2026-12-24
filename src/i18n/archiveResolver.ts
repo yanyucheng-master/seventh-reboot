@@ -80,6 +80,13 @@ export function computeArchiveUnlockedIds(
   return unlocked;
 }
 
+/** Nova asks for this exact line at the end, so the archive must not hand it over on a first run. */
+function hideFirstMessageQuote(entry: ArchiveDefinition, stats: GameStats): ArchiveDefinition {
+  return entry.id === ANCHOR_ARCHIVE_IDS.first_message && stats.endingsUnlocked.length === 0
+    ? { ...entry, quote: undefined }
+    : entry;
+}
+
 export function getLocalizedArchiveEntries(
   definitions: ArchiveDefinition[],
   stats: GameStats,
@@ -93,7 +100,7 @@ export function getLocalizedArchiveEntries(
 
   return definitions
     .map(entry => ({
-      ...localizeArchiveDefinition(entry, locale),
+      ...hideFirstMessageQuote(localizeArchiveDefinition(entry, locale), stats),
       unlocked: unlocked.has(entry.id),
     }))
     .sort((a, b) => a.order - b.order);

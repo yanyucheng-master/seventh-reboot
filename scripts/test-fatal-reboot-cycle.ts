@@ -60,8 +60,7 @@ function makeFatalSave(statsPatch: Partial<GameStats> = {}): SaveData {
   const stats: GameStats = {
     ...freshStats(),
     trust: 3,
-    memory: 2,
-    attachment: 2,
+    recallOutcomes: { n7: 'told', board: 'soothed' },
     nova06RollbackAuthorizationAvailable: true,
     ...statsPatch,
   };
@@ -159,6 +158,7 @@ test('04 致死记录保留最近稳定检查点', () => {
   check(record?.lastStableCheckpoint?.nodeId === 'CH05B-0028', 'stable checkpoint was not archived');
   check(record.lastStableCheckpoint.messages[0]?.isNew === false, 'checkpoint retained transient new-message state');
   check(record.lastStableCheckpoint.stats.trust === 3, 'checkpoint relationship state changed during archive');
+  check(record.lastStableCheckpoint.stats.recallOutcomes.board === 'soothed', 'checkpoint lost what the player told Nova');
 });
 
 test('05 第八次标题、失败历史与刷新持久化', () => {

@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storyNodeMap } from '../src/game/story.ts';
-import { normalizeStorySourceText } from './story-source-format.ts';
+import { isRecallId } from '../src/game/recall.ts';
+import { normalizeStorySourceText, RECALL_OUTCOME_LABELS } from './story-source-format.ts';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourcePath = process.argv[2]
@@ -290,6 +291,20 @@ function parseMeta(metaText, node) {
   }
 }
 
+const RECALL_OUTCOME_BY_LABEL = new Map(
+  Object.entries(RECALL_OUTCOME_LABELS).map(([outcome, label]) => [label, outcome]),
+);
+
+/** 记错时刻=board:说实话. A typo here would quietly change the ending, so it stops the import. */
+function parseRecall(value) {
+  const [id = '', label = ''] = value.split(':').map(part => part.trim());
+  const outcome = RECALL_OUTCOME_BY_LABEL.get(label);
+  if (!isRecallId(id) || !outcome) {
+    throw new Error(`记错时刻写法无效：${value}（应为 编号:${[...RECALL_OUTCOME_BY_LABEL.keys()].join(' / ')}）`);
+  }
+  return { id, outcome };
+}
+
 function parseChoiceMeta(metaText, choice) {
   if (!metaText) return;
   for (const raw of metaText.split('|')) {
@@ -315,15 +330,10 @@ function parseChoiceMeta(metaText, choice) {
       choice.visibilityCondition = 'n7-proof-succeeded';
       continue;
     }
-    if (/^仅当序章选择“不会是外星怪物吧”后显示$/.test(part)) {
-      choice.visibilityCondition = 'legacy-prologue-alien-choice';
-      continue;
-    }
     const [key, value = ''] = part.split('=').map(s => s.trim());
     if (key === '状态影响' || key === 'state_effect' || key === 'stat_effect') choice.statEffect = value;
     if (key === '信任变化' || key === 'trust_delta') choice.trustDelta = Number(value);
-    if (key === '记忆变化' || key === 'memory_delta') choice.memoryDelta = Number(value);
-    if (key === '依恋变化' || key === 'attachment_delta') choice.attachmentDelta = Number(value);
+    if (key === '记错时刻' || key === 'recall') choice.recall = parseRecall(value);
     if (key === '接受告别' || key === 'accept_farewell') choice.acceptFarewell = value === 'true';
     if (key === '最终选择' || key === 'final_choice') choice.finalChoice = value;
     if (key === '限时演出' || key === 'timed_scene' || key === 'timed_response') choice.timedResponse = value;
@@ -474,16 +484,9 @@ function preserveNodeRuntime(parsed) {
   else if (DEFAULT_DELAY[node.type] !== undefined && node.type !== 'choice' && node.type !== 'end') node.delay = DEFAULT_DELAY[node.type];
 
   if (node.choices?.length) {
-    const oldChoices = old?.choices ?? [];
-    node.choices = node.choices.map((choice, index) => {
-      const sameTargetChoices = oldChoices.filter(c => c.nextId === choice.nextId);
-      const match =
-        oldChoices.find(c => normChoice(c.text) === normChoice(choice.text)) ??
-        (sameTargetChoices.length === 1 ? sameTargetChoices[0] : undefined) ??
-        oldChoices[index];
-      const preserved = match ? { ...match, text: choice.text, nextId: choice.nextId, ...choice } : choice;
-      return { ...preserved, id: `${node.id}__${index}` };
-    });
+    // The source file is the only authority for choice metadata. Carrying values
+    // over from the previous story.ts would silently revive deleted rules.
+    node.choices = node.choices.map((choice, index) => ({ ...choice, id: `${node.id}__${index}` }));
   }
 
   return node;
@@ -607,8 +610,7 @@ function renderChoice(choice) {
   prop('nextId', choice.nextId, lines);
   prop('statEffect', choice.statEffect, lines);
   propRaw('trustDelta', choice.trustDelta, lines);
-  propRaw('memoryDelta', choice.memoryDelta, lines);
-  propRaw('attachmentDelta', choice.attachmentDelta, lines);
+  propJson('recall', choice.recall, lines);
   propRaw('acceptFarewell', choice.acceptFarewell, lines);
   prop('finalChoice', choice.finalChoice, lines);
   prop('timedResponse', choice.timedResponse, lines);

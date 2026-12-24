@@ -1,3 +1,4 @@
+import { resolveStoryCondition } from '../recall';
 import type { InteractionCondition, InteractionPrerequisite } from '../story';
 import type {
   BulkheadFailureReason,
@@ -137,7 +138,7 @@ export function matchesInteractionPrerequisite(
   current: GameStats,
   prerequisite: InteractionPrerequisite,
 ): boolean {
-  return (current as unknown as Record<string, unknown>)[prerequisite.key] === prerequisite.value;
+  return resolveStoryCondition(current, prerequisite.key) === prerequisite.value;
 }
 
 export function applySpecialInteractionCompletion(
