@@ -75,6 +75,10 @@
 .effects-motion-options button[aria-pressed='true'] { color: #c4f2f2; background: #18343a; border-color: #57939a; }
 .effects-settings-panel fieldset p { margin-top: 10px; color: #8b9ea8; font-size: 11px; line-height: 1.8; }
 .effects-settings-panel button:focus-visible { outline: 2px solid #91d8db; outline-offset: 3px; }
+.music-toggle-options { grid-template-columns: repeat(2, 1fr); }
+.effects-settings-panel .music-volume-label { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+.music-volume-slider { width: 100%; min-height: 28px; accent-color: #91d8db; cursor: pointer; }
+.music-volume-slider:focus-visible { outline: 2px solid #91d8db; outline-offset: 3px; }
 
 @media (max-width: 640px) {
   .menu-effects-access { margin-top: 10px; }

@@ -82,6 +82,8 @@ import {
 } from './delivery/specs';
 import { useEffects } from './effects/EffectsProvider';
 import { SettingsDialog } from './components/SettingsDialog';
+import { useMusic } from './audio/MusicProvider';
+import { resolveMusicCue } from './audio/cues';
 import { getSignalGlitchCue, getSignalGlitchLevel, SIGNAL_GLITCH_COOLDOWN_MS, REBOOT_RECOVERY_DURATION_MS, type SignalGlitchTone, type SignalGlitchStyle } from './effects/signalCues';
 import { StarBackground } from './components/StarBackground';
 import { ImageModal } from './components/ImageModal';
@@ -372,6 +374,7 @@ function getNovaPostMessageDelay(node: StoryNode): number {
 
 export default function GameApp() {
   const { locale, setLocale, t, storyNodeMap } = useI18n();
+  const { setScene: setMusicScene } = useMusic();
   const { reducedMotion } = useEffects();
   const reducedMotionRef = useRef(reducedMotion);
   useEffect(() => { reducedMotionRef.current = reducedMotion; }, [reducedMotion]);
@@ -2251,6 +2254,15 @@ export default function GameApp() {
 
   const saveSnapshot = screen === 'menu' && hasSave ? loadGame() : null;
   const isReboot08Menu = persistentProgress.reboot08TitleUnlocked;
+  // Read stable node IDs rather than localized text; UI notices must not reset the score.
+  const lastStoryMessage = useMemo(() => [...messages].reverse().find(message => message.sourceNodeId && storyNodeMap.has(message.sourceNodeId)), [messages, storyNodeMap]);
+  const musicCue = resolveMusicCue({
+    screen,
+    nodeId: activeInteraction?.id ?? (choices ? choiceNodeId : null) ?? inputNode?.id ?? lastStoryMessage?.sourceNodeId,
+    interaction: activeInteraction?.interactionKind,
+    reboot08: isReboot08Menu,
+  });
+  useEffect(() => { setMusicScene(musicCue); }, [musicCue, setMusicScene]);
   const menuObserverEstablished = isObserverIdentityEstablished(
     saveSnapshot?.deliveryRuntime,
     isReboot08Menu,

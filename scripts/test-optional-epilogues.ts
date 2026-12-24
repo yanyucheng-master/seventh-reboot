@@ -284,7 +284,7 @@ test('08 旧存档按既有结局补发解锁，未通关记录不误解锁', ()
 });
 
 test('09 主流程和后记 ID、跳转与解锁入口完整', () => {
-  assert.equal(storyNodes.length, 1494);
+  assert.equal(storyNodes.length, 1508);
   assert.equal(new Set(storyNodes.map(item => item.id)).size, storyNodes.length);
   storyNodes.forEach(item => {
     assert.match(item.id, MAIN_ID);

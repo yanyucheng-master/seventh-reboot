@@ -233,8 +233,8 @@
       "history": "Loop History"
     },
     "future": {
-      "normalTitle": "Future Record: A Fading Warmth",
-      "trueTitle": "Future Record: Remembered Until the End",
+      "normalTitle": "Future Record: The Candy She Never Ate",
+      "trueTitle": "Future Record: The Empty Seat",
       "back": "Back to Future Records",
       "recordTime": "Record time",
       "recordTimeValue": "Twelve years later",
@@ -282,5 +282,25 @@
     "recoverySearch": "Locating residual record",
     "recoveryLock": "Locking external handshake",
     "recoveryRestore": "Damaged link established"
+  },
+  "music": {
+    "title": "Background music",
+    "on": "On",
+    "off": "Off",
+    "volume": "Music volume",
+    "muted": "Background music is muted",
+    "error": "Music could not play. Turn it off and on to retry.",
+    "blocked": "Interact with the page to start music.",
+    "loading": "Loading music…",
+    "playing": "Now playing: {title}",
+    "hint": "Music follows the story and pauses when you leave the page.",
+    "tracks": {
+      "main": "Distant Echo",
+      "first-contact": "First Response",
+      "memory": "Kept for You",
+      "decipher": "Sealed Record",
+      "crisis": "Break the Course",
+      "farewell": "Beyond the Signal"
+    }
   }
 }

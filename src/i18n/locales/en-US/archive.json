@@ -36,25 +36,25 @@
     "anchor_goodnight": {
       "title": "Good Night",
       "quote": "I'm glad I met you",
-      "description": "The first real farewell — not the end of a transmission, but the beginning of a connection.",
+      "description": "The first time you said good night to each other. Before logging off, she added: “I'm glad I met you.”",
       "chapter": "Chapter One: Connection"
     },
     "anchor_observatory": {
       "title": "Observation Room",
-      "quote": "No matter how vast the universe is, it will never answer you",
-      "description": "The place Nova stays most often — and the place she feels most alone.",
+      "quote": "Whether somewhere beyond those stars, someone else might be looking up too",
+      "description": "Nova's favorite place. The first view she ever sent you was taken here.",
       "chapter": "Chapter Two: Ordinary Days"
     },
     "anchor_white_flower": {
       "title": "Little White Flower",
-      "quote": "It shouldn't have survived. But it still bloomed.",
+      "quote": "A flower that should never have survived, growing in the last place where life should exist",
       "description": "A flower that grew inside a maintenance air duct. Nova never reported it, because it was “trying very hard.”",
       "chapter": "Chapter Three: Anomaly"
     },
     "anchor_milk_candy": {
       "title": "Milk Candy",
-      "quote": "Thinking about it still feels warm",
-      "description": "A piece of Nova's childhood memory — later an anchor that could reawaken residual feeling.",
+      "quote": "I just found three milk candies in my drawer",
+      "description": "Exactly three, tucked in a drawer. Nova called them spoils of war and said they would settle N7's debt.",
       "chapter": "Chapter Two: Ordinary Days"
     },
     "anchor_maintenance_board": {
@@ -81,7 +81,7 @@
     },
     "photo_candy": {
       "title": "Milk Candy",
-      "subtitle": "They handed out candy on the ship. It suddenly reminded me of when I was little",
+      "subtitle": "Spoils of war — settling N7's debt",
       "chapter": "Daily events / Memory anchors"
     },
     "photo_little_flower": {
@@ -91,12 +91,12 @@
     },
     "photo_nova_n7": {
       "title": "Nova & N7",
-      "subtitle": "Every day I spent with N7",
+      "subtitle": "This was the last photo I have of him",
       "chapter": "N7 memories"
     },
     "photo_observatory": {
       "title": "Observation Window",
-      "subtitle": "This is my favorite place",
+      "subtitle": "My favorite place on the ship",
       "chapter": "Chapter Two: Ordinary Days"
     },
     "photo_nova_id": {
@@ -155,12 +155,12 @@
     "ending_true": {
       "title": "Seventh Reboot",
       "subtitle": "True Ending",
-      "description": "If memory will eventually fade\nThen companionship itself is the meaning"
+      "description": "She remembers the first line\nand who answered it"
     },
     "ending_normal": {
       "title": "Beyond the Cycle",
       "subtitle": "Normal Ending",
-      "description": "She survived\nBut some companionship never left a name"
+      "description": "She survived\nbut cannot recall who was on the other end those days"
     },
     "ending_bad": {
       "title": "Eighth Reboot",
@@ -168,12 +168,12 @@
       "description": "REBOOT 08 could not reconstruct LIVE-07\nThe final external-handshake cache can be read back only once"
     },
     "epilogue_normal": {
-      "title": "Future Record: A Fading Warmth",
+      "title": "Future Record: The Candy She Never Ate",
       "subtitle": "Normal-ending follow-up archive",
       "description": "Record time: Twelve years later\nRecord source: Unverified\nContinuity status: Unknown"
     },
     "epilogue_true": {
-      "title": "Future Record: Remembered Until the End",
+      "title": "Future Record: The Empty Seat",
       "subtitle": "True-ending follow-up archive",
       "description": "Record time: Twelve years later\nRecord source: Unverified\nContinuity status: Unknown"
     }

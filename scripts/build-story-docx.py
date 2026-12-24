@@ -14,7 +14,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "story-source" / "main.zh-CN.txt"
-OUTPUT_NAME = "第七次重启_V1.0_主流程_8月4日人工重力整合版.docx"
+OUTPUT_NAME = "第七次重启_V1.0_主流程_10月8日修订版.docx"
 OUTPUT = ROOT / OUTPUT_NAME
 
 FONT_CJK = "Microsoft YaHei"
@@ -106,7 +106,7 @@ def configure_section(section):
     fp = footer.paragraphs[0]
     fp.paragraph_format.space_before = Pt(0)
     fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    label = fp.add_run("AUG 04  /  ")
+    label = fp.add_run("OCT 08  /  ")
     set_run_font(label, FONT_MONO, 7.5, MUTED)
     add_page_field(fp)
 
@@ -151,7 +151,7 @@ def add_cover(doc: Document, header_lines: list[str], node_count: int):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(6)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run("8月4日人工重力整合版")
+    run = p.add_run("10月8日修订版")
     set_run_font(run, FONT_CJK, 15, DARK_BLUE, True)
 
     p = doc.add_paragraph()
@@ -277,10 +277,10 @@ def main():
     doc = Document()
     setup_styles(doc)
     configure_section(doc.sections[0])
-    doc.core_properties.title = "第七次重启 V1.0 主流程 8月4日人工重力整合版"
+    doc.core_properties.title = "第七次重启 V1.0 主流程 10月8日修订版"
     doc.core_properties.subject = f"{node_count} 节点运行时剧情审校稿"
     doc.core_properties.author = "Seventh Reboot Project"
-    doc.core_properties.keywords = "第七次重启, V1.0, 8月4日, 人工重力, Observer-01, Nova"
+    doc.core_properties.keywords = "第七次重启, V1.0, 10月8日, 修订, Observer-01, Nova"
 
     add_cover(doc, header_lines, node_count)
     add_body(doc, body_lines)

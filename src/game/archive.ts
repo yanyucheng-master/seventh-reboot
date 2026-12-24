@@ -65,7 +65,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'anchor',
     title: '晚安',
     quote: '很高兴认识你',
-    description: '第一次真正的告别——不是通讯的结束，而是连接的开始。',
+    description: '第一次互道晚安。下线前，她又补了一句：很高兴认识你。',
     chapter: '第一章：连接',
     order: 30,
   },
@@ -73,8 +73,8 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'anchor_observatory',
     category: 'anchor',
     title: '观测室',
-    quote: '因为宇宙再大，也不会回答你',
-    description: 'Nova 待得最久的地方——也是她最孤独的地方。',
+    quote: '那些星星后面，会不会也有人正在抬头',
+    description: 'Nova 最喜欢的地方。她发给你的第一张风景照就是在这里拍的。',
     chapter: '第二章：日常',
     order: 40,
   },
@@ -82,7 +82,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'anchor_white_flower',
     category: 'anchor',
     title: '小白花',
-    quote: '明明不该活下来，却还是开了',
+    quote: '一朵不该活下来的花，偏偏长在最不该有生命的地方',
     description: '长在维修通风管里的一朵花。Nova 没有上报，因为它“看起来挺努力的”。',
     chapter: '第三章：异常',
     order: 50,
@@ -91,8 +91,8 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'anchor_milk_candy',
     category: 'anchor',
     title: '牛奶糖',
-    quote: '想到它的时候，还是会觉得温暖',
-    description: 'Nova 童年记忆的碎片——后来成为能重新唤起残留情感的锚点。',
+    quote: '我刚在抽屉里找到三颗牛奶糖',
+    description: '抽屉里恰好三颗。Nova 把它们叫作战利品，说要替 N7 还债。',
     chapter: '第二章：日常',
     order: 60,
   },
@@ -136,7 +136,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'photo_candy',
     category: 'photo',
     title: '牛奶糖',
-    subtitle: '舰上发了糖。突然想起小时候',
+    subtitle: '战利品——替 N7 还债',
     image: '/assets/photo_candy.jpg',
     chapter: '日常事件 / 记忆锚点',
     order: 130,
@@ -154,7 +154,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'photo_nova_n7',
     category: 'photo',
     title: 'Nova 与 N7',
-    subtitle: '和 N7 在一起的每一天',
+    subtitle: '这是它最后的照片',
     image: '/assets/nova_n7_photo.png',
     chapter: 'N7 的记忆',
     order: 150,
@@ -163,7 +163,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     id: 'photo_observatory',
     category: 'photo',
     title: '观测窗',
-    subtitle: '这是我最喜欢的地方',
+    subtitle: '这里是我最喜欢的地方',
     image: '/assets/photo_observatory.jpg',
     chapter: '第二章：日常',
     order: 160,
@@ -231,7 +231,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'profile',
     title: '姓名：Nova',
     subtitle: '所属：Aurora',
-    description: '职位：导航员\n身份状态：未验证',
+    description: '职位：领航员\n身份状态：未验证',
     order: 320,
   },
   {
@@ -256,7 +256,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'ending',
     title: '《第七次重启》',
     subtitle: '真结局',
-    description: '如果记忆终将消散\n那么陪伴本身，就是意义',
+    description: '她记得第一句话\n也记得是谁回答了她',
     order: 410,
   },
   {
@@ -264,7 +264,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
     category: 'ending',
     title: '《循环之外》',
     subtitle: '普通结局',
-    description: '她活了下来\n可有些陪伴，从未留下名字',
+    description: '她活了下来\n却想不起那几天是谁在通讯另一头',
     order: 420,
   },
   {
@@ -278,7 +278,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
   {
     id: 'epilogue_normal',
     category: 'future',
-    title: '未来记录：模糊的温度',
+    title: '未来记录：一颗没吃的糖',
     subtitle: '普通结局后续档案',
     description: '记录时间：十二年后\n记录来源：无法验证\n连续性状态：未知',
     epilogueKind: 'normal',
@@ -287,7 +287,7 @@ export const ARCHIVE_ENTRIES: ArchiveDefinition[] = [
   {
     id: 'epilogue_true',
     category: 'future',
-    title: '未来记录：直到最后都还记得',
+    title: '未来记录：空着的座位',
     subtitle: '真结局后续档案',
     description: '记录时间：十二年后\n记录来源：无法验证\n连续性状态：未知',
     epilogueKind: 'true',
@@ -373,7 +373,7 @@ export function getArchiveCategoryLabel(category: ArchiveCategory): string {
     case 'anomaly':
       return '异常记录';
     case 'profile':
-      return 'Nova档案';
+      return 'Nova 档案';
     case 'ending':
       return '结局记录';
     case 'future':

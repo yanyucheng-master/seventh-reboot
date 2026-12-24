@@ -61,7 +61,7 @@ const NORMALIZED_MAIN_ID = /^(?:(?:PRO|CH0[1-4]|CH05[AB]|FIN|END-[TNB])-\d{4}|(?
 
 test('01 剧情节点 ID 唯一且符合 V1.0 命名范围', () => {
   check(new Set(storyNodes.map(item => item.id)).size === storyNodes.length, 'duplicate node ids detected');
-  check(storyNodes.length === 1494, `unexpected runtime node count ${storyNodes.length}`);
+  check(storyNodes.length === 1508, `unexpected runtime node count ${storyNodes.length}`);
   storyNodes.forEach(item => check(NORMALIZED_MAIN_ID.test(item.id), `non-normalized runtime id: ${item.id}`));
 });
 
@@ -137,7 +137,7 @@ test('10 章末路由与日常图片不进入异常草稿链', () => {
 
 test('11 生活区 0.76g 吐槽自然接在牛排照片后', () => {
   check(node('CH03-0088').nextId === 'CH03-GRAV-0001', 'steak branch does not enter gravity beat');
-  check(node('CH03-GRAV-0001').content === '今天生活区重力掉到0.76g了', '0.76g line changed');
+  check(node('CH03-GRAV-0001').content === '今天生活区重力掉到 0.76g 了', '0.76g line changed');
   check(node('CH03-GRAV-0002').content === '盘子端起来是轻了点', 'plate line changed');
   check(node('CH03-GRAV-0003').content === '这块东西咬起来没有', 'steak punchline changed');
   check(node('CH03-GRAV-0003').nextId === 'CH03-0089', 'gravity beat did not return to source dialogue');
@@ -190,7 +190,7 @@ test('16 工程档案完整记录分区重力能力边界', () => {
 test('17 @6 三轮遮蔽稳定、双语同构且覆盖全部核心语义', () => {
   const zhSource = legacyMessageSource('zh-CN');
   const enSource = legacyMessageSource('en-US');
-  check(zhSource.C[0].text === '有人回应' && zhSource.C[1].text === '别急着断开', '@6 C copy is not final');
+  check(zhSource.C[0].text === '如果有人回应' && zhSource.C[1].text === '别急着断开', '@6 C copy is not final');
   check(!/\p{Script=Han}/u.test(JSON.stringify(enSource)), 'English @6 source contains Han text');
 
   let state = createLegacyMessageState('immersive-story-fixed-seed');

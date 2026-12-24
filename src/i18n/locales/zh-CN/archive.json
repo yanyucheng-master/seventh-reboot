@@ -3,7 +3,7 @@
     "anchor": "记忆锚点",
     "photo": "剧情照片",
     "anomaly": "异常记录",
-    "profile": "Nova档案",
+    "profile": "Nova 档案",
     "ending": "结局记录",
     "future": "未来记录"
   },
@@ -36,25 +36,25 @@
     "anchor_goodnight": {
       "title": "晚安",
       "quote": "很高兴认识你",
-      "description": "第一次真正的告别——不是通讯的结束，而是连接的开始。",
+      "description": "第一次互道晚安。下线前，她又补了一句：很高兴认识你。",
       "chapter": "第一章：连接"
     },
     "anchor_observatory": {
       "title": "观测室",
-      "quote": "因为宇宙再大，也不会回答你",
-      "description": "Nova 待得最久的地方——也是她最孤独的地方。",
+      "quote": "那些星星后面，会不会也有人正在抬头",
+      "description": "Nova 最喜欢的地方。她发给你的第一张风景照就是在这里拍的。",
       "chapter": "第二章：日常"
     },
     "anchor_white_flower": {
       "title": "小白花",
-      "quote": "明明不该活下来，却还是开了",
+      "quote": "一朵不该活下来的花，偏偏长在最不该有生命的地方",
       "description": "长在维修通风管里的一朵花。Nova 没有上报，因为它“看起来挺努力的”。",
       "chapter": "第三章：异常"
     },
     "anchor_milk_candy": {
       "title": "牛奶糖",
-      "quote": "想到它的时候，还是会觉得温暖",
-      "description": "Nova 童年记忆的碎片——后来成为能重新唤起残留情感的锚点。",
+      "quote": "我刚在抽屉里找到三颗牛奶糖",
+      "description": "抽屉里恰好三颗。Nova 把它们叫作战利品，说要替 N7 还债。",
       "chapter": "第二章：日常"
     },
     "anchor_maintenance_board": {
@@ -81,7 +81,7 @@
     },
     "photo_candy": {
       "title": "牛奶糖",
-      "subtitle": "舰上发了糖。突然想起小时候",
+      "subtitle": "战利品——替 N7 还债",
       "chapter": "日常事件 / 记忆锚点"
     },
     "photo_little_flower": {
@@ -91,12 +91,12 @@
     },
     "photo_nova_n7": {
       "title": "Nova 与 N7",
-      "subtitle": "和 N7 在一起的每一天",
+      "subtitle": "这是它最后的照片",
       "chapter": "N7 的记忆"
     },
     "photo_observatory": {
       "title": "观测窗",
-      "subtitle": "这是我最喜欢的地方",
+      "subtitle": "这里是我最喜欢的地方",
       "chapter": "第二章：日常"
     },
     "photo_nova_id": {
@@ -139,7 +139,7 @@
     "profile_named": {
       "title": "姓名：Nova",
       "subtitle": "所属：Aurora",
-      "description": "职位：导航员\n身份状态：未验证"
+      "description": "职位：领航员\n身份状态：未验证"
     },
     "profile_verified": {
       "title": "姓名：NOVA ARLEN",
@@ -155,12 +155,12 @@
     "ending_true": {
       "title": "《第七次重启》",
       "subtitle": "真结局",
-      "description": "如果记忆终将消散\n那么陪伴本身，就是意义"
+      "description": "她记得第一句话\n也记得是谁回答了她"
     },
     "ending_normal": {
       "title": "《循环之外》",
       "subtitle": "普通结局",
-      "description": "她活了下来\n可有些陪伴，从未留下名字"
+      "description": "她活了下来\n却想不起那几天是谁在通讯另一头"
     },
     "ending_bad": {
       "title": "《第八次重启》",
@@ -168,12 +168,12 @@
       "description": "REBOOT 08 无法重建 LIVE-07\n最后一份外部握手缓存只能回读一次"
     },
     "epilogue_normal": {
-      "title": "未来记录：模糊的温度",
+      "title": "未来记录：一颗没吃的糖",
       "subtitle": "普通结局后续档案",
       "description": "记录时间：十二年后\n记录来源：无法验证\n连续性状态：未知"
     },
     "epilogue_true": {
-      "title": "未来记录：直到最后都还记得",
+      "title": "未来记录：空着的座位",
       "subtitle": "真结局后续档案",
       "description": "记录时间：十二年后\n记录来源：无法验证\n连续性状态：未知"
     }

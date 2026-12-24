@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { useI18n, type Locale } from '../../i18n';
 import { useEffects } from '../effects/EffectsProvider';
+import { useMusic } from '../audio/MusicProvider';
 import type { MotionPreference } from '../effects/motion';
 
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const { t, locale, setLocale } = useI18n();
   const { preference, setPreference } = useEffects();
+  const music = useMusic();
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -27,7 +29,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         onKeyDown={event => {
           if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); }
           if (event.key !== 'Tab') return;
-          const targets = panelRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+          const targets = panelRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]');
           if (!targets?.length) return;
           const first = targets[0];
           const last = targets[targets.length - 1];
@@ -59,6 +61,21 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p>{t('effects.motionHint')}</p>
+        </fieldset>
+        <fieldset>
+          <legend>{t('music.title')}</legend>
+          <div className="effects-motion-options music-toggle-options">
+            <button type="button" aria-pressed={music.enabled} onClick={() => music.setEnabled(true)}>{t('music.on')}</button>
+            <button type="button" aria-pressed={!music.enabled} onClick={() => music.setEnabled(false)}>{t('music.off')}</button>
+          </div>
+          <label className="music-volume-label" htmlFor="music-volume">{t('music.volume')} <output>{Math.round(music.volume * 100)}%</output></label>
+          <input id="music-volume" className="music-volume-slider" type="range" min="0" max="100" step="1" value={Math.round(music.volume * 100)} onChange={event => music.setVolume(Number(event.target.value) / 100)} />
+          <p aria-live="polite">{!music.enabled || music.volume === 0 ? t('music.muted')
+            : music.status === 'error' ? t('music.error')
+              : music.status === 'blocked' ? t('music.blocked')
+                : music.status === 'loading' ? t('music.loading')
+                  : music.status === 'playing' && music.cue ? t('music.playing', { title: t(`music.tracks.${music.cue}`) })
+                    : t('music.hint')}</p>
         </fieldset>
         <button type="button" className="menu-settings-close" onClick={onClose}>{t('menu.close')}</button>
       </section>

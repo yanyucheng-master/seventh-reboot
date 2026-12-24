@@ -50,7 +50,7 @@
     "channelReady": "信道已建立 · 等待消息",
     "waitingProtocol": "等待外部链路响应……",
     "commConnectHint": "接入可能触发记忆偏移",
-    "inputPlaceholder": "输入你想说的话...",
+    "inputPlaceholder": "输入你想说的话……",
     "skip": "跳过",
     "skipping": "快进中",
     "skipRead": "跳过已读",
@@ -85,7 +85,7 @@
         "core2": "我试过"
       },
       "C": {
-        "line1": "有人回应",
+        "line1": "如果有人回应",
         "core1": "有人回应",
         "line2": "别急着断开",
         "core2": "别急着断开"
@@ -227,14 +227,14 @@
       "anchor": "记忆锚点",
       "photo": "剧情照片",
       "anomaly": "异常记录",
-      "profile": "Nova档案",
+      "profile": "Nova 档案",
       "ending": "结局记录",
       "future": "未来记录",
       "history": "历史循环"
     },
     "future": {
-      "normalTitle": "未来记录：模糊的温度",
-      "trueTitle": "未来记录：直到最后都还记得",
+      "normalTitle": "未来记录：一颗没吃的糖",
+      "trueTitle": "未来记录：空着的座位",
       "back": "返回未来记录",
       "recordTime": "记录时间",
       "recordTimeValue": "十二年后",
@@ -282,5 +282,25 @@
     "recoverySearch": "定位残留记录",
     "recoveryLock": "锁定外部握手",
     "recoveryRestore": "受损链路已建立"
+  },
+  "music": {
+    "title": "背景音乐",
+    "on": "开启",
+    "off": "关闭",
+    "volume": "音乐音量",
+    "muted": "背景音乐已静音",
+    "error": "音乐暂时无法播放，可关闭后重新开启。",
+    "blocked": "与页面互动后开始播放音乐。",
+    "loading": "正在载入音乐……",
+    "playing": "正在播放：{title}",
+    "hint": "音乐会随剧情变化；离开页面时暂停。",
+    "tracks": {
+      "main": "远端回声",
+      "first-contact": "第一次回应",
+      "memory": "替你记住",
+      "decipher": "密封记录",
+      "crisis": "偏离既定航线",
+      "farewell": "信号之外"
+    }
   }
 }

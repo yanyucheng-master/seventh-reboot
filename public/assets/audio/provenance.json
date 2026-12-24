@@ -1,0 +1,106 @@
+{
+  "suite": "scene-suite-v1",
+  "integrated_date": "2026-10-03",
+  "platform": "Flow Music",
+  "model_ui": "Lyria 3.5",
+  "acceptance": "Candidate integrated for user in-game audition",
+  "processing": "Interior crop; 3 s equal-power loop overlap; constant gain; 160 kbps stereo MP3 at 44100 Hz. Runtime 5 ms raised-cosine endpoint softening. No EQ, pitch shift or compression.",
+  "tracks": [
+    {
+      "id": "main",
+      "title": "第七次重启｜远端回声 Distant Echo｜低音区精修 V3B",
+      "source_sha256": "75fdb4e88238260d473e33ff5b2803054629c171df51dc5a8f53b961996d1c90",
+      "source_seconds": 166.048005,
+      "loop_seconds": 153.548821,
+      "game_sha256": "e3c34e55e2529c6e5e820342dd81d67dedd413ecb6d76ebd413ff1911aeef4ab",
+      "game_bytes": 3072566,
+      "game_levels": {
+        "lufs": -22.45,
+        "true_peak_dbtp": -7.83,
+        "lra_lu": 6.1
+      },
+      "source_url": "https://www.flowmusic.app/song/21ee7b92-1691-48a4-84aa-04c2e7ec597b",
+      "file": "main.mp3"
+    },
+    {
+      "id": "first-contact",
+      "title": "第七次重启｜第一次回应 First Response｜初见 V1",
+      "source_sha256": "753425bcf7640dd40dc0b506ede76dff2bf4f3eaf66a9e9345bf513ef8d46401",
+      "source_seconds": 116.81068,
+      "loop_seconds": 104.31068,
+      "game_sha256": "ba0badbfa8cd85f7b7f3be88ab70a3d484a158f9be837c40797b1e0d39ad81f9",
+      "game_bytes": 2087750,
+      "game_levels": {
+        "lufs": -22.44,
+        "true_peak_dbtp": -5.82,
+        "lra_lu": 9.0
+      },
+      "source_url": "https://www.flowmusic.app/song/fa2e1833-ad5b-403c-b698-cf9cf4afb68b",
+      "file": "first-contact.mp3"
+    },
+    {
+      "id": "memory",
+      "title": "第七次重启｜替你记住 Kept for You｜记忆锚点 V1",
+      "source_sha256": "eaed3554e7750c62b0628701a98a9f12befffebd3c8358c01960c152f0be3020",
+      "source_seconds": 115.978685,
+      "loop_seconds": 103.478685,
+      "game_sha256": "30df80fb1442f7e6260dd806b26af7a28de0e9ee31b125d829b13d2911254e88",
+      "game_bytes": 2071031,
+      "game_levels": {
+        "lufs": -22.43,
+        "true_peak_dbtp": -8.08,
+        "lra_lu": 12.8
+      },
+      "source_url": "https://www.flowmusic.app/song/8e5eb8c4-2270-44de-9757-ca0518c8a004",
+      "file": "memory.mp3"
+    },
+    {
+      "id": "decipher",
+      "title": "第七次重启｜密封记录 Sealed Record｜解谜 V1",
+      "source_sha256": "def6cd1d358e18df3be33f7d44e2e4db57f7d803e6eba942c057ec0bc4e9f775",
+      "source_seconds": 117.535986,
+      "loop_seconds": 105.035986,
+      "game_sha256": "d1cebec08ccc5a3bfea356efe13a396b61dcff3ffb2376b3f40a0fff6859777e",
+      "game_bytes": 2101856,
+      "game_levels": {
+        "lufs": -22.45,
+        "true_peak_dbtp": -7.47,
+        "lra_lu": 2.5
+      },
+      "source_url": "https://www.flowmusic.app/song/b5d3e2d1-856c-4378-bcb3-08d23ba837fc",
+      "file": "decipher.mp3"
+    },
+    {
+      "id": "crisis",
+      "title": "第七次重启｜偏离既定航线 Break the Course｜危机高潮 V1",
+      "source_sha256": "86174fcf0bb170cc583d48950e7e19d2bd99d795d9b65c4661b3df1747676aa1",
+      "source_seconds": 122.73068,
+      "loop_seconds": 110.23068,
+      "game_sha256": "967ac5eb45929f9bcdf4a9fcfb27d664216af582b4614b984efe57357b9aeb50",
+      "game_bytes": 2205823,
+      "game_levels": {
+        "lufs": -22.45,
+        "true_peak_dbtp": -7.45,
+        "lra_lu": 2.0
+      },
+      "source_url": "https://www.flowmusic.app/song/bbeeaeb9-9c9f-40a8-a70e-cc42132cec49",
+      "file": "crisis.mp3"
+    },
+    {
+      "id": "farewell",
+      "title": "第七次重启｜信号之外 Beyond the Signal｜终章告别 V1",
+      "source_sha256": "00762213e249a50317222dbecfa35c0799292a08a60dcc100ce8536d534e9156",
+      "source_seconds": 119.295986,
+      "loop_seconds": 106.795986,
+      "game_sha256": "a8b9589fab2f20ce5577093a5be726abe3a0f6a1cf1d8377fd3c20cd3b60aff2",
+      "game_bytes": 2137382,
+      "game_levels": {
+        "lufs": -22.45,
+        "true_peak_dbtp": -8.63,
+        "lra_lu": 6.2
+      },
+      "source_url": "https://www.flowmusic.app/song/e7c6029f-1b2f-48c0-8c05-fa2df12be0f7",
+      "file": "farewell.mp3"
+    }
+  ]
+}
