@@ -575,6 +575,33 @@ export function getLatestFailedCycle(
   return progress.failedCycles.at(-1);
 }
 
+/**
+ * Starting over from REBOOT 08 is only offered once the single readback is spent,
+ * or when the failed run left nothing to read back.
+ */
+export function canStartOverFromReboot08(progress: PersistentProgress): boolean {
+  return progress.reboot08TitleUnlocked
+    && (progress.reboot08FallbackUsed || !getLatestFailedCycle(progress)?.lastStableCheckpoint);
+}
+
+/**
+ * Leaves REBOOT 08 so the next run is a seventh again, with its own readback.
+ * Endings, archives, read marks and the failure history stay; spent checkpoints do not.
+ */
+export function leaveReboot08(): PersistentProgress {
+  const progress = loadPersistentProgress();
+  const next: PersistentProgress = {
+    ...progress,
+    currentRebootNumber: 7,
+    fatalEndingTriggered: false,
+    reboot08TitleUnlocked: false,
+    reboot08FallbackUsed: false,
+    failedCycles: progress.failedCycles.map(record => ({ ...record, lastStableCheckpoint: undefined })),
+  };
+  savePersistentProgress(next);
+  return clonePersistentProgress(next);
+}
+
 export function isNodeRead(nodeId: string): boolean {
   return loadPersistentProgress().readNodeIds.includes(nodeId);
 }

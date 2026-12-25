@@ -351,7 +351,7 @@
 }
 
 .menu-command-reconnect08 strong { color: #dbeef5; }
-.menu-reboot08-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.menu-secondary-actions.menu-reboot08-actions { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 
 .menu-settings-overlay {
   position: fixed;

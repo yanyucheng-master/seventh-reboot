@@ -1,9 +1,11 @@
 import { useI18n } from '../../i18n';
 
 export function RestartDialog({
+  body,
   onCancel,
   onConfirm,
 }: {
+  body: string;
   onCancel: () => void;
   onConfirm: () => void;
 }) {
@@ -20,7 +22,7 @@ export function RestartDialog({
         <p className="restart-dialog-kicker">SEVENTH_PROTOCOL / RESET</p>
         <h3 id="restart-dialog-title" className="text-[#E2E8F0] text-lg font-medium">{t('restartDialog.title')}</h3>
         <p className="text-[#94A3B8] text-sm leading-relaxed">
-          {t('restartDialog.body')}
+          {body}
         </p>
         <div className="flex gap-3 mt-2">
           <button

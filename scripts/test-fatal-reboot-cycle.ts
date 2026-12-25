@@ -16,10 +16,14 @@ import { applySpecialInteractionCompletion } from '../src/game/interactions/logi
 import { storyNodeMap } from '../src/game/story';
 import {
   archiveFatalCycle,
+  canStartOverFromReboot08,
   clearAllData,
+  clearSave,
+  createNewGameStats,
   createSaveData,
   defaultContactStage,
   defaultStats,
+  leaveReboot08,
   loadGame,
   loadPersistentProgress,
   markReboot08FallbackUsed,
@@ -291,6 +295,78 @@ test('13 普通已读跳过遇到新内容、选择与互动都会停止', () =>
   check(shouldStopReadSkip(text, []), 'new text did not stop read-skip');
   check(shouldStopReadSkip(choice, ['PRO-0012']), 'choice did not stop read-skip');
   check(shouldStopReadSkip(interaction, ['CH03-0144']), 'interaction did not stop read-skip');
+});
+
+/** Puts the player inside the damaged seventh, exactly as the runtime does after the readback. */
+function enterDamagedSeventh() {
+  const { progress } = seedFatalArchive();
+  const restored = restoreDamagedSeventhCheckpoint(progress.failedCycles.at(-1));
+  check(restored, 'missing damaged seventh fixture');
+  markReboot08FallbackUsed();
+  const save = (nodeId: string, stats: GameStats) => saveGame(createSaveData(
+    nodeId, restored.messages, restored.avatarState, restored.contactStage, stats, restored.deliveryRuntime, restored.cycleState,
+  ));
+  save(restored.nodeId, restored.stats);
+  return { restored, save };
+}
+
+test('14 “重新开始”只在回读用掉以后出现', () => {
+  clearAllData();
+  check(!canStartOverFromReboot08(loadPersistentProgress()), 'start-over leaked into the normal menu state');
+  const { progress } = seedFatalArchive();
+  check(!canStartOverFromReboot08(progress), 'start-over appeared while a readback was still waiting');
+  markReboot08FallbackUsed();
+  check(canStartOverFromReboot08(loadPersistentProgress()), 'start-over is missing after the readback was spent');
+});
+
+test('15 没有可回读的检查点时也不会把玩家锁在第八次重启', () => {
+  clearAllData();
+  const save = makeFatalSave();
+  const progress = archiveFatalCycle({ ...save, cycleState: { ...save.cycleState, lastStableCheckpoint: undefined } });
+  check(progress.reboot08TitleUnlocked && !progress.reboot08FallbackUsed, 'fixture should be a fresh Reboot 08');
+  check(canStartOverFromReboot08(progress), 'player is locked in Reboot 08 with nothing to read back');
+});
+
+test('16 从头开始会回到完整的第七次，并保留记录', () => {
+  const { restored } = enterDamagedSeventh();
+  check(loadPersistentProgress().currentRebootNumber === 8, 'fixture should still be in Reboot 08');
+  const before = loadPersistentProgress();
+  leaveReboot08();
+  clearSave();
+  const stats = createNewGameStats();
+  check(!stats.reboot08TitleUnlocked && !stats.reboot08FallbackUsed && !stats.fatalEndingTriggered, 'new run inherited the Reboot 08 state');
+  check(!stats.damagedSeventh && Object.keys(stats.recallOutcomes).length === 0, 'new run inherited what the player told Nova');
+  check(stats.nova06RollbackAuthorizationAvailable === defaultStats.nova06RollbackAuthorizationAvailable, 'new run lost the NOVA-06 authorization');
+  saveGame(createSaveData('PRO-0001', [], restored.avatarState, defaultContactStage, stats, createDefaultChatDeliveryRuntime(), createCurrentCycleState(7)));
+  const after = loadPersistentProgress();
+  check(!after.reboot08TitleUnlocked && after.currentRebootNumber === 7, 'Reboot 08 came back after the first save of the new run');
+  check(after.endingsUnlocked.includes('ending_bad') === before.endingsUnlocked.includes('ending_bad'), 'unlocked endings changed');
+  check(after.failedCycles.length === before.failedCycles.length && after.fatalRebootCount === before.fatalRebootCount, 'failure history was lost');
+  check(after.readNodeIds.length >= before.readNodeIds.length, 'read marks were lost');
+  check(loadGame()?.pendingNodeId === 'PRO-0001', 'new run could not be resumed');
+});
+
+test('17 新的一局再次失败时有自己的一次回读', () => {
+  enterDamagedSeventh();
+  leaveReboot08();
+  clearSave();
+  const second = makeFatalSave();
+  const progress = archiveFatalCycle({ ...second, cycleState: { ...second.cycleState, cycleId: 'cycle-07-second-run' } });
+  check(progress.reboot08TitleUnlocked && !progress.reboot08FallbackUsed, 'second run did not get a fresh Reboot 08');
+  check(progress.failedCycles.length === 2, 'second failure was not added to the history');
+  check(!progress.failedCycles[0].lastStableCheckpoint && progress.failedCycles[1].lastStableCheckpoint, 'readback would restore the wrong run');
+  check(!canStartOverFromReboot08(progress), 'second run skipped its readback');
+});
+
+test('18 受损第七次救下 Nova 后，标题不再停在第八次重启', () => {
+  const { restored, save } = enterDamagedSeventh();
+  leaveReboot08();
+  // The runtime clears the same flags on the live stats before the end screen is saved.
+  save('END-N-0007', { ...restored.stats, ending: 'normal', fatalEndingTriggered: false, reboot08TitleUnlocked: false, reboot08FallbackUsed: false });
+  check(!loadPersistentProgress().reboot08TitleUnlocked, 'saving the end screen restored Reboot 08');
+  check(loadGame()?.stats.damagedSeventh, 'finished damaged seventh could not be reopened');
+  const app = fs.readFileSync(path.join(root, 'src/game/GameApp.tsx'), 'utf8');
+  check(/savedNova && statsRef\.current\.reboot08TitleUnlocked/.test(app), 'good endings no longer leave Reboot 08');
 });
 
 let passed = 0;

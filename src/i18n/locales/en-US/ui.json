@@ -205,6 +205,7 @@
   "restartDialog": {
     "title": "Restart from the beginning?",
     "body": "The current transmission will restart from the beginning. Recovered archives, ending records, and the player-side commemorative archive will remain available.",
+    "body08": "The current transmission will be cleared and the seventh link will start from the beginning. Failure records, recovered archives, ending records, and the player-side commemorative archive will remain available.",
     "cancel": "Cancel",
     "confirm": "Reconnect"
   },

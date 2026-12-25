@@ -16,7 +16,9 @@ import {
   createSaveData,
   defaultContactStage,
   defaultStats,
+  canStartOverFromReboot08,
   getLatestFailedCycle,
+  leaveReboot08,
   getPendingNodeIdAfterNode,
   getSaveTimeString,
   hasSaveFile,
@@ -1414,7 +1416,22 @@ export default function GameApp() {
         stopFastForwardAtInteraction();
         unlockArchives(nodeArchiveUnlocks);
         markCurrentCycleNode(node.id);
-        if (/^END-[TN]-/.test(node.id) && !messagesRef.current.some(message => message.uiKind === 'endingHint')) {
+        const savedNova = /^END-[TN]-/.test(node.id);
+        if (savedNova && statsRef.current.reboot08TitleUnlocked) {
+          // The damaged seventh made it home after all, so the menu must not keep reporting her as lost.
+          const progress = leaveReboot08();
+          persistentProgressRef.current = progress;
+          setPersistentProgress(progress);
+          previousCycleRecordRef.current = null;
+          statsRef.current = {
+            ...statsRef.current,
+            fatalEndingTriggered: false,
+            reboot08TitleUnlocked: false,
+            reboot08FallbackUsed: false,
+          };
+          setStats(statsRef.current);
+        }
+        if (savedNova && !messagesRef.current.some(message => message.uiKind === 'endingHint')) {
           const hint = pickEndingHint(statsRef.current);
           if (hint) {
             const uiKey = `endingHint.${hint}` as const;
@@ -2437,6 +2454,9 @@ export default function GameApp() {
                     </div>
                   )}
                   <div className="menu-secondary-actions menu-reboot08-actions">
+                    {canStartOverFromReboot08(persistentProgress) && (
+                      <button type="button" onClick={() => setShowRestartConfirm(true)}>{t('menu.restart')}</button>
+                    )}
                     <button type="button" onClick={() => setShowArchive(true)}>{t('menu.records')}</button>
                     <button type="button" onClick={() => setShowMenuSettings(true)}>{t('menu.settings')}</button>
                   </div>
@@ -2514,10 +2534,12 @@ export default function GameApp() {
         {showMenuSettings && <SettingsDialog onClose={() => setShowMenuSettings(false)} />}
         {showRestartConfirm && (
           <RestartDialog
+            body={t(isReboot08Menu ? 'restartDialog.body08' : 'restartDialog.body')}
             onCancel={() => setShowRestartConfirm(false)}
             onConfirm={() => {
               setHasSave(false);
               setShowRestartConfirm(false);
+              if (isReboot08Menu) leaveReboot08();
               startGame('new');
             }}
           />
